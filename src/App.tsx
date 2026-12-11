@@ -457,7 +457,8 @@ export default function App() {
       <footer className="no-print border-t border-slate-200 bg-white mt-auto">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
           <span>
-            SirkuitSekolah · Perangkat bantu manajemen & evaluasi mutu sekolah gratis berbasis peramban.
+            © 2026 SirkuitSekolah · Hak Cipta Dilindungi · Dibuat oleh{' '}
+            <strong className="font-medium text-slate-700">Candra Saputra</strong>.
           </span>
           <span>Data tersimpan otomatis di penyimpanan lokal perangkat Anda.</span>
         </div>

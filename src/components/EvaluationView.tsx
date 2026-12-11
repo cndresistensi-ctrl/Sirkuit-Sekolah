@@ -556,6 +556,10 @@ export function EvaluationView({
           </div>
         )}
       </section>
+
+      <div className="text-center text-xs text-slate-500 pt-1">
+        © 2026 SirkuitSekolah · Hak Cipta Dilindungi · Dibuat oleh Candra Saputra
+      </div>
     </div>
   );
 }
