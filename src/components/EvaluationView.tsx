@@ -7,6 +7,7 @@ import {
   SchoolProfile,
 } from '../types/schoolPcb';
 import { exportIndicatorsToCsv, getHealthStatus } from '../utils/evaluationEngine';
+import { ComponentRadarChart, EvaluationTrendChart } from './EvaluationCharts';
 import { StatusIndicator } from './StatusIndicator';
 
 interface EvaluationViewProps {
@@ -265,10 +266,17 @@ export function EvaluationView({
         </div>
       </section>
 
-      {/* Two-Column Breakdown & Automated Diagnostics */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* Visual Radar Balance + Component Score Breakdown */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="lg:col-span-5 flex flex-col">
+          <ComponentRadarChart
+            componentEvaluations={evaluation.componentEvaluations}
+            onInspectComponent={onInspectComponent}
+          />
+        </div>
+
         {/* Component Score Breakdown */}
-        <section className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+        <section className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
           <div>
             <h3 className="font-display text-base font-semibold text-slate-900">
               Evaluasi per Komponen PCB
@@ -331,10 +339,11 @@ export function EvaluationView({
             })}
           </div>
         </section>
+      </div>
 
-        {/* Automated Root-Cause & Actionable Solution Plans */}
-        <section className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
+      {/* Automated Root-Cause & Actionable Solution Plans */}
+      <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h3 className="font-display text-base font-semibold text-slate-900">
                 Diagnosa Sirkuit & Solusi Tindak Lanjut
@@ -367,9 +376,12 @@ export function EvaluationView({
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-200">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {evaluation.findings.map((finding) => (
-                <div key={finding.componentId} className="py-4 first:pt-0 last:pb-0 space-y-2.5">
+                <div
+                  key={finding.componentId}
+                  className="p-4 border border-slate-200 rounded-xl space-y-2.5 bg-white"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-sm font-semibold text-slate-900">
                       <span className="font-mono text-toska-700 mr-1.5">
@@ -469,15 +481,14 @@ export function EvaluationView({
               ))}
             </div>
           )}
-        </section>
-      </div>
+      </section>
 
-      {/* Saved Evaluation Snapshots History */}
+      {/* Saved Evaluation Snapshots History & Trend Chart */}
       <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
           <div>
             <h3 className="font-display text-base font-semibold text-slate-900">
-              Riwayat Evaluasi Tersimpan
+              Riwayat & Grafik Tren Evaluasi Tersimpan
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
               Arsip lokal di perangkat Anda untuk memantau perkembangan mutu antar periode.
@@ -487,6 +498,13 @@ export function EvaluationView({
             {history.length} catatan
           </span>
         </div>
+
+        <EvaluationTrendChart
+          history={history}
+          currentScore={evaluation.overallScore}
+          currentGrade={evaluation.grade}
+          onOpenSaveModal={onOpenSaveModal}
+        />
 
         {history.length === 0 ? (
           <div className="py-10 px-6 text-center">
