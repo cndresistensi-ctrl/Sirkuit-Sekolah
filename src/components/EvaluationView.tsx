@@ -1,0 +1,374 @@
+import { Download, Printer, Trash2 } from 'lucide-react';
+import {
+  CircuitEvaluationResult,
+  ComponentId,
+  EvaluationSnapshot,
+  PcbComponent,
+  SchoolProfile,
+} from '../types/schoolPcb';
+import { exportIndicatorsToCsv } from '../utils/evaluationEngine';
+import { StatusIndicator } from './StatusIndicator';
+
+interface EvaluationViewProps {
+  profile: SchoolProfile;
+  components: PcbComponent[];
+  evaluation: CircuitEvaluationResult;
+  history: EvaluationSnapshot[];
+  onDeleteSnapshot: (id: string) => void;
+  onOpenSaveModal: () => void;
+  onInspectComponent: (id: ComponentId) => void;
+}
+
+export function EvaluationView({
+  profile,
+  components,
+  evaluation,
+  history,
+  onDeleteSnapshot,
+  onOpenSaveModal,
+  onInspectComponent,
+}: EvaluationViewProps) {
+  const handleDownloadCsv = () => {
+    const csv = exportIndicatorsToCsv(profile, components, evaluation);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `evaluasi-sirkuit-${profile.schoolName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Top Evaluation Header & Export Controls */}
+      <section className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span>{profile.schoolName}</span>
+              <span aria-hidden="true">·</span>
+              <span>{profile.level}</span>
+              <span aria-hidden="true">·</span>
+              <span>{profile.academicYear}</span>
+              <span aria-hidden="true">·</span>
+              <span>Kepala Sekolah: {profile.principalName}</span>
+            </div>
+            <h2 className="font-display text-2xl font-bold text-slate-900 mt-1.5">
+              Laporan Evaluasi Mutu Sirkuit Sekolah
+            </h2>
+          </div>
+
+          <div className="no-print flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleDownloadCsv}
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Unduh CSV</span>
+            </button>
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Cetak Laporan</span>
+            </button>
+            <button
+              type="button"
+              onClick={onOpenSaveModal}
+              className="px-4 py-2 text-xs font-medium text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              Simpan ke Riwayat
+            </button>
+          </div>
+        </div>
+
+        {/* 4 Summary Metrics Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-5">
+          <div>
+            <div className="text-xs text-slate-500">Indeks Kesehatan Sirkuit</div>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="font-mono text-3xl font-semibold text-slate-900 tabular-nums">
+                {evaluation.overallScore}
+              </span>
+              <span className="font-mono text-sm text-slate-500">/ 100</span>
+            </div>
+            <div className="mt-1.5">
+              <StatusIndicator status={evaluation.overallStatus} />
+            </div>
+          </div>
+
+          <div>
+            <div className="text-xs text-slate-500">Peringkat Mutu Terpadu</div>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="font-display text-3xl font-bold text-slate-900">
+                {evaluation.grade}
+              </span>
+            </div>
+            <div className="text-xs text-slate-600 mt-1.5">{evaluation.gradeLabel}</div>
+          </div>
+
+          <div>
+            <div className="text-xs text-slate-500">Indikator Memenuhi Target</div>
+            <div className="mt-1 flex items-baseline gap-1.5">
+              <span className="font-mono text-3xl font-semibold text-slate-900 tabular-nums">
+                {evaluation.passedIndicatorsCount}
+              </span>
+              <span className="font-mono text-sm text-slate-500">
+                / {evaluation.totalIndicatorsCount}
+              </span>
+            </div>
+            <div className="text-xs text-slate-600 mt-1.5">
+              Parameter mencapai ambang target
+            </div>
+          </div>
+
+          <div>
+            <div className="text-xs text-slate-500">Komponen Perlu Kalibrasi</div>
+            <div className="mt-1 flex items-baseline gap-1.5">
+              <span className="font-mono text-3xl font-semibold text-slate-900 tabular-nums">
+                {evaluation.findings.length}
+              </span>
+              <span className="font-mono text-sm text-slate-500">unit</span>
+            </div>
+            <div className="text-xs text-slate-600 mt-1.5">
+              {evaluation.findings.length === 0
+                ? 'Seluruh jalur sinyal dalam kondisi optimal'
+                : 'Memiliki indikator di bawah target'}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Two-Column Breakdown & Automated Diagnostics */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Component Score Breakdown */}
+        <section className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+          <div>
+            <h3 className="font-display text-base font-semibold text-slate-900">
+              Evaluasi per Komponen PCB
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Perbandingan skor komponen terhadap bobot kontribusi mutu sekolah.
+            </p>
+          </div>
+
+          <div className="divide-y divide-slate-100">
+            {evaluation.componentEvaluations.map((item) => {
+              const barColor =
+                item.status === 'optimal'
+                  ? 'bg-emerald-600'
+                  : item.status === 'waspada'
+                  ? 'bg-amber-500'
+                  : 'bg-red-600';
+
+              return (
+                <div key={item.id} className="py-3.5 first:pt-0 last:pb-0 space-y-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onInspectComponent(item.id)}
+                      className="text-left hover:underline focus:outline-none"
+                    >
+                      <span className="font-mono text-xs font-semibold text-emerald-800 mr-2">
+                        {item.id}
+                      </span>
+                      <span className="text-sm font-medium text-slate-900">
+                        {item.schoolUnit}
+                      </span>
+                    </button>
+
+                    <div className="flex items-center gap-3 shrink-0">
+                      <StatusIndicator status={item.status} />
+                      <span className="font-mono text-sm font-semibold text-slate-900 tabular-nums w-11 text-right">
+                        {item.score}%
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-200 ${barColor}`}
+                      style={{ width: `${item.score}%` }}
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs text-slate-500">
+                    <span>
+                      {item.partName} · Bobot {item.weight}%
+                    </span>
+                    <span className="font-mono">
+                      {item.voltageEquivalent} · Target {item.targetAverage}%
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Automated Root-Cause & Cascade Recommendations */}
+        <section className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+          <div>
+            <h3 className="font-display text-base font-semibold text-slate-900">
+              Diagnosa Sirkuit & Rencana Tindak Lanjut
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Rekomendasi otomatis berdasarkan komponen terlemah dan dampak jalurnya.
+            </p>
+          </div>
+
+          {evaluation.findings.length === 0 ? (
+            <div className="p-5 bg-emerald-50/70 border border-emerald-200 rounded-lg">
+              <div className="font-medium text-sm text-emerald-900">
+                Semua komponen bekerja di atas target standar.
+              </div>
+              <p className="text-xs text-emerald-800 mt-1 leading-relaxed">
+                Tidak ada hambatan jalur (bottleneck) yang terdeteksi. Pertahankan siklus
+                supervisi berkala pada komponen IC2 untuk menjaga kestabilan papan kendali sekolah.
+              </p>
+            </div>
+          ) : (
+            <div className="divide-y divide-slate-200">
+              {evaluation.findings.map((finding) => (
+                <div key={finding.componentId} className="py-4 first:pt-0 last:pb-0 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="text-sm font-semibold text-slate-900">
+                      <span className="font-mono text-emerald-800 mr-1.5">
+                        {finding.componentId}
+                      </span>
+                      {finding.schoolUnit}
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <StatusIndicator status={finding.status} />
+                      <span className="font-mono text-xs font-semibold text-slate-700 tabular-nums">
+                        {finding.score}%
+                      </span>
+                    </div>
+                  </div>
+
+                  {finding.impactedTargets.length > 0 && (
+                    <div className="text-xs text-slate-500">
+                      Berdampak pada jalur ke: {finding.impactedTargets.join(' · ')}
+                    </div>
+                  )}
+
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    <span className="font-medium text-slate-900">Langkah perbaikan: </span>
+                    {finding.priorityAction}
+                  </p>
+
+                  <div className="no-print">
+                    <button
+                      type="button"
+                      onClick={() => onInspectComponent(finding.componentId)}
+                      className="text-xs font-medium text-emerald-800 hover:underline"
+                    >
+                      Sesuaikan indikator {finding.componentId} di Papan PCB →
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+
+      {/* Saved Evaluation Snapshots History */}
+      <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+          <div>
+            <h3 className="font-display text-base font-semibold text-slate-900">
+              Riwayat Evaluasi Tersimpan
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Arsip lokal di perangkat Anda untuk memantau perkembangan mutu antar periode.
+            </p>
+          </div>
+          <span className="font-mono text-xs text-slate-500">
+            {history.length} catatan
+          </span>
+        </div>
+
+        {history.length === 0 ? (
+          <div className="py-10 px-6 text-center">
+            <p className="text-sm text-slate-700 font-medium">
+              Belum ada arsip evaluasi yang disimpan.
+            </p>
+            <p className="text-xs text-slate-500 mt-1">
+              Klik tombol &ldquo;Simpan Evaluasi&rdquo; di kanan atas untuk mencatat kondisi sekolah saat ini.
+            </p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-slate-50">
+                  <th className="py-3 px-6">Periode & Tanggal</th>
+                  <th className="py-3 px-4">Sekolah & Evaluator</th>
+                  <th className="py-3 px-4 text-right">Skor</th>
+                  <th className="py-3 px-4">Peringkat</th>
+                  <th className="py-3 px-4">Catatan Evaluasi</th>
+                  <th className="no-print py-3 px-6 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {history.map((snap) => (
+                  <tr key={snap.id} className="hover:bg-slate-50/70">
+                    <td className="py-3 px-6 align-top">
+                      <div className="font-medium text-slate-900">{snap.periodLabel}</div>
+                      <div className="font-mono text-xs text-slate-500 mt-0.5">
+                        {new Date(snap.createdAt).toLocaleDateString('id-ID', {
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
+                      </div>
+                    </td>
+                    <td className="py-3 px-4 align-top">
+                      <div className="text-slate-900">{snap.schoolName}</div>
+                      <div className="text-xs text-slate-500 mt-0.5">
+                        Oleh: {snap.evaluatorName} · {snap.academicYear}
+                      </div>
+                    </td>
+                    <td className="py-3 px-4 align-top text-right font-mono font-semibold text-slate-900 tabular-nums">
+                      {snap.overallScore} / 100
+                    </td>
+                    <td className="py-3 px-4 align-top font-display font-semibold text-slate-900">
+                      Mutu {snap.grade}
+                    </td>
+                    <td className="py-3 px-4 align-top text-xs text-slate-600 max-w-xs">
+                      {snap.notes || 'Tidak ada catatan tambahan.'}
+                    </td>
+                    <td className="no-print py-3 px-6 align-top text-right">
+                      <button
+                        type="button"
+                        onClick={() => onDeleteSnapshot(snap.id)}
+                        aria-label={`Hapus catatan ${snap.periodLabel}`}
+                        className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-red-700 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Hapus</span>
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

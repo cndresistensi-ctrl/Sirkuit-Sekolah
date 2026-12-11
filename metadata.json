@@ -1,0 +1,6 @@
+{
+  "name": "SirkuitSekolah",
+  "description": "Aplikasi sistem manajemen sekolah sederhana dengan analogi papan sirkuit elektronik (PCB), pemantauan indikator kinerja, dan evaluasi mutu terpadu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

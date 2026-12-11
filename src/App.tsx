@@ -1,0 +1,412 @@
+import { useEffect, useMemo, useState } from 'react';
+import { AnalogyGuideView } from './components/AnalogyGuideView';
+import { ComponentInspector } from './components/ComponentInspector';
+import { EvaluationView } from './components/EvaluationView';
+import { ActiveTab, Header } from './components/Header';
+import { IndicatorsTableView } from './components/IndicatorsTableView';
+import { PcbBoardStage } from './components/PcbBoardStage';
+import { SaveEvaluationModal } from './components/SaveEvaluationModal';
+import { StatusIndicator } from './components/StatusIndicator';
+import {
+  DEFAULT_SCHOOL_PROFILE,
+  INITIAL_PCB_COMPONENTS,
+  PCB_TRACES,
+  SCENARIO_PRESETS,
+} from './data/pcbSchoolData';
+import {
+  ComponentId,
+  EvaluationSnapshot,
+  PcbComponent,
+  ScenarioPreset,
+  SchoolProfile,
+} from './types/schoolPcb';
+import { evaluateSchoolCircuit } from './utils/evaluationEngine';
+
+const STORAGE_KEYS = {
+  PROFILE: 'sirkuit_sekolah_profile_v1',
+  COMPONENTS: 'sirkuit_sekolah_components_v1',
+  HISTORY: 'sirkuit_sekolah_history_v1',
+};
+
+function loadInitialComponents(): PcbComponent[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.COMPONENTS);
+    if (!raw) return INITIAL_PCB_COMPONENTS;
+    const saved = JSON.parse(raw) as Record<string, { value: number; target: number }>;
+    return INITIAL_PCB_COMPONENTS.map((comp) => ({
+      ...comp,
+      indicators: comp.indicators.map((ind) => {
+        const override = saved[ind.id];
+        if (!override) return ind;
+        return {
+          ...ind,
+          value: typeof override.value === 'number' ? override.value : ind.value,
+          target: typeof override.target === 'number' ? override.target : ind.target,
+        };
+      }),
+    }));
+  } catch {
+    return INITIAL_PCB_COMPONENTS;
+  }
+}
+
+function loadInitialProfile(): SchoolProfile {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.PROFILE);
+    if (!raw) return DEFAULT_SCHOOL_PROFILE;
+    return { ...DEFAULT_SCHOOL_PROFILE, ...JSON.parse(raw) };
+  } catch {
+    return DEFAULT_SCHOOL_PROFILE;
+  }
+}
+
+function loadInitialHistory(): EvaluationSnapshot[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('pcb');
+  const [profile, setProfile] = useState<SchoolProfile>(loadInitialProfile);
+  const [components, setComponents] = useState<PcbComponent[]>(loadInitialComponents);
+  const [history, setHistory] = useState<EvaluationSnapshot[]>(loadInitialHistory);
+  const [selectedId, setSelectedId] = useState<ComponentId>('U1');
+  const [activeScenarioId, setActiveScenarioId] = useState<string | null>('baseline');
+  const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
+  const [savedNotice, setSavedNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(profile));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [profile]);
+
+  useEffect(() => {
+    try {
+      const compactMap: Record<string, { value: number; target: number }> = {};
+      for (const comp of components) {
+        for (const ind of comp.indicators) {
+          compactMap[ind.id] = { value: ind.value, target: ind.target };
+        }
+      }
+      localStorage.setItem(STORAGE_KEYS.COMPONENTS, JSON.stringify(compactMap));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [components]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [history]);
+
+  const evaluation = useMemo(
+    () => evaluateSchoolCircuit(components, PCB_TRACES),
+    [components]
+  );
+
+  const selectedComponent = useMemo(
+    () => components.find((c) => c.id === selectedId) ?? components[0],
+    [components, selectedId]
+  );
+
+  const selectedEvaluation = useMemo(
+    () =>
+      evaluation.componentEvaluations.find((e) => e.id === selectedId) ??
+      evaluation.componentEvaluations[0],
+    [evaluation, selectedId]
+  );
+
+  const handleUpdateIndicator = (indicatorId: string, newValue: number) => {
+    setActiveScenarioId(null);
+    setComponents((prev) =>
+      prev.map((comp) => ({
+        ...comp,
+        indicators: comp.indicators.map((ind) =>
+          ind.id === indicatorId ? { ...ind, value: newValue } : ind
+        ),
+      }))
+    );
+  };
+
+  const handleUpdateTarget = (indicatorId: string, newTarget: number) => {
+    setComponents((prev) =>
+      prev.map((comp) => ({
+        ...comp,
+        indicators: comp.indicators.map((ind) =>
+          ind.id === indicatorId ? { ...ind, target: newTarget } : ind
+        ),
+      }))
+    );
+  };
+
+  const handleApplyScenario = (scenario: ScenarioPreset) => {
+    setActiveScenarioId(scenario.id);
+    setComponents((prev) =>
+      prev.map((comp) => ({
+        ...comp,
+        indicators: comp.indicators.map((ind) => ({
+          ...ind,
+          value: scenario.values[ind.id] ?? ind.value,
+        })),
+      }))
+    );
+  };
+
+  const handleResetDefault = () => {
+    setActiveScenarioId('baseline');
+    setComponents(INITIAL_PCB_COMPONENTS);
+  };
+
+  const handleSaveSnapshot = ({
+    periodLabel,
+    evaluatorName,
+    notes,
+  }: {
+    periodLabel: string;
+    evaluatorName: string;
+    notes: string;
+  }) => {
+    const componentScores = evaluation.componentEvaluations.reduce(
+      (acc, item) => {
+        acc[item.id] = item.score;
+        return acc;
+      },
+      {} as Record<ComponentId, number>
+    );
+
+    const newSnapshot: EvaluationSnapshot = {
+      id: `eval_${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      periodLabel,
+      evaluatorName,
+      schoolName: profile.schoolName,
+      academicYear: profile.academicYear,
+      overallScore: evaluation.overallScore,
+      grade: evaluation.grade,
+      notes,
+      componentScores,
+    };
+
+    setHistory((prev) => [newSnapshot, ...prev]);
+    setSavedNotice(`Evaluasi "${periodLabel}" berhasil disimpan ke riwayat lokal.`);
+    setTimeout(() => setSavedNotice(null), 4500);
+  };
+
+  const handleDeleteSnapshot = (id: string) => {
+    setHistory((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleInspectOnBoard = (id: ComponentId) => {
+    setSelectedId(id);
+    setActiveTab('pcb');
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <Header
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        onOpenSaveModal={() => setIsSaveModalOpen(true)}
+      />
+
+      <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
+        {savedNotice && (
+          <div
+            role="status"
+            className="no-print px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-lg text-sm text-emerald-900 flex items-center justify-between gap-4"
+          >
+            <span>{savedNotice}</span>
+            <button
+              type="button"
+              onClick={() => setActiveTab('evaluation')}
+              className="text-xs font-semibold text-emerald-800 hover:underline whitespace-nowrap shrink-0"
+            >
+              Lihat Riwayat →
+            </button>
+          </div>
+        )}
+
+        {activeTab === 'pcb' && (
+          <>
+            {/* Compact Context & KPI Summary Bar */}
+            <section className="bg-white border border-slate-200 rounded-xl px-5 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <span>{profile.schoolName}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{profile.level}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{profile.academicYear}</span>
+                </div>
+                <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1 text-balance">
+                  Pemantauan Sistem Manajemen Sekolah Berbasis Sirkuit PCB
+                </h1>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-6 sm:gap-8 shrink-0">
+                <div>
+                  <div className="text-xs text-slate-500">Kesehatan Sirkuit</div>
+                  <div className="flex items-center gap-2.5 mt-0.5">
+                    <span className="font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+                      {evaluation.overallScore}%
+                    </span>
+                    <StatusIndicator status={evaluation.overallStatus} />
+                  </div>
+                </div>
+
+                <div className="h-9 w-px bg-slate-200 hidden sm:block" aria-hidden="true" />
+
+                <div>
+                  <div className="text-xs text-slate-500">Peringkat Mutu</div>
+                  <div className="font-display text-2xl font-bold text-slate-900 mt-0.5">
+                    {evaluation.grade}
+                  </div>
+                </div>
+
+                <div className="h-9 w-px bg-slate-200 hidden sm:block" aria-hidden="true" />
+
+                <div>
+                  <div className="text-xs text-slate-500">Indikator Tercapai</div>
+                  <div className="font-mono text-2xl font-semibold text-slate-900 tabular-nums mt-0.5">
+                    {evaluation.passedIndicatorsCount}/{evaluation.totalIndicatorsCount}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('evaluation')}
+                  className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                >
+                  Buka Evaluasi Lengkap
+                </button>
+              </div>
+            </section>
+
+            {/* Two-Zone Interactive Stage + Inspector */}
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+              <div className="xl:col-span-8 space-y-4">
+                <PcbBoardStage
+                  components={components}
+                  componentEvaluations={evaluation.componentEvaluations}
+                  traceHealthList={evaluation.traceHealthList}
+                  selectedId={selectedId}
+                  onSelectComponent={setSelectedId}
+                  scenarios={SCENARIO_PRESETS}
+                  activeScenarioId={activeScenarioId}
+                  onApplyScenario={handleApplyScenario}
+                  onResetDefault={handleResetDefault}
+                />
+
+                {/* Quick Component Switcher Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                  {evaluation.componentEvaluations.map((compEval) => {
+                    const isSelected = compEval.id === selectedId;
+                    return (
+                      <button
+                        key={compEval.id}
+                        type="button"
+                        onClick={() => setSelectedId(compEval.id)}
+                        className={`text-left p-3 rounded-lg border transition-colors ${
+                          isSelected
+                            ? 'bg-emerald-950 text-white border-emerald-900'
+                            : 'bg-white text-slate-900 border-slate-200 hover:border-slate-300'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-1">
+                          <span
+                            className={`font-mono text-xs font-semibold ${
+                              isSelected ? 'text-amber-400' : 'text-emerald-800'
+                            }`}
+                          >
+                            {compEval.id}
+                          </span>
+                          <span className="font-mono text-xs font-semibold tabular-nums">
+                            {compEval.score}%
+                          </span>
+                        </div>
+                        <div
+                          className={`text-xs font-medium mt-1 truncate ${
+                            isSelected ? 'text-slate-100' : 'text-slate-700'
+                          }`}
+                        >
+                          {compEval.schoolUnit}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="xl:col-span-4">
+                <ComponentInspector
+                  component={selectedComponent}
+                  evaluation={selectedEvaluation}
+                  onUpdateIndicator={handleUpdateIndicator}
+                />
+              </div>
+            </div>
+          </>
+        )}
+
+        {activeTab === 'indicators' && (
+          <IndicatorsTableView
+            profile={profile}
+            onUpdateProfile={setProfile}
+            components={components}
+            onUpdateIndicator={handleUpdateIndicator}
+            onUpdateTarget={handleUpdateTarget}
+            onSelectComponentOnBoard={handleInspectOnBoard}
+          />
+        )}
+
+        {activeTab === 'evaluation' && (
+          <EvaluationView
+            profile={profile}
+            components={components}
+            evaluation={evaluation}
+            history={history}
+            onDeleteSnapshot={handleDeleteSnapshot}
+            onOpenSaveModal={() => setIsSaveModalOpen(true)}
+            onInspectComponent={handleInspectOnBoard}
+          />
+        )}
+
+        {activeTab === 'analogy' && (
+          <AnalogyGuideView
+            components={components}
+            onInspectOnBoard={handleInspectOnBoard}
+          />
+        )}
+      </main>
+
+      <footer className="no-print border-t border-slate-200 bg-white mt-auto">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+          <span>
+            SirkuitSekolah · Perangkat bantu manajemen & evaluasi mutu sekolah gratis berbasis peramban.
+          </span>
+          <span>Data tersimpan otomatis di penyimpanan lokal perangkat Anda.</span>
+        </div>
+      </footer>
+
+      <SaveEvaluationModal
+        isOpen={isSaveModalOpen}
+        onClose={() => setIsSaveModalOpen(false)}
+        profile={profile}
+        evaluation={evaluation}
+        onSave={handleSaveSnapshot}
+      />
+    </div>
+  );
+}

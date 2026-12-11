@@ -1,0 +1,494 @@
+import { Fragment, useMemo, useState } from 'react';
+import { ChevronDown, ChevronUp, Search } from 'lucide-react';
+import {
+  ComponentId,
+  HealthStatus,
+  PcbComponent,
+  SchoolProfile,
+} from '../types/schoolPcb';
+import { getHealthStatus } from '../utils/evaluationEngine';
+import { StatusIndicator } from './StatusIndicator';
+
+interface IndicatorsTableViewProps {
+  profile: SchoolProfile;
+  onUpdateProfile: (profile: SchoolProfile) => void;
+  components: PcbComponent[];
+  onUpdateIndicator: (indicatorId: string, newValue: number) => void;
+  onUpdateTarget: (indicatorId: string, newTarget: number) => void;
+  onSelectComponentOnBoard: (id: ComponentId) => void;
+}
+
+export function IndicatorsTableView({
+  profile,
+  onUpdateProfile,
+  components,
+  onUpdateIndicator,
+  onUpdateTarget,
+  onSelectComponentOnBoard,
+}: IndicatorsTableViewProps) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [componentFilter, setComponentFilter] = useState<'ALL' | ComponentId>('ALL');
+  const [statusFilter, setStatusFilter] = useState<'ALL' | HealthStatus>('ALL');
+  const [expandedRowIds, setExpandedRowIds] = useState<Record<string, boolean>>({
+    u1_rkjm: true,
+  });
+
+  const allRows = useMemo(() => {
+    return components.flatMap((comp) =>
+      comp.indicators.map((ind) => ({
+        component: comp,
+        indicator: ind,
+        status: getHealthStatus(ind.value),
+        gap: ind.value - ind.target,
+      }))
+    );
+  }, [components]);
+
+  const filteredRows = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return allRows.filter((row) => {
+      if (componentFilter !== 'ALL' && row.component.id !== componentFilter) {
+        return false;
+      }
+      if (statusFilter !== 'ALL' && row.status !== statusFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        row.indicator.name.toLowerCase().includes(q) ||
+        row.indicator.code.toLowerCase().includes(q) ||
+        row.indicator.description.toLowerCase().includes(q) ||
+        row.indicator.concreteExample.toLowerCase().includes(q) ||
+        row.indicator.evidence.toLowerCase().includes(q) ||
+        row.component.schoolUnit.toLowerCase().includes(q) ||
+        row.component.id.toLowerCase().includes(q)
+      );
+    });
+  }, [allRows, searchQuery, componentFilter, statusFilter]);
+
+  const areAllExpanded =
+    filteredRows.length > 0 &&
+    filteredRows.every((row) => expandedRowIds[row.indicator.id]);
+
+  const toggleRow = (id: string) => {
+    setExpandedRowIds((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
+
+  const toggleAllRows = () => {
+    if (areAllExpanded) {
+      setExpandedRowIds({});
+    } else {
+      const next: Record<string, boolean> = {};
+      for (const row of filteredRows) {
+        next[row.indicator.id] = true;
+      }
+      setExpandedRowIds(next);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* School Identity Configuration */}
+      <section className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
+          <div>
+            <h2 className="font-display text-base font-semibold text-slate-900">
+              Identitas Satuan Pendidikan
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Data ini otomatis tercantum pada laporan evaluasi dan ekspor CSV.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+          <div>
+            <label htmlFor="schoolName" className="block text-xs font-medium text-slate-600 mb-1">
+              Nama Sekolah
+            </label>
+            <input
+              id="schoolName"
+              type="text"
+              value={profile.schoolName}
+              onChange={(e) => onUpdateProfile({ ...profile, schoolName: e.target.value })}
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="principalName" className="block text-xs font-medium text-slate-600 mb-1">
+              Kepala Sekolah
+            </label>
+            <input
+              id="principalName"
+              type="text"
+              value={profile.principalName}
+              onChange={(e) => onUpdateProfile({ ...profile, principalName: e.target.value })}
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="academicYear" className="block text-xs font-medium text-slate-600 mb-1">
+              Tahun Ajaran & Semester
+            </label>
+            <input
+              id="academicYear"
+              type="text"
+              value={profile.academicYear}
+              onChange={(e) => onUpdateProfile({ ...profile, academicYear: e.target.value })}
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="schoolLevel" className="block text-xs font-medium text-slate-600 mb-1">
+              Jenjang
+            </label>
+            <select
+              id="schoolLevel"
+              value={profile.level}
+              onChange={(e) =>
+                onUpdateProfile({
+                  ...profile,
+                  level: e.target.value as SchoolProfile['level'],
+                })
+              }
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            >
+              <option value="SD / MI">SD / MI</option>
+              <option value="SMP / MTs">SMP / MTs</option>
+              <option value="SMA / MA">SMA / MA</option>
+              <option value="SMK">SMK</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      {/* Indicators Matrix Table */}
+      <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h2 className="font-display text-base font-semibold text-slate-900">
+              Daftar Indikator Kinerja Sekolah (24 Parameter)
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Dilengkapi rumus perhitungan, bukti fisik, analogi PCB, rubrik mutu, dan contoh kasus sekolah.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative">
+              <Search
+                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari indikator, bukti, contoh..."
+                aria-label="Cari indikator sekolah"
+                className="pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg w-60 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              />
+            </div>
+
+            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+              {(['ALL', 'optimal', 'waspada', 'kritis'] as const).map((st) => {
+                const label =
+                  st === 'ALL'
+                    ? 'Semua'
+                    : st === 'optimal'
+                    ? 'Optimal'
+                    : st === 'waspada'
+                    ? 'Waspada'
+                    : 'Kritis';
+                return (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => setStatusFilter(st)}
+                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                      statusFilter === st
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={toggleAllRows}
+              className="px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              {areAllExpanded ? 'Ringkas Semua' : 'Buka Semua Contoh'}
+            </button>
+          </div>
+        </div>
+
+        {/* Component Filter Strip */}
+        <div className="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto">
+          <button
+            type="button"
+            onClick={() => setComponentFilter('ALL')}
+            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              componentFilter === 'ALL'
+                ? 'bg-slate-900 text-white'
+                : 'text-slate-600 hover:bg-slate-200/70'
+            }`}
+          >
+            Semua Komponen ({allRows.length})
+          </button>
+          {components.map((comp) => (
+            <button
+              key={comp.id}
+              type="button"
+              onClick={() => setComponentFilter(comp.id)}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                componentFilter === comp.id
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:bg-slate-200/70'
+              }`}
+            >
+              {comp.id} · {comp.schoolUnit.split('&')[0].trim()}
+            </button>
+          ))}
+        </div>
+
+        {filteredRows.length === 0 ? (
+          <div className="py-12 px-6 text-center">
+            <p className="text-sm font-medium text-slate-800">
+              Tidak ada indikator yang cocok dengan filter saat ini.
+            </p>
+            <p className="text-xs text-slate-500 mt-1">
+              Ubah kata kunci pencarian atau pilih filter komponen lain.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setComponentFilter('ALL');
+                setStatusFilter('ALL');
+              }}
+              className="mt-4 px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+            >
+              Tampilkan Semua Indikator
+            </button>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-white">
+                  <th className="py-3 px-5">Komponen PCB</th>
+                  <th className="py-3 px-4">Indikator & Contoh</th>
+                  <th className="py-3 px-4 w-40">Penyesuaian</th>
+                  <th className="py-3 px-4 text-right">Aktual</th>
+                  <th className="py-3 px-4 text-right">Target</th>
+                  <th className="py-3 px-4 text-right">Selisih</th>
+                  <th className="py-3 px-5">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {filteredRows.map(({ component, indicator, status, gap }) => {
+                  const isExpanded = Boolean(expandedRowIds[indicator.id]);
+                  return (
+                    <Fragment key={indicator.id}>
+                      <tr className="hover:bg-slate-50/80 transition-colors">
+                        <td className="py-3.5 px-5 align-top">
+                          <button
+                            type="button"
+                            onClick={() => onSelectComponentOnBoard(component.id)}
+                            className="text-left group focus:outline-none"
+                          >
+                            <div className="font-mono text-xs font-semibold text-emerald-800 group-hover:underline">
+                              {component.id} · {component.partName.split('(')[0].trim()}
+                            </div>
+                            <div className="text-xs text-slate-500 mt-0.5">
+                              {component.schoolUnit}
+                            </div>
+                          </button>
+                        </td>
+
+                        <td className="py-3.5 px-4 align-top max-w-md">
+                          <div className="font-medium text-slate-900">
+                            <span className="font-mono text-xs text-slate-500 mr-1.5">
+                              {indicator.code}
+                            </span>
+                            {indicator.name}
+                          </div>
+                          <div className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                            {indicator.description}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => toggleRow(indicator.id)}
+                            aria-expanded={isExpanded}
+                            className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-emerald-800 hover:underline"
+                          >
+                            <span>
+                              {isExpanded ? 'Sembunyikan detail & contoh' : 'Lihat rumus, bukti & contoh'}
+                            </span>
+                            {isExpanded ? (
+                              <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                            ) : (
+                              <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                            )}
+                          </button>
+                        </td>
+
+                        <td className="py-3.5 px-4 align-middle">
+                          <input
+                            type="range"
+                            min={0}
+                            max={100}
+                            value={indicator.value}
+                            aria-label={`Geser nilai ${indicator.name}`}
+                            onChange={(e) =>
+                              onUpdateIndicator(indicator.id, Number(e.target.value))
+                            }
+                            className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-700"
+                          />
+                        </td>
+
+                        <td className="py-3.5 px-4 align-middle text-right">
+                          <div className="inline-flex items-center justify-end gap-1">
+                            <input
+                              type="number"
+                              min={0}
+                              max={100}
+                              value={indicator.value}
+                              aria-label={`Nilai aktual ${indicator.name}`}
+                              onChange={(e) => {
+                                const val = Math.max(
+                                  0,
+                                  Math.min(100, Number(e.target.value) || 0)
+                                );
+                                onUpdateIndicator(indicator.id, val);
+                              }}
+                              className="w-16 px-2 py-1 text-right font-mono text-sm font-medium border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                            />
+                            <span className="font-mono text-xs text-slate-500 w-5 text-left">
+                              {indicator.unit === '%' ? '%' : 'pt'}
+                            </span>
+                          </div>
+                        </td>
+
+                        <td className="py-3.5 px-4 align-middle text-right">
+                          <div className="inline-flex items-center justify-end gap-1">
+                            <input
+                              type="number"
+                              min={0}
+                              max={100}
+                              value={indicator.target}
+                              aria-label={`Target ${indicator.name}`}
+                              onChange={(e) => {
+                                const val = Math.max(
+                                  0,
+                                  Math.min(100, Number(e.target.value) || 0)
+                                );
+                                onUpdateTarget(indicator.id, val);
+                              }}
+                              className="w-16 px-2 py-1 text-right font-mono text-sm text-slate-600 border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                            />
+                            <span className="font-mono text-xs text-slate-400 w-5 text-left">
+                              {indicator.unit === '%' ? '%' : 'pt'}
+                            </span>
+                          </div>
+                        </td>
+
+                        <td className="py-3.5 px-4 align-middle text-right font-mono text-xs font-medium tabular-nums">
+                          <span className={gap >= 0 ? 'text-emerald-700' : 'text-red-700'}>
+                            {gap >= 0 ? `+${gap}` : gap}
+                          </span>
+                        </td>
+
+                        <td className="py-3.5 px-5 align-middle">
+                          <StatusIndicator status={status} />
+                        </td>
+                      </tr>
+
+                      {isExpanded && (
+                        <tr className="bg-slate-50/75">
+                          <td colSpan={7} className="px-5 py-4">
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+                              <div className="lg:col-span-6 space-y-2.5">
+                                <div>
+                                  <div className="font-semibold text-slate-800">
+                                    Rumus & Cara Menghitung
+                                  </div>
+                                  <div className="font-mono text-slate-700 mt-0.5">
+                                    {indicator.formula}
+                                  </div>
+                                </div>
+                                <div>
+                                  <div className="font-semibold text-slate-800">
+                                    Bukti Fisik / Sumber Data Sekolah
+                                  </div>
+                                  <div className="text-slate-600 mt-0.5 leading-relaxed">
+                                    {indicator.evidence}
+                                  </div>
+                                </div>
+                                <div>
+                                  <div className="font-semibold text-slate-800">
+                                    Analogi Teknis pada PCB
+                                  </div>
+                                  <div className="text-slate-600 mt-0.5 leading-relaxed">
+                                    {indicator.pcbMetricAnalogy}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="lg:col-span-6 space-y-3">
+                                <div className="p-3.5 bg-white border border-slate-200 rounded-lg">
+                                  <div className="font-semibold text-slate-900 mb-1">
+                                    Contoh Kasus & Perhitungan di Sekolah
+                                  </div>
+                                  <p className="text-slate-700 leading-relaxed">
+                                    {indicator.concreteExample}
+                                  </p>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                  <div>
+                                    <div className="font-semibold text-emerald-800">Optimal</div>
+                                    <div className="text-slate-600 mt-0.5 leading-snug">
+                                      {indicator.rubric.optimal}
+                                    </div>
+                                  </div>
+                                  <div>
+                                    <div className="font-semibold text-amber-800">Waspada</div>
+                                    <div className="text-slate-600 mt-0.5 leading-snug">
+                                      {indicator.rubric.waspada}
+                                    </div>
+                                  </div>
+                                  <div>
+                                    <div className="font-semibold text-red-800">Kritis</div>
+                                    <div className="text-slate-600 mt-0.5 leading-snug">
+                                      {indicator.rubric.kritis}
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
