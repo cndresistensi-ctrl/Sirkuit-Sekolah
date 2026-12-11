@@ -305,10 +305,22 @@ export function EvaluationView({
                   )}
 
                   <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                    {finding.shortcoming && (
+                      <div>
+                        <span className="font-semibold text-slate-900">Kekurangan terdeteksi: </span>
+                        <span>{finding.shortcoming}</span>
+                      </div>
+                    )}
                     <div>
                       <span className="font-semibold text-slate-900">Solusi cepat (1–2 pekan): </span>
-                      <span>{finding.quickFix}</span>
+                      <span>{finding.priorityAction}</span>
                     </div>
+                    {finding.actionExample && (
+                      <div>
+                        <span className="font-semibold text-slate-900">Tindakan nyata: </span>
+                        <span>{finding.actionExample}</span>
+                      </div>
+                    )}
                     <div>
                       <span className="font-semibold text-slate-900">Solusi sistemik (1 semester): </span>
                       <span>{finding.systemicFix}</span>

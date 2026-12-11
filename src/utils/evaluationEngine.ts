@@ -2,6 +2,7 @@ import {
   COMPONENT_CALIBRATION_PLAYBOOK,
   INDICATOR_SOLUTIONS,
 } from '../data/indicatorSolutions';
+import { INDICATOR_STATE_GUIDANCE } from '../data/indicatorStateGuidance';
 import {
   CircuitEvaluationResult,
   ComponentEvaluation,
@@ -112,7 +113,9 @@ export function evaluateSchoolCircuit(
         });
 
       const weakest = compEval.weakestIndicator;
+      const weakestStatus = getHealthStatus(weakest.value);
       const sol = INDICATOR_SOLUTIONS[weakest.id];
+      const stateGuidance = INDICATOR_STATE_GUIDANCE[weakest.id]?.[weakestStatus];
       const playbook = COMPONENT_CALIBRATION_PLAYBOOK[compEval.id];
 
       return {
@@ -127,7 +130,10 @@ export function evaluateSchoolCircuit(
         weakestIndicatorName: weakest.name,
         weakestScore: weakest.value,
         weakestTarget: weakest.target,
-        priorityAction: weakest.actionAdvice,
+        weakestStatus,
+        shortcoming: stateGuidance?.shortcoming ?? '',
+        actionExample: stateGuidance?.actionExample ?? '',
+        priorityAction: stateGuidance?.solution ?? sol?.quickFix ?? weakest.actionAdvice,
         quickFix: sol?.quickFix ?? weakest.actionAdvice,
         systemicFix: sol?.systemicFix ?? weakest.actionAdvice,
         picUnit: sol?.picUnit ?? compEval.schoolUnit,
@@ -180,6 +186,9 @@ export function exportIndicatorsToCsv(
     'Target',
     'Satuan',
     'Status Indikator',
+    'Kekurangan Kondisi Saat Ini',
+    'Solusi Sesuai Kondisi',
+    'Contoh Tindakan Dilaksanakan',
     'Solusi Cepat (1-2 Pekan)',
     'Solusi Sistemik (1 Semester)',
     'Penanggung Jawab (PIC)',
@@ -187,8 +196,10 @@ export function exportIndicatorsToCsv(
 
   const rows = components.flatMap((comp) =>
     comp.indicators.map((ind) => {
+      const indStatus = getHealthStatus(ind.value);
       const status = ind.value >= ind.target ? 'Memenuhi Target' : ind.value >= 60 ? 'Perlu Peningkatan' : 'Kritis';
       const sol = INDICATOR_SOLUTIONS[ind.id];
+      const guidance = INDICATOR_STATE_GUIDANCE[ind.id]?.[indStatus];
       return [
         profile.schoolName,
         profile.academicYear,
@@ -204,6 +215,9 @@ export function exportIndicatorsToCsv(
         String(ind.target),
         ind.unit,
         status,
+        guidance?.shortcoming ?? '',
+        guidance?.solution ?? sol?.quickFix ?? ind.actionAdvice,
+        guidance?.actionExample ?? '',
         sol?.quickFix ?? ind.actionAdvice,
         sol?.systemicFix ?? '',
         sol?.picUnit ?? comp.schoolUnit,
@@ -226,6 +240,9 @@ export function exportIndicatorsToCsv(
     '85',
     'poin',
     `Peringkat ${evaluation.grade} (${evaluation.gradeLabel})`,
+    '',
+    '',
+    '',
     '',
     '',
     '',

@@ -97,6 +97,12 @@ export interface IndicatorSolution {
   circuitImpact: string;
 }
 
+export interface StateGuidance {
+  shortcoming: string;
+  solution: string;
+  actionExample: string;
+}
+
 export interface ComponentPlaybook {
   title: string;
   steps: string[];
@@ -114,6 +120,9 @@ export interface DiagnosticFinding {
   weakestIndicatorName: string;
   weakestScore: number;
   weakestTarget: number;
+  weakestStatus: HealthStatus;
+  shortcoming: string;
+  actionExample: string;
   priorityAction: string;
   quickFix: string;
   systemicFix: string;

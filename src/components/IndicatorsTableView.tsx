@@ -1,6 +1,7 @@
 import { Fragment, useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Search } from 'lucide-react';
 import { INDICATOR_SOLUTIONS } from '../data/indicatorSolutions';
+import { INDICATOR_STATE_GUIDANCE } from '../data/indicatorStateGuidance';
 import {
   ComponentId,
   HealthStatus,
@@ -346,7 +347,7 @@ export function IndicatorsTableView({
                           </button>
                         </td>
 
-                        <td className="py-3.5 px-4 align-middle">
+                        <td className="py-3.5 px-4 align-middle space-y-1.5">
                           <input
                             type="range"
                             min={0}
@@ -358,6 +359,43 @@ export function IndicatorsTableView({
                             }
                             className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-700"
                           />
+                          <div className="flex items-center justify-between gap-1 text-[11px]">
+                            <button
+                              type="button"
+                              onClick={() => onUpdateIndicator(indicator.id, 45)}
+                              className={`hover:underline ${
+                                status === 'kritis'
+                                  ? 'font-semibold text-red-700'
+                                  : 'text-slate-500'
+                              }`}
+                            >
+                              Kritis
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onUpdateIndicator(indicator.id, 70)}
+                              className={`hover:underline ${
+                                status === 'waspada'
+                                  ? 'font-semibold text-amber-700'
+                                  : 'text-slate-500'
+                              }`}
+                            >
+                              Waspada
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onUpdateIndicator(indicator.id, Math.max(88, indicator.target))
+                              }
+                              className={`hover:underline ${
+                                status === 'optimal'
+                                  ? 'font-semibold text-emerald-700'
+                                  : 'text-slate-500'
+                              }`}
+                            >
+                              Optimal
+                            </button>
+                          </div>
                         </td>
 
                         <td className="py-3.5 px-4 align-middle text-right">
@@ -419,86 +457,117 @@ export function IndicatorsTableView({
 
                       {isExpanded && (() => {
                         const sol = INDICATOR_SOLUTIONS[indicator.id];
+                        const guidance = INDICATOR_STATE_GUIDANCE[indicator.id]?.[status];
+                        const stateBoxClass =
+                          status === 'kritis'
+                            ? 'bg-red-50/75 border-red-200'
+                            : status === 'waspada'
+                            ? 'bg-amber-50/75 border-amber-200'
+                            : 'bg-emerald-50/60 border-emerald-200';
+
                         return (
                           <tr className="bg-slate-50/75">
                             <td colSpan={7} className="px-5 py-4">
-                              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
-                                <div className="lg:col-span-5 space-y-2.5">
-                                  <div>
-                                    <div className="font-semibold text-slate-800">
-                                      Rumus & Cara Menghitung
-                                    </div>
-                                    <div className="font-mono text-slate-700 mt-0.5">
-                                      {indicator.formula}
-                                    </div>
-                                  </div>
-                                  <div>
-                                    <div className="font-semibold text-slate-800">
-                                      Bukti Fisik / Sumber Data Sekolah
-                                    </div>
-                                    <div className="text-slate-600 mt-0.5 leading-relaxed">
-                                      {indicator.evidence}
-                                    </div>
-                                  </div>
-                                  <div>
-                                    <div className="font-semibold text-slate-800">
-                                      Analogi Teknis pada PCB
-                                    </div>
-                                    <div className="text-slate-600 mt-0.5 leading-relaxed">
-                                      {indicator.pcbMetricAnalogy}
-                                    </div>
-                                  </div>
-                                </div>
-
-                                <div className="lg:col-span-7 space-y-3">
-                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                    <div className="p-3.5 bg-white border border-slate-200 rounded-lg">
+                              <div className="space-y-3 text-xs">
+                                {guidance && (
+                                  <div
+                                    className={`p-3.5 border rounded-lg grid grid-cols-1 lg:grid-cols-3 gap-4 leading-relaxed ${stateBoxClass}`}
+                                  >
+                                    <div>
                                       <div className="font-semibold text-slate-900 mb-1">
-                                        Contoh Kasus & Perhitungan
+                                        Kekurangan ({status === 'kritis' ? 'Kritis' : status === 'waspada' ? 'Waspada' : 'Optimal'})
                                       </div>
-                                      <p className="text-slate-700 leading-relaxed">
-                                        {indicator.concreteExample}
-                                      </p>
+                                      <p className="text-slate-700">{guidance.shortcoming}</p>
                                     </div>
+                                    <div>
+                                      <div className="font-semibold text-slate-900 mb-1">
+                                        Solusi Sesuai Kondisi
+                                      </div>
+                                      <p className="text-slate-700">{guidance.solution}</p>
+                                    </div>
+                                    <div>
+                                      <div className="font-semibold text-slate-900 mb-1">
+                                        Contoh Tindakan yang Harus Dilaksanakan
+                                      </div>
+                                      <p className="text-slate-700">{guidance.actionExample}</p>
+                                    </div>
+                                  </div>
+                                )}
 
-                                    {sol && (
-                                      <div className="p-3.5 bg-emerald-50/60 border border-emerald-200 rounded-lg space-y-1.5">
-                                        <div className="font-semibold text-emerald-900">
-                                          Solusi & Tindak Lanjut
+                                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                  <div className="lg:col-span-5 space-y-2.5">
+                                    <div>
+                                      <div className="font-semibold text-slate-800">
+                                        Rumus & Cara Menghitung
+                                      </div>
+                                      <div className="font-mono text-slate-700 mt-0.5">
+                                        {indicator.formula}
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <div className="font-semibold text-slate-800">
+                                        Bukti Fisik / Sumber Data Sekolah
+                                      </div>
+                                      <div className="text-slate-600 mt-0.5 leading-relaxed">
+                                        {indicator.evidence}
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <div className="font-semibold text-slate-800">
+                                        Analogi Teknis pada PCB
+                                      </div>
+                                      <div className="text-slate-600 mt-0.5 leading-relaxed">
+                                        {indicator.pcbMetricAnalogy}
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div className="lg:col-span-7 space-y-3">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                      <div className="p-3.5 bg-white border border-slate-200 rounded-lg">
+                                        <div className="font-semibold text-slate-900 mb-1">
+                                          Contoh Perhitungan Angka
                                         </div>
                                         <p className="text-slate-700 leading-relaxed">
-                                          <span className="font-semibold text-slate-900">Cepat: </span>
-                                          {sol.quickFix}
-                                        </p>
-                                        <p className="text-slate-700 leading-relaxed">
-                                          <span className="font-semibold text-slate-900">Sistemik: </span>
-                                          {sol.systemicFix}
-                                        </p>
-                                        <p className="text-slate-600">
-                                          <span className="font-semibold text-slate-800">Pelaksana: </span>
-                                          {sol.picUnit}
+                                          {indicator.concreteExample}
                                         </p>
                                       </div>
-                                    )}
-                                  </div>
 
-                                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                    <div>
-                                      <div className="font-semibold text-emerald-800">Optimal</div>
-                                      <div className="text-slate-600 mt-0.5 leading-snug">
-                                        {indicator.rubric.optimal}
-                                      </div>
+                                      {sol && (
+                                        <div className="p-3.5 bg-white border border-slate-200 rounded-lg space-y-1.5">
+                                          <div className="font-semibold text-slate-900">
+                                            Rencana Perbaikan Lanjutan
+                                          </div>
+                                          <p className="text-slate-700 leading-relaxed">
+                                            <span className="font-semibold">Sistemik: </span>
+                                            {sol.systemicFix}
+                                          </p>
+                                          <p className="text-slate-600">
+                                            <span className="font-semibold text-slate-800">Pelaksana: </span>
+                                            {sol.picUnit}
+                                          </p>
+                                        </div>
+                                      )}
                                     </div>
-                                    <div>
-                                      <div className="font-semibold text-amber-800">Waspada</div>
-                                      <div className="text-slate-600 mt-0.5 leading-snug">
-                                        {indicator.rubric.waspada}
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                      <div>
+                                        <div className="font-semibold text-emerald-800">Optimal</div>
+                                        <div className="text-slate-600 mt-0.5 leading-snug">
+                                          {indicator.rubric.optimal}
+                                        </div>
                                       </div>
-                                    </div>
-                                    <div>
-                                      <div className="font-semibold text-red-800">Kritis</div>
-                                      <div className="text-slate-600 mt-0.5 leading-snug">
-                                        {indicator.rubric.kritis}
+                                      <div>
+                                        <div className="font-semibold text-amber-800">Waspada</div>
+                                        <div className="text-slate-600 mt-0.5 leading-snug">
+                                          {indicator.rubric.waspada}
+                                        </div>
+                                      </div>
+                                      <div>
+                                        <div className="font-semibold text-red-800">Kritis</div>
+                                        <div className="text-slate-600 mt-0.5 leading-snug">
+                                          {indicator.rubric.kritis}
+                                        </div>
                                       </div>
                                     </div>
                                   </div>
