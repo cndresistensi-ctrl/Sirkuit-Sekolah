@@ -11,6 +11,56 @@ export const DEFAULT_SCHOOL_PROFILE: SchoolProfile = {
   principalName: 'Drs. Hendra Wijaya, M.Pd.',
   academicYear: '2026/2027 · Semester Ganjil',
   level: 'Pondok Pesantren',
+  vision:
+    'Terwujudnya generasi beriman, berakhlak mulia, unggul akademik-diniyah, serta mandiri dan sehat jiwa raga (sesuaikan dengan SK Visi lembaga).',
+  missions: [
+    'Hulu (Tata Kelola & Daya): Menyelaraskan kebijakan sekolah–pesantren dan dukungan sarpras asrama yang layak.',
+    'Proses (Kurikulum & Penggerak): Menjalankan pembelajaran aktif, diniyah, dan tahfidz secara seimbang tanpa kelelahan berlebih.',
+    'Proses (Kesiswaan & Kemitraan): Mengawal adab harian, perizinan aman, kesehatan UKS, dan komunikasi rutin wali santri.',
+    'Hilir (Profil Lulusan): Menghasilkan lulusan taat ibadah, tuntas hafalan/akademik, mandiri, dan siap melanjutkan studi.',
+  ],
+  graduateProfilePillars: [
+    {
+      id: 'gp_adab_ibadah',
+      title: 'Beriman, Beradab & Taat Ibadah',
+      measurableTarget:
+        '≥ 85% santri tertib shalat berjamaah, berakhlak asrama baik, dan berada di lingkungan aman',
+      targetScore: 85,
+      huluIndicatorIds: ['u1_sinkron_pengasuh', 'vr1_asrama_dapur'],
+      prosesIndicatorIds: ['q1_musyrif_asrama', 'j1_iklim_aman', 'j1_kesehatan_karakter'],
+      hilirIndicatorIds: ['ic2_mutu_tahfidz_adab'],
+    },
+    {
+      id: 'gp_tahfidz_diniyah',
+      title: 'Kuat Ilmu Diniyah, Tahfidz & Bahasa',
+      measurableTarget:
+        '≥ 85% santri mencapai target hafalan Al-Qur’an dan lulus ujian Diniyah tiap semester',
+      targetScore: 85,
+      huluIndicatorIds: ['u1_rkjm', 'm1_diniyah_tahfidz'],
+      prosesIndicatorIds: ['q1_hadir', 'q1_rasio', 'j1_perizinan_walisantri'],
+      hilirIndicatorIds: ['ic2_mutu_tahfidz_adab', 'ic2_supervisi'],
+    },
+    {
+      id: 'gp_akademik_literat',
+      title: 'Cerdas Akademik, Literasi & Bernalar',
+      measurableTarget:
+        '≥ 85% tuntas KKTP serta capaian literasi-numerasi Rapor Pendidikan kategori Baik',
+      targetScore: 85,
+      huluIndicatorIds: ['vr1_kelas', 'vr1_lab_ict', 'm1_perangkat'],
+      prosesIndicatorIds: ['m1_literasi', 'm1_asesmen_formatif', 'q1_inovasi'],
+      hilirIndicatorIds: ['ic2_ketuntasan', 'ic2_rapor_mutu'],
+    },
+    {
+      id: 'gp_mandiri_bugar',
+      title: 'Mandiri, Bugar & Siap Lanjut Studi',
+      measurableTarget:
+        '≥ 85% santri cukup istirahat tanpa kelelahan kronis, aktif berkarya, dan terpetakan studi lanjutnya',
+      targetScore: 85,
+      huluIndicatorIds: ['vr1_inventaris_aset', 'vr1_asrama_dapur'],
+      prosesIndicatorIds: ['j1_hadir_siswa', 'j1_ekskul', 'j1_kelelahan_santri'],
+      hilirIndicatorIds: ['ic2_kelulusan', 'ic2_audit_mutu'],
+    },
+  ],
 };
 
 export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [

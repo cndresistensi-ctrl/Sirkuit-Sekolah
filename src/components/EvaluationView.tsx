@@ -3,6 +3,7 @@ import {
   CircuitEvaluationResult,
   ComponentId,
   EvaluationSnapshot,
+  GraduatePillarEvaluation,
   PcbComponent,
   SchoolProfile,
 } from '../types/schoolPcb';
@@ -14,6 +15,7 @@ interface EvaluationViewProps {
   profile: SchoolProfile;
   components: PcbComponent[];
   evaluation: CircuitEvaluationResult;
+  pillarEvaluations: GraduatePillarEvaluation[];
   history: EvaluationSnapshot[];
   onDeleteSnapshot: (id: string) => void;
   onOpenSaveModal: () => void;
@@ -26,6 +28,7 @@ export function EvaluationView({
   profile,
   components,
   evaluation,
+  pillarEvaluations,
   history,
   onDeleteSnapshot,
   onOpenSaveModal,
@@ -176,6 +179,164 @@ export function EvaluationView({
                 : 'Memiliki indikator di bawah target'}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Visi, Misi & Profil Lulusan (Penelusuran Masalah Hulu ke Hilir) */}
+      <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 className="font-display text-base font-semibold text-slate-900">
+              Peta Keselarasan Visi, Misi & Profil Lulusan (Hulu ke Hilir)
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Melacak bagaimana kebijakan & daya (Hulu) serta pelaksanaan kelas/asrama (Proses) menentukan ketercapaian Profil Lulusan (Hilir).
+            </p>
+          </div>
+          <span className="font-mono text-xs font-semibold text-toska-800 bg-toska-50 border border-toska-200 px-2.5 py-1 rounded-md">
+            {pillarEvaluations.filter((p) => p.isTargetMet).length}/
+            {pillarEvaluations.length} pilar memenuhi target
+          </span>
+        </div>
+
+        {/* Visi & Misi Ringkas Lembaga */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 bg-slate-50 border border-slate-200 rounded-lg text-xs leading-relaxed">
+          <div className="lg:col-span-5 space-y-1">
+            <div className="font-semibold text-toska-800 uppercase tracking-wide text-[11px]">
+              Visi Satuan Pendidikan
+            </div>
+            <p className="text-sm font-medium text-slate-900 leading-snug">
+              {profile.vision}
+            </p>
+          </div>
+          <div className="lg:col-span-7 space-y-1 lg:border-l lg:border-slate-200 lg:pl-4">
+            <div className="font-semibold text-toska-800 uppercase tracking-wide text-[11px]">
+              Misi Utama (Hulu → Proses → Hilir)
+            </div>
+            <ol className="space-y-1 text-slate-700">
+              {profile.missions.map((misi, idx) => (
+                <li key={idx} className="flex gap-2">
+                  <span className="font-mono font-semibold text-toska-700 shrink-0">
+                    {idx + 1}.
+                  </span>
+                  <span>{misi}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        {/* 4 Pilar Profil Lulusan Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {pillarEvaluations.map((pe) => {
+            const stageTone = (val: number, isBottleneck: boolean) => {
+              if (val < 60) return 'bg-red-50 border-red-200 text-red-900';
+              if (val < 80 || isBottleneck)
+                return 'bg-amber-50 border-amber-200 text-amber-900';
+              return 'bg-emerald-50/70 border-emerald-200 text-emerald-900';
+            };
+
+            return (
+              <div
+                key={pe.pillar.id}
+                className="p-4 border border-slate-200 rounded-xl space-y-3 bg-white"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h4 className="font-display text-sm font-semibold text-slate-900">
+                      {pe.pillar.title}
+                    </h4>
+                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                      Target: {pe.pillar.measurableTarget}
+                    </p>
+                  </div>
+                  <div className="text-right shrink-0 space-y-1">
+                    <div className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                      {pe.score}%{' '}
+                      <span className="text-xs font-normal text-slate-500">
+                        / {pe.pillar.targetScore}%
+                      </span>
+                    </div>
+                    <StatusIndicator status={pe.status} />
+                  </div>
+                </div>
+
+                {/* Alur Hulu -> Proses -> Hilir */}
+                <div className="grid grid-cols-3 gap-2 text-xs">
+                  <div
+                    className={`p-2.5 border rounded-lg ${stageTone(
+                      pe.huluScore,
+                      pe.bottleneckStage === 'Hulu'
+                    )}`}
+                  >
+                    <div className="text-[11px] opacity-80">1. Hulu (Kebijakan/Daya)</div>
+                    <div className="font-mono text-sm font-semibold tabular-nums mt-0.5">
+                      {pe.huluScore}%
+                    </div>
+                  </div>
+                  <div
+                    className={`p-2.5 border rounded-lg ${stageTone(
+                      pe.prosesScore,
+                      pe.bottleneckStage === 'Proses'
+                    )}`}
+                  >
+                    <div className="text-[11px] opacity-80">2. Proses (Ajar/Asuh)</div>
+                    <div className="font-mono text-sm font-semibold tabular-nums mt-0.5">
+                      {pe.prosesScore}%
+                    </div>
+                  </div>
+                  <div
+                    className={`p-2.5 border rounded-lg ${stageTone(
+                      pe.hilirScore,
+                      pe.bottleneckStage === 'Hilir'
+                    )}`}
+                  >
+                    <div className="text-[11px] opacity-80">3. Hilir (Output)</div>
+                    <div className="font-mono text-sm font-semibold tabular-nums mt-0.5">
+                      {pe.hilirScore}%
+                    </div>
+                  </div>
+                </div>
+
+                {/* Penelusuran Akar Masalah */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-xs">
+                  <div className="text-slate-700">
+                    {pe.bottleneckStage && pe.weakestIndicator ? (
+                      <>
+                        <span className="font-semibold text-slate-900">
+                          Titik lemah ({pe.bottleneckStage}):{' '}
+                        </span>
+                        <span className="font-mono text-toska-700">
+                          {pe.weakestIndicator.code}
+                        </span>{' '}
+                        · {pe.weakestIndicator.name} (
+                        <span className="font-mono tabular-nums">
+                          {pe.weakestIndicator.value}%
+                        </span>
+                        )
+                      </>
+                    ) : (
+                      <span className="text-emerald-800 font-medium">
+                        Alur Hulu → Proses → Hilir berjalan seimbang mencapai target.
+                      </span>
+                    )}
+                  </div>
+
+                  {pe.weakestIndicator && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onInspectComponent(pe.weakestIndicator!.componentId)
+                      }
+                      className="no-print font-semibold text-toska-700 hover:underline whitespace-nowrap shrink-0"
+                    >
+                      Lacak di {pe.weakestIndicator.componentId} →
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 

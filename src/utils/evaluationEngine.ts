@@ -7,9 +7,12 @@ import {
   CircuitEvaluationResult,
   ComponentEvaluation,
   DiagnosticFinding,
+  GraduatePillarEvaluation,
   HealthStatus,
+  HuluHilirStage,
   PcbComponent,
   PcbTrace,
+  SchoolIndicator,
   SchoolProfile,
   TraceHealth,
 } from '../types/schoolPcb';
@@ -168,6 +171,94 @@ export function evaluateSchoolCircuit(
   };
 }
 
+function averageIndicatorScores(
+  ids: string[],
+  indicatorMap: Map<string, SchoolIndicator>
+): number {
+  const matched = ids
+    .map((id) => indicatorMap.get(id))
+    .filter((item): item is SchoolIndicator => Boolean(item));
+  if (matched.length === 0) return 0;
+  const sum = matched.reduce((acc, item) => acc + item.value, 0);
+  return Math.round(sum / matched.length);
+}
+
+export function evaluateGraduateProfileAlignment(
+  profile: SchoolProfile,
+  components: PcbComponent[]
+): GraduatePillarEvaluation[] {
+  const indicatorMap = new Map<string, SchoolIndicator>();
+  for (const comp of components) {
+    for (const ind of comp.indicators) {
+      indicatorMap.set(ind.id, ind);
+    }
+  }
+
+  return profile.graduateProfilePillars.map((pillar) => {
+    const huluScore = averageIndicatorScores(pillar.huluIndicatorIds, indicatorMap);
+    const prosesScore = averageIndicatorScores(pillar.prosesIndicatorIds, indicatorMap);
+    const hilirScore = averageIndicatorScores(pillar.hilirIndicatorIds, indicatorMap);
+
+    const allIds = Array.from(
+      new Set([
+        ...pillar.huluIndicatorIds,
+        ...pillar.prosesIndicatorIds,
+        ...pillar.hilirIndicatorIds,
+      ])
+    );
+    const linkedIndicators = allIds
+      .map((id) => indicatorMap.get(id))
+      .filter((item): item is SchoolIndicator => Boolean(item));
+
+    const score =
+      linkedIndicators.length > 0
+        ? Math.round(
+            linkedIndicators.reduce((acc, item) => acc + item.value, 0) /
+              linkedIndicators.length
+          )
+        : Math.round((huluScore + prosesScore + hilirScore) / 3);
+
+    const stages: { stage: HuluHilirStage; val: number }[] = [
+      { stage: 'Hulu', val: huluScore },
+      { stage: 'Proses', val: prosesScore },
+      { stage: 'Hilir', val: hilirScore },
+    ];
+    const lowestStage = [...stages].sort((a, b) => a.val - b.val)[0];
+    const isTargetMet = score >= pillar.targetScore;
+    const bottleneckStage =
+      !isTargetMet || lowestStage.val < 80 ? lowestStage.stage : null;
+
+    const stageIdsMap: Record<HuluHilirStage, string[]> = {
+      Hulu: pillar.huluIndicatorIds,
+      Proses: pillar.prosesIndicatorIds,
+      Hilir: pillar.hilirIndicatorIds,
+    };
+
+    const candidatePool = bottleneckStage
+      ? stageIdsMap[bottleneckStage]
+          .map((id) => indicatorMap.get(id))
+          .filter((item): item is SchoolIndicator => Boolean(item))
+      : linkedIndicators;
+
+    const weakestIndicator =
+      [...(candidatePool.length > 0 ? candidatePool : linkedIndicators)].sort(
+        (a, b) => a.value - a.target - (b.value - b.target)
+      )[0] ?? null;
+
+    return {
+      pillar,
+      score,
+      status: getHealthStatus(score),
+      huluScore,
+      prosesScore,
+      hilirScore,
+      bottleneckStage,
+      weakestIndicator,
+      isTargetMet,
+    };
+  });
+}
+
 export function exportIndicatorsToCsv(
   profile: SchoolProfile,
   components: PcbComponent[],
@@ -231,6 +322,36 @@ export function exportIndicatorsToCsv(
     })
   );
 
+  const pillarEvaluations = evaluateGraduateProfileAlignment(profile, components);
+  for (const pe of pillarEvaluations) {
+    rows.push([
+      profile.schoolName,
+      profile.academicYear,
+      'PROFIL',
+      'Profil Lulusan (Hulu–Hilir)',
+      pe.pillar.title,
+      pe.pillar.id.toUpperCase(),
+      pe.pillar.measurableTarget,
+      `Hulu (${pe.huluScore}%) → Proses (${pe.prosesScore}%) → Hilir (${pe.hilirScore}%)`,
+      pe.weakestIndicator
+        ? `Titik lemah: ${pe.weakestIndicator.code} (${pe.weakestIndicator.value}%)`
+        : '',
+      '',
+      String(pe.score),
+      String(pe.pillar.targetScore),
+      '%',
+      pe.isTargetMet ? 'Tercapai' : `Terhambat di ${pe.bottleneckStage ?? 'Proses'}`,
+      `Visi: ${profile.vision}`,
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+    ]);
+  }
+
   rows.push([
     profile.schoolName,
     profile.academicYear,
@@ -240,7 +361,7 @@ export function exportIndicatorsToCsv(
     'TOTAL',
     'Skor Gabungan Tertimbang',
     'Rata-rata tertimbang 6 komponen PCB',
-    'Rekap seluruh indikator',
+    `Misi: ${profile.missions.join(' | ')}`,
     '',
     String(evaluation.overallScore),
     '85',

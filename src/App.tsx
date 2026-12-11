@@ -20,7 +20,10 @@ import {
   ScenarioPreset,
   SchoolProfile,
 } from './types/schoolPcb';
-import { evaluateSchoolCircuit } from './utils/evaluationEngine';
+import {
+  evaluateGraduateProfileAlignment,
+  evaluateSchoolCircuit,
+} from './utils/evaluationEngine';
 
 const STORAGE_KEYS = {
   PROFILE: 'sirkuit_sekolah_profile_v1',
@@ -55,18 +58,34 @@ function loadInitialProfile(): SchoolProfile {
     const raw = localStorage.getItem(STORAGE_KEYS.PROFILE);
     if (!raw) return DEFAULT_SCHOOL_PROFILE;
     const parsed = JSON.parse(raw) as Partial<SchoolProfile>;
-    if (parsed.schoolName === 'SMA Negeri Nusantara 01') {
-      return {
-        ...DEFAULT_SCHOOL_PROFILE,
-        ...parsed,
-        schoolName: DEFAULT_SCHOOL_PROFILE.schoolName,
-        level:
-          parsed.level === 'SMA / MA'
-            ? DEFAULT_SCHOOL_PROFILE.level
-            : parsed.level ?? DEFAULT_SCHOOL_PROFILE.level,
-      };
-    }
-    return { ...DEFAULT_SCHOOL_PROFILE, ...parsed };
+    const normalizedName =
+      parsed.schoolName === 'SMA Negeri Nusantara 01'
+        ? DEFAULT_SCHOOL_PROFILE.schoolName
+        : parsed.schoolName ?? DEFAULT_SCHOOL_PROFILE.schoolName;
+    const normalizedLevel =
+      parsed.level === 'SMA / MA'
+        ? DEFAULT_SCHOOL_PROFILE.level
+        : parsed.level ?? DEFAULT_SCHOOL_PROFILE.level;
+
+    return {
+      ...DEFAULT_SCHOOL_PROFILE,
+      ...parsed,
+      schoolName: normalizedName,
+      level: normalizedLevel,
+      vision:
+        typeof parsed.vision === 'string' && parsed.vision.trim().length > 0
+          ? parsed.vision
+          : DEFAULT_SCHOOL_PROFILE.vision,
+      missions:
+        Array.isArray(parsed.missions) && parsed.missions.length > 0
+          ? parsed.missions
+          : DEFAULT_SCHOOL_PROFILE.missions,
+      graduateProfilePillars:
+        Array.isArray(parsed.graduateProfilePillars) &&
+        parsed.graduateProfilePillars.length > 0
+          ? parsed.graduateProfilePillars
+          : DEFAULT_SCHOOL_PROFILE.graduateProfilePillars,
+    };
   } catch {
     return DEFAULT_SCHOOL_PROFILE;
   }
@@ -127,6 +146,12 @@ export default function App() {
     () => evaluateSchoolCircuit(components, PCB_TRACES),
     [components]
   );
+
+  const pillarEvaluations = useMemo(
+    () => evaluateGraduateProfileAlignment(profile, components),
+    [profile, components]
+  );
+  const metPillarsCount = pillarEvaluations.filter((p) => p.isTargetMet).length;
 
   const selectedComponent = useMemo(
     () => components.find((c) => c.id === selectedId) ?? components[0],
@@ -312,6 +337,10 @@ export default function App() {
                   <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1 text-balance">
                     Pemantauan Sistem Manajemen Sekolah Berbasis Sirkuit PCB
                   </h1>
+                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed max-w-2xl">
+                    <span className="font-semibold text-toska-800">Visi:</span>{' '}
+                    {profile.vision}
+                  </p>
                 </div>
               </div>
 
@@ -341,6 +370,15 @@ export default function App() {
                   <div className="text-xs text-slate-500">Indikator Tercapai</div>
                   <div className="font-mono text-2xl font-semibold text-slate-900 tabular-nums mt-0.5">
                     {evaluation.passedIndicatorsCount}/{evaluation.totalIndicatorsCount}
+                  </div>
+                </div>
+
+                <div className="h-9 w-px bg-slate-200 hidden sm:block" aria-hidden="true" />
+
+                <div>
+                  <div className="text-xs text-slate-500">Profil Lulusan</div>
+                  <div className="font-mono text-2xl font-semibold text-toska-800 tabular-nums mt-0.5">
+                    {metPillarsCount}/{pillarEvaluations.length}
                   </div>
                 </div>
 
@@ -437,6 +475,7 @@ export default function App() {
             profile={profile}
             components={components}
             evaluation={evaluation}
+            pillarEvaluations={pillarEvaluations}
             history={history}
             onDeleteSnapshot={handleDeleteSnapshot}
             onOpenSaveModal={() => setIsSaveModalOpen(true)}

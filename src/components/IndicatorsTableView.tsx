@@ -1,7 +1,8 @@
 import { Fragment, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Search } from 'lucide-react';
+import { ChevronDown, ChevronUp, RotateCcw, Search } from 'lucide-react';
 import { INDICATOR_SOLUTIONS } from '../data/indicatorSolutions';
 import { INDICATOR_STATE_GUIDANCE } from '../data/indicatorStateGuidance';
+import { DEFAULT_SCHOOL_PROFILE } from '../data/pcbSchoolData';
 import {
   ComponentId,
   HealthStatus,
@@ -35,6 +36,17 @@ export function IndicatorsTableView({
     u1_rkjm: true,
   });
   const [matrixRowIds, setMatrixRowIds] = useState<Record<string, boolean>>({});
+  const [isVisionEditorOpen, setIsVisionEditorOpen] = useState(true);
+
+  const indicatorCodeMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const comp of components) {
+      for (const ind of comp.indicators) {
+        map.set(ind.id, ind.code);
+      }
+    }
+    return map;
+  }, [components]);
 
   const allRows = useMemo(() => {
     return components.flatMap((comp) =>
@@ -170,6 +182,185 @@ export function IndicatorsTableView({
             </select>
           </div>
         </div>
+      </section>
+
+      {/* Editable Vision, Missions & Measurable Graduate Profile (Hulu ke Hilir) */}
+      <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-base font-semibold text-slate-900">
+              Visi, Misi & Target Profil Lulusan (Penyelarasan Hulu ke Hilir)
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Sesuaikan dengan SK Visi, Misi, dan target lulusan resmi lembaga Anda. Sistem otomatis melacak ketercapaiannya dari Hulu → Proses → Hilir.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                onUpdateProfile({
+                  ...profile,
+                  vision: DEFAULT_SCHOOL_PROFILE.vision,
+                  missions: DEFAULT_SCHOOL_PROFILE.missions,
+                  graduateProfilePillars: DEFAULT_SCHOOL_PROFILE.graduateProfilePillars,
+                })
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Template Awal</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsVisionEditorOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-toska-800 bg-toska-50 border border-toska-200 hover:bg-toska-100 rounded-lg transition-colors"
+            >
+              <span>{isVisionEditorOpen ? 'Ringkas' : 'Atur Visi & Profil Lulusan'}</span>
+              {isVisionEditorOpen ? (
+                <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {isVisionEditorOpen && (
+          <div className="space-y-4 pt-3 border-t border-slate-200">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="schoolVision"
+                  className="block text-xs font-medium text-slate-600 mb-1"
+                >
+                  Visi Lembaga
+                </label>
+                <textarea
+                  id="schoolVision"
+                  rows={3}
+                  value={profile.vision}
+                  onChange={(e) =>
+                    onUpdateProfile({ ...profile, vision: e.target.value })
+                  }
+                  placeholder="Tuliskan rumusan visi resmi sekolah/pondok..."
+                  className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-toska-600"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="schoolMissions"
+                  className="block text-xs font-medium text-slate-600 mb-1"
+                >
+                  Misi Utama (1 poin per baris)
+                </label>
+                <textarea
+                  id="schoolMissions"
+                  rows={3}
+                  value={profile.missions.join('\n')}
+                  onChange={(e) =>
+                    onUpdateProfile({
+                      ...profile,
+                      missions: e.target.value
+                        .split('\n')
+                        .map((line) => line.trim())
+                        .filter((line) => line.length > 0),
+                    })
+                  }
+                  placeholder="Tuliskan misi lembaga (satu misi tiap baris)..."
+                  className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-toska-600"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-xs font-semibold text-slate-800">
+                4 Pilar Profil Lulusan Terukur & Rantai Indikator Penopangnya
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {profile.graduateProfilePillars.map((pillar, idx) => {
+                  const updatePillar = (
+                    patch: Partial<typeof pillar>
+                  ) => {
+                    onUpdateProfile({
+                      ...profile,
+                      graduateProfilePillars: profile.graduateProfilePillars.map(
+                        (item, i) => (i === idx ? { ...item, ...patch } : item)
+                      ),
+                    });
+                  };
+                  const formatCodes = (ids: string[]) =>
+                    ids.map((id) => indicatorCodeMap.get(id) ?? id).join(', ');
+
+                  return (
+                    <div
+                      key={pillar.id}
+                      className="p-3.5 bg-slate-50 border border-slate-200 rounded-lg space-y-2.5"
+                    >
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1">
+                          <label className="block text-[11px] font-medium text-slate-500 mb-0.5">
+                            Pilar {idx + 1}
+                          </label>
+                          <input
+                            type="text"
+                            value={pillar.title}
+                            onChange={(e) => updatePillar({ title: e.target.value })}
+                            className="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-toska-600"
+                          />
+                        </div>
+                        <div className="w-20">
+                          <label className="block text-[11px] font-medium text-slate-500 mb-0.5">
+                            Target (%)
+                          </label>
+                          <input
+                            type="number"
+                            min={50}
+                            max={100}
+                            value={pillar.targetScore}
+                            onChange={(e) =>
+                              updatePillar({
+                                targetScore: Math.max(
+                                  50,
+                                  Math.min(100, Number(e.target.value) || 80)
+                                ),
+                              })
+                            }
+                            className="w-full px-2 py-1.5 text-xs font-mono text-right bg-white border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-toska-600"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-500 mb-0.5">
+                          Ukuran Keberhasilan Lulusan
+                        </label>
+                        <input
+                          type="text"
+                          value={pillar.measurableTarget}
+                          onChange={(e) =>
+                            updatePillar({ measurableTarget: e.target.value })
+                          }
+                          className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-toska-600"
+                        />
+                      </div>
+
+                      <div className="text-[11px] text-slate-600 leading-relaxed pt-0.5">
+                        <span className="font-semibold text-slate-800">Rantai Ukur: </span>
+                        <span>Hulu ({formatCodes(pillar.huluIndicatorIds)})</span>
+                        <span className="mx-1">→</span>
+                        <span>Proses ({formatCodes(pillar.prosesIndicatorIds)})</span>
+                        <span className="mx-1">→</span>
+                        <span>Hilir ({formatCodes(pillar.hilirIndicatorIds)})</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Indicators Matrix Table */}

@@ -65,11 +65,24 @@ export interface ScenarioPreset {
   values: Record<string, number>;
 }
 
+export interface GraduateProfilePillar {
+  id: string;
+  title: string;
+  measurableTarget: string;
+  targetScore: number;
+  huluIndicatorIds: string[];
+  prosesIndicatorIds: string[];
+  hilirIndicatorIds: string[];
+}
+
 export interface SchoolProfile {
   schoolName: string;
   principalName: string;
   academicYear: string;
   level: 'SD / MI' | 'SMP / MTs' | 'SMA / MA' | 'SMK' | 'Pondok Pesantren';
+  vision: string;
+  missions: string[];
+  graduateProfilePillars: GraduateProfilePillar[];
 }
 
 export interface ComponentEvaluation {
@@ -133,6 +146,20 @@ export interface DiagnosticFinding {
   picUnit: string;
   circuitImpact: string;
   componentSteps: string[];
+}
+
+export type HuluHilirStage = 'Hulu' | 'Proses' | 'Hilir';
+
+export interface GraduatePillarEvaluation {
+  pillar: GraduateProfilePillar;
+  score: number;
+  status: HealthStatus;
+  huluScore: number;
+  prosesScore: number;
+  hilirScore: number;
+  bottleneckStage: HuluHilirStage | null;
+  weakestIndicator: SchoolIndicator | null;
+  isTargetMet: boolean;
 }
 
 export interface CircuitEvaluationResult {
