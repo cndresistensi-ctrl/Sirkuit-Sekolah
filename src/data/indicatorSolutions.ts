@@ -275,6 +275,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     circuitImpact:
       'Mengamankan gerbang I/O J1 serta menjaga kepercayaan wali santri jarak jauh melalui komunikasi dua arah yang teratur.',
   },
+  j1_kelelahan_santri: {
+    quickFix:
+      'Kunci jam padam lampu tidur asrama maksimal pukul 22.00 WIB, hentikan kegiatan tambahan larut malam, dan periksa kesehatan santri yang sering mengantuk di kelas.',
+    systemicFix:
+      'Audit keseimbangan jadwal 24 jam santri per semester agar selalu tersedia jeda istirahat siang/sore (qailulah & rekreasi sehat) serta pantau tren kunjungan UKS bulanan.',
+    picUnit: 'Pengasuhan Santri, Waka Kesiswaan/Kesantrian & Pembina UKS',
+    circuitImpact:
+      'Mencegah thermal overload pada peserta didik sehingga konsentrasi belajar, hafalan tahfidz, dan daya tahan tubuh santri tetap optimal.',
+  },
   ic2_ketuntasan: {
     quickFix:
       'Petakan siswa yang belum tuntas KKTP pada kompetensi dasar lalu gelar klinik remedial kelompok kecil sebelum masuk materi baru.',
@@ -366,11 +375,11 @@ export const COMPONENT_CALIBRATION_PLAYBOOK: Record<ComponentId, ComponentPlaybo
     ],
   },
   J1: {
-    title: 'Solusi Penguatan Koneksi Siswa, Perizinan & Wali Santri (J1)',
+    title: 'Solusi Penguatan Koneksi Siswa, Perizinan & Kebugaran Santri (J1)',
     steps: [
       'Terapkan pemantauan presensi harian, kontrol ketat perizinan keluar/pulang santri, dan verifikasi penjemput resmi.',
       'Kirim laporan rutin perkembangan belajar, tahfidz, dan kesehatan ke wali santri jarak jauh serta jaga kanal aduan TPPK aktif.',
-      'Kawal pembiasaan adab/ibadah harian santri dan lengkapi kesiapan ruang serta stok P3K di UKS 24 jam.',
+      'Kawal pembiasaan adab/ibadah harian, lengkapi stok UKS 24 jam, dan kunci jam tidur malam serta jeda istirahat agar santri tidak kelelahan kronis.',
     ],
   },
   IC2: {

@@ -1144,6 +1144,44 @@ export const INDICATOR_STATE_GUIDANCE: Record<
         'Contoh dilaksanakan: Mengelola portal/rekap digital izin pulang-pergi santri yang otomatis memberi notifikasi kepada orang tua saat santri diizinkan keluar dan saat sudah kembali masuk asrama.',
     },
   },
+  j1_kelelahan_santri: {
+    kritis: {
+      analysis:
+        'Santri mengalami thermal overload (kelelahan kronis) akibat jadwal pagi–malam terlalu padat tanpa jeda tidur memadai, memicu mengantuk massal di kelas, penurunan daya ingat tahfidz, serta lonjakan sakit di UKS.',
+      shortcoming:
+        'Jam tidur santri kurang dari 6 jam, kegiatan pondok/ekstra kerap melewati pukul 22.30, banyak santri tertidur saat KBM, dan kunjungan UKS karena pusing/kelelahan meningkat tajam.',
+      solution:
+        'Segera terapkan jam padam lampu tidur wajib maksimal pukul 22.00 WIB, pangkas agenda malam non-esensial, dan jadwalkan pemeriksaan kondisi fisik santri yang sering kelelahan.',
+      followUp:
+        'Tindak lanjut: Pengasuhan, Waka Kurikulum, dan Pembina UKS mengaudit ulang jadwal 24 jam santri dalam 7 hari ke depan serta memantau penurunan angka tidur di kelas selama 3 pekan berturut-turut.',
+      actionExample:
+        'Contoh dilaksanakan: Mengeluarkan edaran pengasuhan bahwa seluruh aktivitas malam berakhir pukul 21.30 WIB, tidur wajib 22.00–04.00 WIB, serta mewajibkan istirahat siang (qailulah) 45 menit sebelum aktivitas sore.',
+    },
+    waspada: {
+      analysis:
+        'Kelelahan santri mulai muncul pada pekan padat tugas, persiapan ujian, atau agenda besar pondok sehingga fokus belajar di jam siang hingga sore mulai menurun.',
+      shortcoming:
+        'Jam tidur dasar rata-rata cukup, tetapi jeda pemulihan antar kegiatan masih sempit atau tugas malam/hafalan susulan sesekali menyita waktu istirahat santri.',
+      solution:
+        'Atur jeda transisi minimal 30–45 menit antara sekolah pagi dan kegiatan sore, serta batasi penugasan malam mendekati waktu tidur.',
+      followUp:
+        'Tindak lanjut: Guru piket dan musyrif merekap catatan santri mengantuk di kelas/halaqah tiap akhir pekan lalu menyesuaikannya pada rapat koordinasi sekolah–pondok.',
+      actionExample:
+        'Contoh dilaksanakan: Menyediakan waktu istirahat siang 13.30–14.30 tanpa kegiatan wajib dan mengalihkan olahraga/rekreasi santai tiap akhir pekan untuk menyegarkan fisik santri.',
+    },
+    optimal: {
+      analysis:
+        'Keseimbangan ritme belajar, ibadah, istirahat siang, dan tidur malam menjaga kebugaran fisik dan ketajaman mental santri sehingga daya serap pelajaran dan hafalan tetap tinggi.',
+      shortcoming:
+        'Waktu tidur malam 6,5–7 jam terjaga konsisten, santri tampak bugar di kelas maupun halaqah, dan angka kunjungan UKS akibat kelelahan sangat rendah.',
+      solution:
+        'Pertahankan disiplin jam padam lampu malam, ketersediaan waktu istirahat siang, dan pemantauan gizi serta kesehatan santri secara berkala.',
+      followUp:
+        'Tindak lanjut: Laksanakan survei kebugaran dan tingkat kejenuhan santri sekali tiap tengah semester sebagai sensor dini sebelum muncul beban berlebih.',
+      actionExample:
+        'Contoh dilaksanakan: Mempertahankan jadwal terpadu 24 jam yang menyisakan waktu tidur tenang pukul 22.00–04.00, jeda qailulah siang, dan kegiatan rihlah/eksplorasi bakat yang menyenangkan.',
+    },
+  },
   ic2_ketuntasan: {
     kritis: {
       analysis:

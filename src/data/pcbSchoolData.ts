@@ -681,6 +681,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'EXT · EKS', functionLabel: 'Ekstrakurikuler & Mitra Industri' },
       { pin: 'PWR · UKS', functionLabel: 'Karakter, Pembiasaan Ibadah & UKS' },
       { pin: 'SEC · IZN', functionLabel: 'Kontrol Izin Pulang & Laporan Wali Santri' },
+      { pin: 'SLP · RST', functionLabel: 'Jam Tidur & Pencegahan Kelelahan Santri' },
     ],
     position: { x: 660, y: 360, w: 205, h: 145 },
     indicators: [
@@ -821,6 +822,35 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         unit: '%',
         actionAdvice:
           'Wajibkan verifikasi penjemput resmi di pos keamanan serta kirim ringkasan perkembangan ibadah, tahfidz, dan kesehatan tiap akhir bulan.',
+      },
+      {
+        id: 'j1_kelelahan_santri',
+        code: 'J1-G',
+        componentId: 'J1',
+        name: 'Keseimbangan Jadwal, Jam Tidur & Pencegahan Kelelahan Santri',
+        description:
+          'Pemantauan kecukupan waktu tidur malam santri (minimal 6,5–7 jam), jeda pemulihan fisik antar aktivitas pagi–malam, angka kunjungan UKS akibat kelelahan/kurang tidur, dan gejala santri mengantuk berat di kelas.',
+        formula:
+          '(Skor keterjaminan jam tidur & jeda istirahat + skor rendahnya kasus kelelahan di UKS + skor kebugaran survei santri ÷ 3)',
+        evidence:
+          'Jadwal harian santri 24 jam (jam padam lampu malam & jeda siang/sore), buku register kunjungan UKS kategori kelelahan/pusing, rekap santri tertidur di kelas dari guru piket, dan survei kebugaran santri.',
+        pcbMetricAnalogy:
+          'Thermal Recovery & Duty Cycle — komponen manusia membutuhkan siklus pendinginan (tidur & jeda santai); jadwal padat tanpa jeda memicu overheat sehingga santri mengantuk, hafalan buyar, dan daya tahan tubuh turun.',
+        concreteExample:
+          'Contoh: Jam tidur malam berjalan tertib 22.00–04.00 plus jeda istirahat siang/sore (84 poin), kunjungan UKS akibat kelelahan hanya 3% per bulan (82 poin), dan survei kebugaran santri mencapai 77 poin → rata-rata = (84 + 82 + 77) ÷ 3 = 81 poin.',
+        rubric: {
+          optimal:
+            '≥ 80 poin — santri cukup tidur, bugar di kelas/halaqah, dan kasus kelelahan di UKS rendah',
+          waspada:
+            '60–79 poin — mulai sering terlihat santri mengantuk di kelas/ngaji atau jadwal terlalu padat menjelang ujian/acara besar',
+          kritis:
+            '< 60 poin — kelelahan kronis: banyak santri tertidur saat KBM, kunjungan UKS/izin sakit akibat kelelahan melonjak, dan kejenuhan berat',
+        },
+        value: 81,
+        target: 85,
+        unit: 'poin',
+        actionAdvice:
+          'Kunci jam padam lampu tidur asrama maksimal pukul 22.00 WIB, jaga jeda istirahat siang/sore, dan evaluasi jadwal bila keluhan kelelahan di UKS meningkat.',
       },
     ],
   },
@@ -1064,7 +1094,7 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
       vr1_serapan: 89, vr1_kelas: 78, vr1_lab_ict: 74, vr1_cadangan: 80, vr1_inventaris_aset: 82, vr1_asrama_dapur: 83,
       m1_perangkat: 90, m1_proyek: 83, m1_literasi: 72, m1_dapodik: 94, m1_asesmen_formatif: 81, m1_diniyah_tahfidz: 83,
       q1_hadir: 92, q1_kompetensi: 76, q1_rasio: 81, q1_inovasi: 79, q1_apresiasi_tendik: 80, q1_musyrif_asrama: 83,
-      j1_hadir_siswa: 91, j1_ortu: 74, j1_ekskul: 82, j1_iklim_aman: 87, j1_kesehatan_karakter: 86, j1_perizinan_walisantri: 86,
+      j1_hadir_siswa: 91, j1_ortu: 74, j1_ekskul: 82, j1_iklim_aman: 87, j1_kesehatan_karakter: 86, j1_perizinan_walisantri: 86, j1_kelelahan_santri: 81,
       ic2_ketuntasan: 84, ic2_rapor_mutu: 81, ic2_supervisi: 75, ic2_kelulusan: 93, ic2_audit_mutu: 78, ic2_mutu_tahfidz_adab: 82,
     },
   },
@@ -1077,20 +1107,20 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
       vr1_serapan: 52, vr1_kelas: 48, vr1_lab_ict: 42, vr1_cadangan: 45, vr1_inventaris_aset: 50, vr1_asrama_dapur: 54,
       m1_perangkat: 84, m1_proyek: 74, m1_literasi: 62, m1_dapodik: 90, m1_asesmen_formatif: 72, m1_diniyah_tahfidz: 75,
       q1_hadir: 86, q1_kompetensi: 68, q1_rasio: 74, q1_inovasi: 58, q1_apresiasi_tendik: 55, q1_musyrif_asrama: 64,
-      j1_hadir_siswa: 84, j1_ortu: 69, j1_ekskul: 70, j1_iklim_aman: 82, j1_kesehatan_karakter: 76, j1_perizinan_walisantri: 78,
+      j1_hadir_siswa: 84, j1_ortu: 69, j1_ekskul: 70, j1_iklim_aman: 82, j1_kesehatan_karakter: 76, j1_perizinan_walisantri: 78, j1_kelelahan_santri: 72,
       ic2_ketuntasan: 71, ic2_rapor_mutu: 70, ic2_supervisi: 66, ic2_kelulusan: 86, ic2_audit_mutu: 64, ic2_mutu_tahfidz_adab: 70,
     },
   },
   {
     id: 'teacher_overload',
     name: 'Overheat Guru & Musyrif',
-    summary: 'Simulasi tingginya beban administrasi, kelelahan guru/musyrif asrama, jadwal diniyah bertabrakan, dan supervisi yang tidak ditindaklanjuti.',
+    summary: 'Simulasi tingginya beban administrasi, kelelahan guru/musyrif asrama, kelelahan santri, jadwal diniyah bertabrakan, dan supervisi yang tidak ditindaklanjuti.',
     values: {
       u1_rkjm: 82, u1_transparansi: 78, u1_iklim_kerja: 61, u1_respons: 68, u1_kemitraan_yayasan: 75, u1_sinkron_pengasuh: 58,
       vr1_serapan: 85, vr1_kelas: 82, vr1_lab_ict: 79, vr1_cadangan: 80, vr1_inventaris_aset: 79, vr1_asrama_dapur: 74,
       m1_perangkat: 76, m1_proyek: 65, m1_literasi: 68, m1_dapodik: 88, m1_asesmen_formatif: 56, m1_diniyah_tahfidz: 59,
       q1_hadir: 66, q1_kompetensi: 50, q1_rasio: 54, q1_inovasi: 52, q1_apresiasi_tendik: 58, q1_musyrif_asrama: 52,
-      j1_hadir_siswa: 80, j1_ortu: 70, j1_ekskul: 74, j1_iklim_aman: 78, j1_kesehatan_karakter: 74, j1_perizinan_walisantri: 66,
+      j1_hadir_siswa: 80, j1_ortu: 70, j1_ekskul: 74, j1_iklim_aman: 78, j1_kesehatan_karakter: 74, j1_perizinan_walisantri: 66, j1_kelelahan_santri: 54,
       ic2_ketuntasan: 66, ic2_rapor_mutu: 68, ic2_supervisi: 48, ic2_kelulusan: 82, ic2_audit_mutu: 54, ic2_mutu_tahfidz_adab: 58,
     },
   },
@@ -1103,7 +1133,7 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
       vr1_serapan: 95, vr1_kelas: 90, vr1_lab_ict: 89, vr1_cadangan: 92, vr1_inventaris_aset: 91, vr1_asrama_dapur: 92,
       m1_perangkat: 96, m1_proyek: 91, m1_literasi: 88, m1_dapodik: 98, m1_asesmen_formatif: 90, m1_diniyah_tahfidz: 92,
       q1_hadir: 96, q1_kompetensi: 90, q1_rasio: 89, q1_inovasi: 91, q1_apresiasi_tendik: 92, q1_musyrif_asrama: 91,
-      j1_hadir_siswa: 95, j1_ortu: 88, j1_ekskul: 90, j1_iklim_aman: 94, j1_kesehatan_karakter: 94, j1_perizinan_walisantri: 93,
+      j1_hadir_siswa: 95, j1_ortu: 88, j1_ekskul: 90, j1_iklim_aman: 94, j1_kesehatan_karakter: 94, j1_perizinan_walisantri: 93, j1_kelelahan_santri: 92,
       ic2_ketuntasan: 91, ic2_rapor_mutu: 90, ic2_supervisi: 89, ic2_kelulusan: 97, ic2_audit_mutu: 90, ic2_mutu_tahfidz_adab: 92,
     },
   },
