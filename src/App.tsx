@@ -54,7 +54,19 @@ function loadInitialProfile(): SchoolProfile {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.PROFILE);
     if (!raw) return DEFAULT_SCHOOL_PROFILE;
-    return { ...DEFAULT_SCHOOL_PROFILE, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw) as Partial<SchoolProfile>;
+    if (parsed.schoolName === 'SMA Negeri Nusantara 01') {
+      return {
+        ...DEFAULT_SCHOOL_PROFILE,
+        ...parsed,
+        schoolName: DEFAULT_SCHOOL_PROFILE.schoolName,
+        level:
+          parsed.level === 'SMA / MA'
+            ? DEFAULT_SCHOOL_PROFILE.level
+            : parsed.level ?? DEFAULT_SCHOOL_PROFILE.level,
+      };
+    }
+    return { ...DEFAULT_SCHOOL_PROFILE, ...parsed };
   } catch {
     return DEFAULT_SCHOOL_PROFILE;
   }
@@ -242,17 +254,28 @@ export default function App() {
           <>
             {/* Compact Context & KPI Summary Bar */}
             <section className="bg-white border border-slate-200 rounded-xl px-5 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                  <span>{profile.schoolName}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{profile.level}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{profile.academicYear}</span>
+              <div className="flex items-center gap-4">
+                <img
+                  src="./assets/aistudio/Lambang_Azhar_BW__2___1__1d444847.png"
+                  alt="Logo PPM Al Azhar Muncar"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                  className="w-12 h-12 object-contain shrink-0"
+                />
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <span>{profile.schoolName}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{profile.level}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{profile.academicYear}</span>
+                  </div>
+                  <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1 text-balance">
+                    Pemantauan Sistem Manajemen Sekolah Berbasis Sirkuit PCB
+                  </h1>
                 </div>
-                <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1 text-balance">
-                  Pemantauan Sistem Manajemen Sekolah Berbasis Sirkuit PCB
-                </h1>
               </div>
 
               <div className="flex flex-wrap items-center gap-6 sm:gap-8 shrink-0">

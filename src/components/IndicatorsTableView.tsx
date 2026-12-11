@@ -163,6 +163,7 @@ export function IndicatorsTableView({
               <option value="SMP / MTs">SMP / MTs</option>
               <option value="SMA / MA">SMA / MA</option>
               <option value="SMK">SMK</option>
+              <option value="Pondok Pesantren">Pondok Pesantren</option>
             </select>
           </div>
         </div>

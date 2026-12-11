@@ -69,7 +69,7 @@ export interface SchoolProfile {
   schoolName: string;
   principalName: string;
   academicYear: string;
-  level: 'SD / MI' | 'SMP / MTs' | 'SMA / MA' | 'SMK';
+  level: 'SD / MI' | 'SMP / MTs' | 'SMA / MA' | 'SMK' | 'Pondok Pesantren';
 }
 
 export interface ComponentEvaluation {

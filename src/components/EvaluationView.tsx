@@ -52,19 +52,30 @@ export function EvaluationView({
       {/* Top Evaluation Header & Export Controls */}
       <section className="bg-white border border-slate-200 rounded-xl p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
-          <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span>{profile.schoolName}</span>
-              <span aria-hidden="true">·</span>
-              <span>{profile.level}</span>
-              <span aria-hidden="true">·</span>
-              <span>{profile.academicYear}</span>
-              <span aria-hidden="true">·</span>
-              <span>Kepala Sekolah: {profile.principalName}</span>
+          <div className="flex items-center gap-4">
+            <img
+              src="./assets/aistudio/Lambang_Azhar_BW__2___1__1d444847.png"
+              alt="Logo PPM Al Azhar Muncar"
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+              className="w-12 h-12 object-contain shrink-0"
+            />
+            <div>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <span>{profile.schoolName}</span>
+                <span aria-hidden="true">·</span>
+                <span>{profile.level}</span>
+                <span aria-hidden="true">·</span>
+                <span>{profile.academicYear}</span>
+                <span aria-hidden="true">·</span>
+                <span>Kepala Sekolah: {profile.principalName}</span>
+              </div>
+              <h2 className="font-display text-2xl font-bold text-slate-900 mt-1.5">
+                Laporan Evaluasi Mutu Sirkuit Sekolah
+              </h2>
             </div>
-            <h2 className="font-display text-2xl font-bold text-slate-900 mt-1.5">
-              Laporan Evaluasi Mutu Sirkuit Sekolah
-            </h2>
           </div>
 
           <div className="no-print flex flex-wrap items-center gap-2.5">

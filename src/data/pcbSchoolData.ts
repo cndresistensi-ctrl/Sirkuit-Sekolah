@@ -7,10 +7,10 @@ import {
 } from '../types/schoolPcb';
 
 export const DEFAULT_SCHOOL_PROFILE: SchoolProfile = {
-  schoolName: 'SMA Negeri Nusantara 01',
+  schoolName: 'PPM Al Azhar Muncar',
   principalName: 'Drs. Hendra Wijaya, M.Pd.',
   academicYear: '2026/2027 · Semester Ganjil',
-  level: 'SMA / MA',
+  level: 'Pondok Pesantren',
 };
 
 export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [

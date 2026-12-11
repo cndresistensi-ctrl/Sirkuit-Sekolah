@@ -1,4 +1,8 @@
+import { useState } from 'react';
+
 export type ActiveTab = 'pcb' | 'indicators' | 'evaluation' | 'analogy';
+
+const SCHOOL_LOGO_URL = './assets/aistudio/Lambang_Azhar_BW__2___1__1d444847.png';
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -14,15 +18,26 @@ const NAV_ITEMS: { id: ActiveTab; label: string }[] = [
 ];
 
 export function Header({ activeTab, onTabChange, onOpenSaveModal }: HeaderProps) {
+  const [logoError, setLogoError] = useState(false);
+
   return (
     <header className="no-print border-b border-slate-200 bg-white">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
         <button
           type="button"
           onClick={() => onTabChange('pcb')}
-          className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded"
+          className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded"
         >
-          SirkuitSekolah
+          {!logoError && (
+            <img
+              src={SCHOOL_LOGO_URL}
+              alt="Logo PPM Al Azhar Muncar"
+              referrerPolicy="no-referrer"
+              onError={() => setLogoError(true)}
+              className="w-8 h-8 object-contain shrink-0"
+            />
+          )}
+          <span>SirkuitSekolah</span>
         </button>
 
         <nav className="flex items-center gap-5 sm:gap-7 overflow-x-auto" aria-label="Navigasi Utama">
