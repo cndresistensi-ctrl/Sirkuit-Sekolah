@@ -328,15 +328,16 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
     ledLabel: 'LED-DRV',
     electricalRole: 'Penguat Sinyal Kurikulum ke Kelas',
     analogySummary:
-      'Mengubah instruksi kurikulum berdaya rendah menjadi energi pembelajaran nyata di kelas melalui kompetensi, kehadiran, dan metode mengajar guru.',
+      'Mengubah instruksi kurikulum berdaya rendah menjadi energi pembelajaran nyata di kelas melalui kompetensi, kehadiran, dan metode mengajar guru, yang ditopang penuh oleh ketangguhan dan apresiasi tenaga kependidikan.',
     failureSymptom:
-      'Overheating atau drop arus pada driver menyebabkan jam kosong, metode mengajar monoton, dan kelelahan guru.',
+      'Overheating atau drop arus pada driver menyebabkan jam kosong, metode mengajar monoton, kelelahan guru, dan melemahnya motivasi staf pendukung.',
     weight: 20,
     pinout: [
       { pin: 'GATE · PED', functionLabel: 'Kompetensi Pedagogik & Metode' },
       { pin: 'DRN · HDR', functionLabel: 'Kehadiran & Disiplin Mengajar' },
       { pin: 'SRC · RAS', functionLabel: 'Beban Jam & Rasio Guru-Siswa' },
       { pin: 'THM · KKG', functionLabel: 'Pelatihan & Komunitas Belajar' },
+      { pin: 'BIAS · TDK', functionLabel: 'Apresiasi & Kesejahteraan Tendik' },
     ],
     position: { x: 55, y: 360, w: 205, h: 145 },
     indicators: [
@@ -419,6 +420,35 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         target: 80,
         unit: '%',
         actionAdvice: 'Dampingi guru melalui observasi kelas kolaboratif yang fokus pada umpan balik konstruktif.',
+      },
+      {
+        id: 'q1_apresiasi_tendik',
+        code: 'Q1-E',
+        componentId: 'Q1',
+        name: 'Apresiasi, Kesejahteraan & Pengembangan Tendik',
+        description:
+          'Skor ketepatan pemberian hak/insentif, penghargaan kinerja, serta kesempatan peningkatan kapasitas bagi Tenaga Kependidikan (TU, operator, pustakawan, laboran, kebersihan, keamanan, dan staf administrasi pondok).',
+        formula:
+          '(Skor ketepatan hak bulanan + program apresiasi kinerja + partisipasi pelatihan Tendik ÷ 3)',
+        evidence:
+          'Daftar terima honor/insentif tepat waktu, piagam/SK penghargaan Tendik berprestasi, sertifikat/daftar hadir diklat Tendik, dan rekap survei kepuasan kerja.',
+        pcbMetricAnalogy:
+          'Gate Bias & Heatsink — menjaga stabilitas bias listrik dan pendinginan driver pendukung agar staf TU, operator, dan layanan teknis tidak mengalami kejenuhan maupun drop motivasi.',
+        concreteExample:
+          'Contoh: Dari 15 tendik (TU, operator, pustakawan, laboran, keamanan/kebersihan), gaji/honor diterima tepat waktu 100%, terdapat program penghargaan Tendik teladan tiap semester, dan 10 orang mengikuti bimtek layanan/arsip digital → rata-rata 80 poin.',
+        rubric: {
+          optimal:
+            '≥ 80 poin — hak/insentif tepat waktu, apresiasi kinerja berjalan rutin, dan tendik rutin mengikuti pengembangan kapasitas',
+          waspada:
+            '60–79 poin — pembayaran hak dasar lancar, namun penghargaan formal maupun pelatihan khusus tendik masih jarang dilakukan',
+          kritis:
+            '< 60 poin — honor/insentif sering terlambat, beban administratif menumpuk tanpa pengakuan, dan pengembangan kompetensi tendik terabaikan',
+        },
+        value: 80,
+        target: 80,
+        unit: 'poin',
+        actionAdvice:
+          'Pastikan hak bulanan tendik cair tepat waktu, beri penghargaan kinerja berkala, dan sertakan tendik dalam pelatihan teknis administrasi/layanan.',
       },
     ],
   },
@@ -703,7 +733,7 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
       u1_rkjm: 86, u1_transparansi: 88, u1_iklim_kerja: 82, u1_respons: 84,
       vr1_serapan: 89, vr1_kelas: 78, vr1_lab_ict: 74, vr1_cadangan: 80,
       m1_perangkat: 90, m1_proyek: 83, m1_literasi: 72, m1_dapodik: 94,
-      q1_hadir: 92, q1_kompetensi: 76, q1_rasio: 81, q1_inovasi: 79,
+      q1_hadir: 92, q1_kompetensi: 76, q1_rasio: 81, q1_inovasi: 79, q1_apresiasi_tendik: 80,
       j1_hadir_siswa: 91, j1_ortu: 74, j1_ekskul: 82, j1_iklim_aman: 87,
       ic2_ketuntasan: 84, ic2_rapor_mutu: 81, ic2_supervisi: 75, ic2_kelulusan: 93,
     },
@@ -716,7 +746,7 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
       u1_rkjm: 76, u1_transparansi: 80, u1_iklim_kerja: 70, u1_respons: 72,
       vr1_serapan: 52, vr1_kelas: 48, vr1_lab_ict: 42, vr1_cadangan: 45,
       m1_perangkat: 84, m1_proyek: 74, m1_literasi: 62, m1_dapodik: 90,
-      q1_hadir: 86, q1_kompetensi: 68, q1_rasio: 74, q1_inovasi: 58,
+      q1_hadir: 86, q1_kompetensi: 68, q1_rasio: 74, q1_inovasi: 58, q1_apresiasi_tendik: 55,
       j1_hadir_siswa: 84, j1_ortu: 69, j1_ekskul: 70, j1_iklim_aman: 82,
       ic2_ketuntasan: 71, ic2_rapor_mutu: 70, ic2_supervisi: 66, ic2_kelulusan: 86,
     },
@@ -729,7 +759,7 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
       u1_rkjm: 82, u1_transparansi: 78, u1_iklim_kerja: 61, u1_respons: 68,
       vr1_serapan: 85, vr1_kelas: 82, vr1_lab_ict: 79, vr1_cadangan: 80,
       m1_perangkat: 76, m1_proyek: 65, m1_literasi: 68, m1_dapodik: 88,
-      q1_hadir: 66, q1_kompetensi: 50, q1_rasio: 54, q1_inovasi: 52,
+      q1_hadir: 66, q1_kompetensi: 50, q1_rasio: 54, q1_inovasi: 52, q1_apresiasi_tendik: 58,
       j1_hadir_siswa: 80, j1_ortu: 70, j1_ekskul: 74, j1_iklim_aman: 78,
       ic2_ketuntasan: 66, ic2_rapor_mutu: 68, ic2_supervisi: 48, ic2_kelulusan: 82,
     },
@@ -742,7 +772,7 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
       u1_rkjm: 94, u1_transparansi: 95, u1_iklim_kerja: 91, u1_respons: 92,
       vr1_serapan: 95, vr1_kelas: 90, vr1_lab_ict: 89, vr1_cadangan: 92,
       m1_perangkat: 96, m1_proyek: 91, m1_literasi: 88, m1_dapodik: 98,
-      q1_hadir: 96, q1_kompetensi: 90, q1_rasio: 89, q1_inovasi: 91,
+      q1_hadir: 96, q1_kompetensi: 90, q1_rasio: 89, q1_inovasi: 91, q1_apresiasi_tendik: 92,
       j1_hadir_siswa: 95, j1_ortu: 88, j1_ekskul: 90, j1_iklim_aman: 94,
       ic2_ketuntasan: 91, ic2_rapor_mutu: 90, ic2_supervisi: 89, ic2_kelulusan: 97,
     },

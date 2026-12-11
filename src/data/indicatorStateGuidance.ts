@@ -420,6 +420,32 @@ export const INDICATOR_STATE_GUIDANCE: Record<
         'Contoh dilaksanakan: Guru membagikan rekaman atau rencana aktivitas kelas terbaiknya dalam sesi Kombel agar dapat direplikasi di mata pelajaran lain.',
     },
   },
+  q1_apresiasi_tendik: {
+    kritis: {
+      shortcoming:
+        'Honorarium atau insentif tendik sering terlambat, beban kerja lapangan/administrasi menumpuk tanpa pengakuan formal, dan tendik hampir tidak pernah diikutkan pelatihan.',
+      solution:
+        'Prioritaskan pembayaran hak tendik tepat tanggal, rapikan pembagian kerja harian agar adil, serta berikan apresiasi resmi dari pimpinan.',
+      actionExample:
+        'Contoh dilaksanakan: Kepala sekolah dan bendahara menetapkan pos gaji/insentif tendik sebagai prioritas pencairan pertama setiap bulan serta menggelar dialog langsung mendengar keluhan staf TU, operator, dan penjaga.',
+    },
+    waspada: {
+      shortcoming:
+        'Hak dasar tendik umumnya sudah dibayarkan lancar, namun bentuk apresiasi kinerja serta pelatihan peningkatan keterampilan khusus tendik belum terprogram rutin.',
+      solution:
+        'Mulai program penghargaan Tendik Berdedikasi tiap semester dan jadwalkan pelatihan keterampilan teknis sesuai unit kerja masing-masing.',
+      actionExample:
+        'Contoh dilaksanakan: Mengadakan pelatihan setengah hari tentang arsip digital, layanan ramah wali santri/ortu, atau katalog perpustakaan serta memberi piagam/insentif bagi 2 tendik paling sigap tiap akhir semester.',
+    },
+    optimal: {
+      shortcoming:
+        'Hak dan kesejahteraan tendik terpenuhi tepat waktu, kontribusi staf diakui setara dengan guru, dan peluang pengembangan diri tendik berjalan konsisten.',
+      solution:
+        'Pertahankan sistem apresiasi berbasis kinerja yang objektif serta libatkan perwakilan tendik dalam rapat evaluasi mutu lembaga.',
+      actionExample:
+        'Contoh dilaksanakan: Penyerahan penghargaan "Tendik Teladan" saat puncak akhir tahun ajaran di hadapan komite/yayasan dan dukungan sertifikasi keahlian (operator Dapodik/EMIS, pustakawan, atau tata laksana keuangan).',
+    },
+  },
   j1_hadir_siswa: {
     kritis: {
       shortcoming:

@@ -149,6 +149,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     circuitImpact:
       'Meningkatkan kualitas penguatan sinyal pembelajaran menuju port siswa J1.',
   },
+  q1_apresiasi_tendik: {
+    quickFix:
+      'Pastikan pencairan gaji/insentif tendik tepat waktu pada awal bulan dan berikan pengakuan terbuka atas kontribusi mereka saat rapat bulanan atau apel lembaga.',
+    systemicFix:
+      'Tetapkan program apresiasi Tendik Teladan setiap semester, kejelasan uraian tugas tanpa lembur tak tercatat, serta alokasikan anggaran pelatihan teknis tendik di RKAS.',
+    picUnit: 'Kepala Sekolah, Kepala TU & Bendahara',
+    circuitImpact:
+      'Menjaga kestabilan bias dan pendinginan driver pendukung Q1 agar layanan administrasi, data, perpustakaan, dan kebersihan tetap sigap menopang kelas.',
+  },
   j1_hadir_siswa: {
     quickFix:
       'Wajibkan wali kelas menghubungi orang tua pada hari yang sama jika siswa tidak hadir 2 hari berturut-turut tanpa keterangan.',
@@ -249,11 +258,12 @@ export const COMPONENT_CALIBRATION_PLAYBOOK: Record<ComponentId, ComponentPlaybo
     ],
   },
   Q1: {
-    title: 'Solusi Pendinginan Beban & Penguatan Guru (Q1)',
+    title: 'Solusi Pendinginan Beban, Penguatan Guru & Apresiasi Tendik (Q1)',
     steps: [
       'Aktifkan guru piket dengan bank tugas terstruktur untuk menutup potensi jam kosong.',
       'Hidupkan sesi berbagi praktik baik 45 menit di komunitas belajar internal setiap dua pekan.',
       'Evaluasi distribusi jam mengajar (JP) agar tidak ada guru yang mengalami beban berlebih.',
+      'Pastikan hak bulanan tendik tepat waktu, berikan penghargaan kinerja berkala, dan sertakan tendik dalam diklat teknis layanan.',
     ],
   },
   J1: {

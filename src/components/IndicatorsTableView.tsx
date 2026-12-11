@@ -176,7 +176,7 @@ export function IndicatorsTableView({
         <div className="px-5 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <h2 className="font-display text-base font-semibold text-slate-900">
-              Daftar Indikator Kinerja Sekolah (24 Parameter)
+              Daftar Indikator Kinerja Sekolah ({allRows.length} Parameter)
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Dilengkapi rumus perhitungan, bukti fisik, analogi PCB, rubrik mutu, dan contoh kasus sekolah.
