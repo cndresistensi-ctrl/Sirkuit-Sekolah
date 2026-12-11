@@ -1,4 +1,4 @@
-import { Download, Printer, Trash2 } from 'lucide-react';
+import { Download, Printer, Trash2, Wrench } from 'lucide-react';
 import {
   CircuitEvaluationResult,
   ComponentId,
@@ -17,6 +17,8 @@ interface EvaluationViewProps {
   onDeleteSnapshot: (id: string) => void;
   onOpenSaveModal: () => void;
   onInspectComponent: (id: ComponentId) => void;
+  onApplyComponentSolution: (id: ComponentId) => void;
+  onApplyAllSolutions: () => void;
 }
 
 export function EvaluationView({
@@ -27,6 +29,8 @@ export function EvaluationView({
   onDeleteSnapshot,
   onOpenSaveModal,
   onInspectComponent,
+  onApplyComponentSolution,
+  onApplyAllSolutions,
 }: EvaluationViewProps) {
   const handleDownloadCsv = () => {
     const csv = exportIndicatorsToCsv(profile, components, evaluation);
@@ -229,31 +233,44 @@ export function EvaluationView({
           </div>
         </section>
 
-        {/* Automated Root-Cause & Cascade Recommendations */}
+        {/* Automated Root-Cause & Actionable Solution Plans */}
         <section className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <div>
-            <h3 className="font-display text-base font-semibold text-slate-900">
-              Diagnosa Sirkuit & Rencana Tindak Lanjut
-            </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Rekomendasi otomatis berdasarkan komponen terlemah dan dampak jalurnya.
-            </p>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 className="font-display text-base font-semibold text-slate-900">
+                Diagnosa Sirkuit & Solusi Tindak Lanjut
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Paket solusi cepat, perbaikan sistemik, dan penanggung jawab per komponen.
+              </p>
+            </div>
+            {evaluation.findings.length > 0 && (
+              <button
+                type="button"
+                onClick={onApplyAllSolutions}
+                className="no-print inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                <Wrench className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Simulasikan Semua Solusi</span>
+              </button>
+            )}
           </div>
 
           {evaluation.findings.length === 0 ? (
-            <div className="p-5 bg-emerald-50/70 border border-emerald-200 rounded-lg">
+            <div className="p-5 bg-emerald-50/70 border border-emerald-200 rounded-lg space-y-2">
               <div className="font-medium text-sm text-emerald-900">
                 Semua komponen bekerja di atas target standar.
               </div>
-              <p className="text-xs text-emerald-800 mt-1 leading-relaxed">
+              <p className="text-xs text-emerald-800 leading-relaxed">
                 Tidak ada hambatan jalur (bottleneck) yang terdeteksi. Pertahankan siklus
-                supervisi berkala pada komponen IC2 untuk menjaga kestabilan papan kendali sekolah.
+                supervisi berkala pada komponen IC2, inspeksi sarpras bulanan pada VR1, serta
+                komunitas belajar guru di Q1 untuk menjaga kestabilan papan kendali sekolah.
               </p>
             </div>
           ) : (
             <div className="divide-y divide-slate-200">
               {evaluation.findings.map((finding) => (
-                <div key={finding.componentId} className="py-4 first:pt-0 last:pb-0 space-y-2">
+                <div key={finding.componentId} className="py-4 first:pt-0 last:pb-0 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-sm font-semibold text-slate-900">
                       <span className="font-mono text-emerald-800 mr-1.5">
@@ -269,24 +286,60 @@ export function EvaluationView({
                     </div>
                   </div>
 
+                  <div className="text-xs text-slate-600">
+                    <span className="font-medium text-slate-800">Indikator terlemah: </span>
+                    <span className="font-mono text-slate-700">
+                      {finding.weakestIndicatorCode}
+                    </span>{' '}
+                    · {finding.weakestIndicatorName} (
+                    <span className="font-mono tabular-nums">
+                      {finding.weakestScore}% / target {finding.weakestTarget}%
+                    </span>
+                    )
+                  </div>
+
                   {finding.impactedTargets.length > 0 && (
                     <div className="text-xs text-slate-500">
                       Berdampak pada jalur ke: {finding.impactedTargets.join(' · ')}
                     </div>
                   )}
 
-                  <p className="text-sm text-slate-700 leading-relaxed">
-                    <span className="font-medium text-slate-900">Langkah perbaikan: </span>
-                    {finding.priorityAction}
-                  </p>
+                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                    <div>
+                      <span className="font-semibold text-slate-900">Solusi cepat (1–2 pekan): </span>
+                      <span>{finding.quickFix}</span>
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-900">Solusi sistemik (1 semester): </span>
+                      <span>{finding.systemicFix}</span>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-slate-600">
+                      <span>
+                        <strong className="text-slate-800">Penanggung jawab:</strong>{' '}
+                        {finding.picUnit}
+                      </span>
+                    </div>
+                    <div className="text-emerald-900">
+                      <span className="font-semibold">Dampak pemulihan: </span>
+                      <span>{finding.circuitImpact}</span>
+                    </div>
+                  </div>
 
-                  <div className="no-print">
+                  <div className="no-print flex flex-wrap items-center gap-4 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => onApplyComponentSolution(finding.componentId)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:underline"
+                    >
+                      <Wrench className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Terapkan solusi {finding.componentId} ke simulasi</span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => onInspectComponent(finding.componentId)}
-                      className="text-xs font-medium text-emerald-800 hover:underline"
+                      className="text-xs font-medium text-slate-600 hover:text-slate-900 hover:underline"
                     >
-                      Sesuaikan indikator {finding.componentId} di Papan PCB →
+                      Sesuaikan manual di Papan PCB →
                     </button>
                   </div>
                 </div>

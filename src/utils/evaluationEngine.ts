@@ -1,4 +1,8 @@
 import {
+  COMPONENT_CALIBRATION_PLAYBOOK,
+  INDICATOR_SOLUTIONS,
+} from '../data/indicatorSolutions';
+import {
   CircuitEvaluationResult,
   ComponentEvaluation,
   DiagnosticFinding,
@@ -107,6 +111,10 @@ export function evaluateSchoolCircuit(
           return targetComp ? `${tr.to} (${targetComp.schoolUnit})` : tr.to;
         });
 
+      const weakest = compEval.weakestIndicator;
+      const sol = INDICATOR_SOLUTIONS[weakest.id];
+      const playbook = COMPONENT_CALIBRATION_PLAYBOOK[compEval.id];
+
       return {
         componentId: compEval.id,
         schoolUnit: compEval.schoolUnit,
@@ -114,7 +122,17 @@ export function evaluateSchoolCircuit(
         status: compEval.status,
         score: compEval.score,
         impactedTargets,
-        priorityAction: compEval.weakestIndicator.actionAdvice,
+        weakestIndicatorId: weakest.id,
+        weakestIndicatorCode: weakest.code,
+        weakestIndicatorName: weakest.name,
+        weakestScore: weakest.value,
+        weakestTarget: weakest.target,
+        priorityAction: weakest.actionAdvice,
+        quickFix: sol?.quickFix ?? weakest.actionAdvice,
+        systemicFix: sol?.systemicFix ?? weakest.actionAdvice,
+        picUnit: sol?.picUnit ?? compEval.schoolUnit,
+        circuitImpact: sol?.circuitImpact ?? 'Menjaga kestabilan aliran kerja antar-komponen PCB.',
+        componentSteps: playbook?.steps ?? [],
       };
     });
 
@@ -162,12 +180,15 @@ export function exportIndicatorsToCsv(
     'Target',
     'Satuan',
     'Status Indikator',
-    'Rekomendasi Perbaikan',
+    'Solusi Cepat (1-2 Pekan)',
+    'Solusi Sistemik (1 Semester)',
+    'Penanggung Jawab (PIC)',
   ];
 
   const rows = components.flatMap((comp) =>
     comp.indicators.map((ind) => {
       const status = ind.value >= ind.target ? 'Memenuhi Target' : ind.value >= 60 ? 'Perlu Peningkatan' : 'Kritis';
+      const sol = INDICATOR_SOLUTIONS[ind.id];
       return [
         profile.schoolName,
         profile.academicYear,
@@ -183,7 +204,9 @@ export function exportIndicatorsToCsv(
         String(ind.target),
         ind.unit,
         status,
-        ind.actionAdvice,
+        sol?.quickFix ?? ind.actionAdvice,
+        sol?.systemicFix ?? '',
+        sol?.picUnit ?? comp.schoolUnit,
       ];
     })
   );
@@ -203,6 +226,8 @@ export function exportIndicatorsToCsv(
     '85',
     'poin',
     `Peringkat ${evaluation.grade} (${evaluation.gradeLabel})`,
+    '',
+    '',
     '',
   ]);
 

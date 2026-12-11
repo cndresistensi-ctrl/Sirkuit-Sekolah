@@ -1,18 +1,24 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
-import { ComponentEvaluation, PcbComponent } from '../types/schoolPcb';
+import { ChevronDown, ChevronUp, Wrench } from 'lucide-react';
+import {
+  COMPONENT_CALIBRATION_PLAYBOOK,
+  INDICATOR_SOLUTIONS,
+} from '../data/indicatorSolutions';
+import { ComponentEvaluation, ComponentId, PcbComponent } from '../types/schoolPcb';
 import { StatusIndicator } from './StatusIndicator';
 
 interface ComponentInspectorProps {
   component: PcbComponent;
   evaluation: ComponentEvaluation;
   onUpdateIndicator: (indicatorId: string, newValue: number) => void;
+  onApplyComponentSolution: (componentId: ComponentId) => void;
 }
 
 export function ComponentInspector({
   component,
   evaluation,
   onUpdateIndicator,
+  onApplyComponentSolution,
 }: ComponentInspectorProps) {
   const [expandedId, setExpandedId] = useState<string | null>(
     component.indicators[0]?.id ?? null
@@ -21,6 +27,9 @@ export function ComponentInspector({
   useEffect(() => {
     setExpandedId(component.indicators[0]?.id ?? null);
   }, [component.id]);
+
+  const playbook = COMPONENT_CALIBRATION_PLAYBOOK[component.id];
+  const hasBelowTarget = component.indicators.some((ind) => ind.value < ind.target);
 
   return (
     <aside className="bg-white border border-slate-200 rounded-xl flex flex-col">
@@ -123,7 +132,7 @@ export function ComponentInspector({
                     aria-expanded={isExpanded}
                     className="inline-flex items-center gap-1 font-medium text-emerald-800 hover:underline whitespace-nowrap shrink-0"
                   >
-                    <span>{isExpanded ? 'Tutup detail & contoh' : 'Lihat rumus & contoh'}</span>
+                    <span>{isExpanded ? 'Tutup detail & solusi' : 'Lihat rumus, contoh & solusi'}</span>
                     {isExpanded ? (
                       <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
                     ) : (
@@ -132,46 +141,118 @@ export function ComponentInspector({
                   </button>
                 </div>
 
-                {isExpanded && (
-                  <div className="pt-2 space-y-2.5 text-xs text-slate-600 leading-relaxed">
-                    <p>{ind.description}</p>
+                {isExpanded && (() => {
+                  const sol = INDICATOR_SOLUTIONS[ind.id];
+                  return (
+                    <div className="pt-2 space-y-2.5 text-xs text-slate-600 leading-relaxed">
+                      <p>{ind.description}</p>
 
-                    <div>
-                      <span className="font-semibold text-slate-800">Rumus hitung: </span>
-                      <span className="font-mono text-slate-700">{ind.formula}</span>
-                    </div>
-
-                    <div>
-                      <span className="font-semibold text-slate-800">Bukti fisik: </span>
-                      <span>{ind.evidence}</span>
-                    </div>
-
-                    <div>
-                      <span className="font-semibold text-slate-800">Analogi PCB: </span>
-                      <span>{ind.pcbMetricAnalogy}</span>
-                    </div>
-
-                    <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-700">
-                      {ind.concreteExample}
-                    </div>
-
-                    <div className="space-y-1 pt-0.5">
-                      <div className="font-semibold text-slate-800">Kriteria Penilaian:</div>
-                      <div className="text-emerald-800">
-                        Optimal: {ind.rubric.optimal}
+                      <div>
+                        <span className="font-semibold text-slate-800">Rumus hitung: </span>
+                        <span className="font-mono text-slate-700">{ind.formula}</span>
                       </div>
-                      <div className="text-amber-800">
-                        Waspada: {ind.rubric.waspada}
+
+                      <div>
+                        <span className="font-semibold text-slate-800">Bukti fisik: </span>
+                        <span>{ind.evidence}</span>
                       </div>
-                      <div className="text-red-800">
-                        Kritis: {ind.rubric.kritis}
+
+                      <div>
+                        <span className="font-semibold text-slate-800">Analogi PCB: </span>
+                        <span>{ind.pcbMetricAnalogy}</span>
+                      </div>
+
+                      <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-700">
+                        {ind.concreteExample}
+                      </div>
+
+                      {sol && (
+                        <div className="p-3 bg-emerald-50/60 border border-emerald-200 rounded-lg space-y-1.5 text-slate-700">
+                          <div className="font-semibold text-emerald-900">
+                            Solusi Perbaikan Indikator
+                          </div>
+                          <div>
+                            <span className="font-semibold text-slate-800">Solusi cepat: </span>
+                            <span>{sol.quickFix}</span>
+                          </div>
+                          <div>
+                            <span className="font-semibold text-slate-800">Solusi sistemik: </span>
+                            <span>{sol.systemicFix}</span>
+                          </div>
+                          <div className="text-slate-600 pt-0.5">
+                            <span className="font-semibold text-slate-800">Pelaksana: </span>
+                            <span>{sol.picUnit}</span>
+                          </div>
+                          <div className="text-emerald-900">
+                            <span className="font-semibold">Dampak sirkuit: </span>
+                            <span>{sol.circuitImpact}</span>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="space-y-1 pt-0.5">
+                        <div className="font-semibold text-slate-800">Kriteria Penilaian:</div>
+                        <div className="text-emerald-800">
+                          Optimal: {ind.rubric.optimal}
+                        </div>
+                        <div className="text-amber-800">
+                          Waspada: {ind.rubric.waspada}
+                        </div>
+                        <div className="text-red-800">
+                          Kritis: {ind.rubric.kritis}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
               </div>
             );
           })}
+        </div>
+      </div>
+
+      {/* Component Solution Playbook & Simulation Button */}
+      <div className="p-5 bg-slate-50 border-b border-slate-200 space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h4 className="font-display text-sm font-semibold text-slate-900">
+              {playbook.title}
+            </h4>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Langkah praktis menstabilkan komponen {component.id} agar jalur tetap optimal.
+            </p>
+          </div>
+        </div>
+
+        <ol className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+          {playbook.steps.map((step, idx) => (
+            <li key={idx} className="flex gap-2">
+              <span className="font-mono font-semibold text-emerald-800 shrink-0">
+                0{idx + 1}.
+              </span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+
+        <div className="pt-1">
+          <button
+            type="button"
+            disabled={!hasBelowTarget}
+            onClick={() => onApplyComponentSolution(component.id)}
+            className={`w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg transition-colors ${
+              hasBelowTarget
+                ? 'bg-emerald-800 hover:bg-emerald-900 text-white'
+                : 'bg-slate-200 text-slate-500 cursor-not-allowed'
+            }`}
+          >
+            <Wrench className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>
+              {hasBelowTarget
+                ? `Simulasikan Solusi ${component.id} (Capai Target)`
+                : `Semua Indikator ${component.id} Sudah Mencapai Target`}
+            </span>
+          </button>
         </div>
       </div>
 

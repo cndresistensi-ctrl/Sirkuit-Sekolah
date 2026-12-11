@@ -90,6 +90,18 @@ export interface TraceHealth {
   status: HealthStatus;
 }
 
+export interface IndicatorSolution {
+  quickFix: string;
+  systemicFix: string;
+  picUnit: string;
+  circuitImpact: string;
+}
+
+export interface ComponentPlaybook {
+  title: string;
+  steps: string[];
+}
+
 export interface DiagnosticFinding {
   componentId: ComponentId;
   schoolUnit: string;
@@ -97,7 +109,17 @@ export interface DiagnosticFinding {
   status: HealthStatus;
   score: number;
   impactedTargets: string[];
+  weakestIndicatorId: string;
+  weakestIndicatorCode: string;
+  weakestIndicatorName: string;
+  weakestScore: number;
+  weakestTarget: number;
   priorityAction: string;
+  quickFix: string;
+  systemicFix: string;
+  picUnit: string;
+  circuitImpact: string;
+  componentSteps: string[];
 }
 
 export interface CircuitEvaluationResult {

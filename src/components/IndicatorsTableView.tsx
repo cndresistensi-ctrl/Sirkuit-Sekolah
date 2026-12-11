@@ -1,5 +1,6 @@
 import { Fragment, useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Search } from 'lucide-react';
+import { INDICATOR_SOLUTIONS } from '../data/indicatorSolutions';
 import {
   ComponentId,
   HealthStatus,
@@ -335,7 +336,7 @@ export function IndicatorsTableView({
                             className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-emerald-800 hover:underline"
                           >
                             <span>
-                              {isExpanded ? 'Sembunyikan detail & contoh' : 'Lihat rumus, bukti & contoh'}
+                              {isExpanded ? 'Sembunyikan detail & solusi' : 'Lihat rumus, contoh & solusi'}
                             </span>
                             {isExpanded ? (
                               <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -416,72 +417,97 @@ export function IndicatorsTableView({
                         </td>
                       </tr>
 
-                      {isExpanded && (
-                        <tr className="bg-slate-50/75">
-                          <td colSpan={7} className="px-5 py-4">
-                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
-                              <div className="lg:col-span-6 space-y-2.5">
-                                <div>
-                                  <div className="font-semibold text-slate-800">
-                                    Rumus & Cara Menghitung
+                      {isExpanded && (() => {
+                        const sol = INDICATOR_SOLUTIONS[indicator.id];
+                        return (
+                          <tr className="bg-slate-50/75">
+                            <td colSpan={7} className="px-5 py-4">
+                              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+                                <div className="lg:col-span-5 space-y-2.5">
+                                  <div>
+                                    <div className="font-semibold text-slate-800">
+                                      Rumus & Cara Menghitung
+                                    </div>
+                                    <div className="font-mono text-slate-700 mt-0.5">
+                                      {indicator.formula}
+                                    </div>
                                   </div>
-                                  <div className="font-mono text-slate-700 mt-0.5">
-                                    {indicator.formula}
+                                  <div>
+                                    <div className="font-semibold text-slate-800">
+                                      Bukti Fisik / Sumber Data Sekolah
+                                    </div>
+                                    <div className="text-slate-600 mt-0.5 leading-relaxed">
+                                      {indicator.evidence}
+                                    </div>
+                                  </div>
+                                  <div>
+                                    <div className="font-semibold text-slate-800">
+                                      Analogi Teknis pada PCB
+                                    </div>
+                                    <div className="text-slate-600 mt-0.5 leading-relaxed">
+                                      {indicator.pcbMetricAnalogy}
+                                    </div>
                                   </div>
                                 </div>
-                                <div>
-                                  <div className="font-semibold text-slate-800">
-                                    Bukti Fisik / Sumber Data Sekolah
+
+                                <div className="lg:col-span-7 space-y-3">
+                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div className="p-3.5 bg-white border border-slate-200 rounded-lg">
+                                      <div className="font-semibold text-slate-900 mb-1">
+                                        Contoh Kasus & Perhitungan
+                                      </div>
+                                      <p className="text-slate-700 leading-relaxed">
+                                        {indicator.concreteExample}
+                                      </p>
+                                    </div>
+
+                                    {sol && (
+                                      <div className="p-3.5 bg-emerald-50/60 border border-emerald-200 rounded-lg space-y-1.5">
+                                        <div className="font-semibold text-emerald-900">
+                                          Solusi & Tindak Lanjut
+                                        </div>
+                                        <p className="text-slate-700 leading-relaxed">
+                                          <span className="font-semibold text-slate-900">Cepat: </span>
+                                          {sol.quickFix}
+                                        </p>
+                                        <p className="text-slate-700 leading-relaxed">
+                                          <span className="font-semibold text-slate-900">Sistemik: </span>
+                                          {sol.systemicFix}
+                                        </p>
+                                        <p className="text-slate-600">
+                                          <span className="font-semibold text-slate-800">Pelaksana: </span>
+                                          {sol.picUnit}
+                                        </p>
+                                      </div>
+                                    )}
                                   </div>
-                                  <div className="text-slate-600 mt-0.5 leading-relaxed">
-                                    {indicator.evidence}
-                                  </div>
-                                </div>
-                                <div>
-                                  <div className="font-semibold text-slate-800">
-                                    Analogi Teknis pada PCB
-                                  </div>
-                                  <div className="text-slate-600 mt-0.5 leading-relaxed">
-                                    {indicator.pcbMetricAnalogy}
+
+                                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <div>
+                                      <div className="font-semibold text-emerald-800">Optimal</div>
+                                      <div className="text-slate-600 mt-0.5 leading-snug">
+                                        {indicator.rubric.optimal}
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <div className="font-semibold text-amber-800">Waspada</div>
+                                      <div className="text-slate-600 mt-0.5 leading-snug">
+                                        {indicator.rubric.waspada}
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <div className="font-semibold text-red-800">Kritis</div>
+                                      <div className="text-slate-600 mt-0.5 leading-snug">
+                                        {indicator.rubric.kritis}
+                                      </div>
+                                    </div>
                                   </div>
                                 </div>
                               </div>
-
-                              <div className="lg:col-span-6 space-y-3">
-                                <div className="p-3.5 bg-white border border-slate-200 rounded-lg">
-                                  <div className="font-semibold text-slate-900 mb-1">
-                                    Contoh Kasus & Perhitungan di Sekolah
-                                  </div>
-                                  <p className="text-slate-700 leading-relaxed">
-                                    {indicator.concreteExample}
-                                  </p>
-                                </div>
-
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                  <div>
-                                    <div className="font-semibold text-emerald-800">Optimal</div>
-                                    <div className="text-slate-600 mt-0.5 leading-snug">
-                                      {indicator.rubric.optimal}
-                                    </div>
-                                  </div>
-                                  <div>
-                                    <div className="font-semibold text-amber-800">Waspada</div>
-                                    <div className="text-slate-600 mt-0.5 leading-snug">
-                                      {indicator.rubric.waspada}
-                                    </div>
-                                  </div>
-                                  <div>
-                                    <div className="font-semibold text-red-800">Kritis</div>
-                                    <div className="text-slate-600 mt-0.5 leading-snug">
-                                      {indicator.rubric.kritis}
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </td>
-                        </tr>
-                      )}
+                            </td>
+                          </tr>
+                        );
+                      })()}
                     </Fragment>
                   );
                 })}

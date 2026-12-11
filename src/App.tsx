@@ -181,6 +181,43 @@ export default function App() {
     setComponents(INITIAL_PCB_COMPONENTS);
   };
 
+  const handleApplyComponentSolution = (componentId: ComponentId) => {
+    setActiveScenarioId(null);
+    setComponents((prev) =>
+      prev.map((comp) => {
+        if (comp.id !== componentId) return comp;
+        return {
+          ...comp,
+          indicators: comp.indicators.map((ind) => ({
+            ...ind,
+            value: Math.max(ind.value, ind.target),
+          })),
+        };
+      })
+    );
+    setSavedNotice(
+      `Simulasi solusi untuk komponen ${componentId} diterapkan (seluruh indikator komponen mencapai target).`
+    );
+    setTimeout(() => setSavedNotice(null), 4000);
+  };
+
+  const handleApplyAllSolutions = () => {
+    setActiveScenarioId(null);
+    setComponents((prev) =>
+      prev.map((comp) => ({
+        ...comp,
+        indicators: comp.indicators.map((ind) => ({
+          ...ind,
+          value: Math.max(ind.value, ind.target),
+        })),
+      }))
+    );
+    setSavedNotice(
+      'Simulasi seluruh paket solusi diterapkan: seluruh komponen kini memenuhi target optimal.'
+    );
+    setTimeout(() => setSavedNotice(null), 4000);
+  };
+
   const handleSaveSnapshot = ({
     periodLabel,
     evaluatorName,
@@ -377,6 +414,7 @@ export default function App() {
                   component={selectedComponent}
                   evaluation={selectedEvaluation}
                   onUpdateIndicator={handleUpdateIndicator}
+                  onApplyComponentSolution={handleApplyComponentSolution}
                 />
               </div>
             </div>
@@ -403,6 +441,8 @@ export default function App() {
             onDeleteSnapshot={handleDeleteSnapshot}
             onOpenSaveModal={() => setIsSaveModalOpen(true)}
             onInspectComponent={handleInspectOnBoard}
+            onApplyComponentSolution={handleApplyComponentSolution}
+            onApplyAllSolutions={handleApplyAllSolutions}
           />
         )}
 
