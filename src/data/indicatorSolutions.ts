@@ -50,6 +50,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     circuitImpact:
       'Menyelaraskan protokol sinyal tata kelola U1 dengan kebijakan yayasan dan standar akreditasi nasional.',
   },
+  u1_sinkron_pengasuh: {
+    quickFix:
+      'Satukan kalender kegiatan bulanan antara Kepala Sekolah Formal, Pengasuh Pondok, dan Kepala Asrama dalam rapat koordinasi 30 menit pekan ini.',
+    systemicFix:
+      'Terbitkan Kalender Terpadu Sekolah–Pesantren setiap awal semester serta tata tertib tunggal santri agar tidak ada aturan ganda.',
+    picUnit: 'Kepala Sekolah, Pengasuh Pondok & Kepala Asrama',
+    circuitImpact:
+      'Menghilangkan konflik clock ganda pada U1 sehingga ritme sekolah pagi dan kegiatan asrama malam saling menguatkan.',
+  },
   vr1_serapan: {
     quickFix:
       'Lakukan audit kas dan berkas SPJ yang tertunda pekan ini serta percepat pencairan kebutuhan kegiatan belajar yang sudah disetujui RKAS.',
@@ -94,6 +103,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     picUnit: 'Waka Sarpras, Petugas Aset & Tim K3',
     circuitImpact:
       'Berfungsi sebagai sekring pengaman dan grounding komponen VR1 agar operasional kelas dan asrama bebas gangguan fisik.',
+  },
+  vr1_asrama_dapur: {
+    quickFix:
+      'Inspeksi mendadak kamar asrama padat, perbaikan bilik MCK tersumbat, dan cek kebersihan area penyimpanan bahan pangan dapur pekan ini.',
+    systemicFix:
+      'Tetapkan standar kapasitas maksimal kamar asrama, jadwal piket kebersihan MCK harian, dan audit siklus menu gizi seimbang setiap bulan.',
+    picUnit: 'Kepala Asrama, Kepala Dapur & Waka Sarpras',
+    circuitImpact:
+      'Menjaga suplai daya dasar fisik dan kesehatan santri selama 24 jam agar siap mengikuti pelajaran sekolah dan diniyah.',
   },
   m1_perangkat: {
     quickFix:
@@ -140,6 +158,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     circuitImpact:
       'Memastikan checksum penilaian dan cadangan memori non-volatil di M1 akurat serta aman jangka panjang.',
   },
+  m1_diniyah_tahfidz: {
+    quickFix:
+      'Susun ulang jadwal halaqah tahfidz dan diniyah sore agar tidak bertabrakan dengan jam remedial/ekstrakurikuler sekolah formal.',
+    systemicFix:
+      'Integrasikan silabus berjenjang Diniyah, Tahfidz, dan pembiasaan bahasa ke dalam kalender kurikulum terpadu lengkap dengan buku mutabaah seragam.',
+    picUnit: 'Waka Kurikulum, Koordinator Diniyah & Koordinator Tahfidz',
+    circuitImpact:
+      'Mengharmoniskan memori kurikulum sekolah formal dan kepesantriannya di M1 tanpa membebani daya serap santri.',
+  },
   q1_hadir: {
     quickFix:
       'Aktifkan sistem guru piket dengan bank lembar tugas terstruktur agar kelas yang gurunya berhalangan tetap belajar efektif.',
@@ -184,6 +211,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     picUnit: 'Kepala Sekolah, Kepala TU & Bendahara',
     circuitImpact:
       'Menjaga kestabilan bias dan pendinginan driver pendukung Q1 agar layanan administrasi, data, perpustakaan, dan kebersihan tetap sigap menopang kelas.',
+  },
+  q1_musyrif_asrama: {
+    quickFix:
+      'Terapkan jadwal shift piket malam musyrif yang jelas agar tidak ada rayon asrama kosong pengawasan dan tata ulang pembagian santri per musyrif.',
+    systemicFix:
+      'Tetapkan rasio ideal maksimal 1 musyrif mendampingi 20 santri, berikan hak libur bergilir yang terstruktur, serta latih pengasuhan humanis ramah anak.',
+    picUnit: 'Kepala Pengasuhan/Asrama & Pimpinan Pondok',
+    circuitImpact:
+      'Mencegah kelelahan (overheat) pengasuh 24 jam pada driver Q1 sehingga pendampingan santri di asrama tetap hangat dan aman.',
   },
   j1_hadir_siswa: {
     quickFix:
@@ -230,6 +266,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     circuitImpact:
       'Menstabilkan ketahanan fisik dan karakter siswa di port J1 agar siap menerima proses pembelajaran.',
   },
+  j1_perizinan_walisantri: {
+    quickFix:
+      'Terapkan pencatatan wajib izin keluar/pulang di pos keamanan dengan konfirmasi telepon/pesan wali santri sebelum santri meninggalkan pondok.',
+    systemicFix:
+      'Gunakan kartu penjemput resmi/aplikasi izin santri dan jadwalkan pengiriman ringkasan bulanan hafalan, ibadah, serta kesehatan ke wali santri.',
+    picUnit: 'Keamanan Pondok, Pengasuhan & Wali Kelas/Musyrif',
+    circuitImpact:
+      'Mengamankan gerbang I/O J1 serta menjaga kepercayaan wali santri jarak jauh melalui komunikasi dua arah yang teratur.',
+  },
   ic2_ketuntasan: {
     quickFix:
       'Petakan siswa yang belum tuntas KKTP pada kompetensi dasar lalu gelar klinik remedial kelompok kecil sebelum masuk materi baru.',
@@ -275,56 +320,65 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     circuitImpact:
       'Menyempurnakan diagnostik kalibrasi menyeluruh di IC2 sehingga perbaikan ke U1 tepat sasaran.',
   },
+  ic2_mutu_tahfidz_adab: {
+    quickFix:
+      'Petakan santri yang tertinggal target hafalan atau materi diniyah pekan ini dan bentuk kelompok murojaah terbimbing 20 menit setiap ba’da Maghrib/Subuh.',
+    systemicFix:
+      'Selenggarakan munaqasyah tahfidz, ujian syafahi/tahriri Diniyah, dan rapor kemandirian asrama tiap semester dengan tindak lanjut pendampingan individual.',
+    picUnit: 'Koordinator Tahfidz, Pengasuhan & Tim Mutu Pondok',
+    circuitImpact:
+      'Memastikan sensor output IC2 mengukur ketuntasan kompetensi sekolah maupun karakter khas pesantren secara utuh.',
+  },
 };
 
 export const COMPONENT_CALIBRATION_PLAYBOOK: Record<ComponentId, ComponentPlaybook> = {
   U1: {
-    title: 'Solusi Stabilisasi Tata Kelola & Kepemimpinan (U1)',
+    title: 'Solusi Stabilisasi Tata Kelola, Pengasuhan & Kepemimpinan (U1)',
     steps: [
-      'Sinkronkan jadwal program RKT bulanan bersama seluruh wakil kepala dalam rapat singkat 20 menit.',
-      'Publikasikan SOP layanan inti dan pembagian tugas agar setiap unit memiliki kejelasan instruksi.',
-      'Tetapkan batas respons maksimal 48 jam untuk kendala mendesak dan jadwalkan koordinasi triwulanan yayasan-komite.',
+      'Sinkronkan jadwal RKT sekolah formal dan kepengasuhan pondok dalam rapat koordinasi mingguan satu komando.',
+      'Publikasikan SOP layanan inti, aturan tunggal santri, serta arsip 8 standar akreditasi dan koordinasi yayasan-komite.',
+      'Tetapkan batas respons maksimal 48 jam untuk kendala mendesak di kelas maupun asrama.',
     ],
   },
   VR1: {
-    title: 'Solusi Penstabilan Daya Anggaran & Sarpras (VR1)',
+    title: 'Solusi Penstabilan Daya Anggaran, Sarpras & Asrama (VR1)',
     steps: [
       'Percepat serapan anggaran pos prioritas belajar dan tertibkan verifikasi SPJ bulanan.',
-      'Perbaiki kerusakan ringan ruang kelas, sanitasi, dan perangkat lab/Wi-Fi sebelum membesar.',
-      'Kunci pos cadangan pemeliharaan darurat dan pastikan inventaris aset, APAR, listrik, serta air bersih aman.',
+      'Perbaiki kerusakan ringan ruang kelas, perangkat lab/Wi-Fi, kamar asrama, MCK, dan fasilitas dapur gizi.',
+      'Kunci pos cadangan pemeliharaan darurat dan pastikan inventaris aset, APAR, listrik, serta air bersih aman 24 jam.',
     ],
   },
   M1: {
-    title: 'Solusi Penguatan Memori Kurikulum & Data (M1)',
+    title: 'Solusi Penguatan Memori Kurikulum Formal, Diniyah & Data (M1)',
     steps: [
-      'Gunakan repositori modul ajar bersama antar-guru satu rumpun agar kelengkapan perangkat cepat merata.',
+      'Gunakan repositori modul ajar bersama dan selaraskan silabus sekolah pagi dengan jadwal Diniyah, Tahfidz, serta Bahasa.',
       'Jadwalkan 15 menit literasi terstruktur untuk mengaktifkan kembali pemanfaatan perpustakaan.',
-      'Verifikasi silang Dapodik/e-Rapor serta amankan kisi-kisi bank soal dan arsip nilai digital secara terpusat.',
+      'Verifikasi silang Dapodik/EMIS/e-Rapor serta amankan kisi-kisi bank soal dan arsip nilai digital secara terpusat.',
     ],
   },
   Q1: {
-    title: 'Solusi Pendinginan Beban, Penguatan Guru & Apresiasi Tendik (Q1)',
+    title: 'Solusi Pendinginan Beban Guru, Musyrif Asrama & Tendik (Q1)',
     steps: [
-      'Aktifkan guru piket dengan bank tugas terstruktur untuk menutup potensi jam kosong.',
-      'Hidupkan sesi berbagi praktik baik 45 menit di komunitas belajar internal setiap dua pekan.',
-      'Evaluasi distribusi jam mengajar (JP) agar tidak ada guru yang mengalami beban berlebih.',
-      'Pastikan hak bulanan tendik tepat waktu, berikan penghargaan kinerja berkala, dan sertakan tendik dalam diklat teknis layanan.',
+      'Aktifkan guru piket dan jadwal shift piket malam musyrif asrama agar tidak ada kelas atau rayon yang kosong pengawasan.',
+      'Hidupkan komunitas belajar guru serta pelatihan pengasuhan humanis tanpa kekerasan bagi musyrif secara rutin.',
+      'Evaluasi distribusi jam mengajar (JP) dan rasio santri per musyrif (maksimal 1:20) agar tidak terjadi kelelahan berlebih.',
+      'Pastikan hak bulanan tendik dan musyrif tepat waktu, beri penghargaan kinerja berkala, serta sertakan dalam diklat teknis.',
     ],
   },
   J1: {
-    title: 'Solusi Penguatan Koneksi Siswa, Orang Tua & Mitra (J1)',
+    title: 'Solusi Penguatan Koneksi Siswa, Perizinan & Wali Santri (J1)',
     steps: [
-      'Terapkan pemantauan presensi harian dengan notifikasi cepat wali kelas ke orang tua.',
-      'Sediakan pertemuan orang tua yang ringkas dan fleksibel serta pastikan kanal aduan TPPK aktif tiap minggu.',
-      'Kawal pembiasaan adab/ibadah harian siswa dan lengkapi kesiapan ruang serta stok P3K di UKS.',
+      'Terapkan pemantauan presensi harian, kontrol ketat perizinan keluar/pulang santri, dan verifikasi penjemput resmi.',
+      'Kirim laporan rutin perkembangan belajar, tahfidz, dan kesehatan ke wali santri jarak jauh serta jaga kanal aduan TPPK aktif.',
+      'Kawal pembiasaan adab/ibadah harian santri dan lengkapi kesiapan ruang serta stok P3K di UKS 24 jam.',
     ],
   },
   IC2: {
-    title: 'Solusi Penutupan Loop Evaluasi & Mutu (IC2)',
+    title: 'Solusi Penutupan Loop Evaluasi Mutu Sekolah & Kepesantriannya (IC2)',
     steps: [
-      'Gelar program remedial terarah bagi siswa yang belum tuntas KKTP pada materi prasyarat.',
-      'Tindak lanjuti hasil supervisi kelas dengan sesi coaching dan observasi ulang dalam 3 pekan.',
-      'Laksanakan Audit Mutu Internal (SPMI) & survei layanan semesteran sebagai umpan balik resmi ke U1 & RKAS.',
+      'Gelar klinik remedial bagi siswa belum tuntas KKTP dan kelompok murojaah terbimbing bagi santri yang tertinggal hafalan/diniyah.',
+      'Tindak lanjuti hasil supervisi kelas dan evaluasi pengasuhan dengan sesi coaching dalam 3 pekan.',
+      'Laksanakan Audit Mutu Internal (SPMI) & survei layanan wali santri semesteran sebagai umpan balik resmi ke U1 & RKAS.',
     ],
   },
 };

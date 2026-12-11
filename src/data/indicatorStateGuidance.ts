@@ -194,6 +194,44 @@ export const INDICATOR_STATE_GUIDANCE: Record<
         'Contoh dilaksanakan: Menggelar rapat kerja tahunan sekolah-yayasan-komite berbasis data capaian Rapor Pendidikan dan arsip 8 SNP.',
     },
   },
+  u1_sinkron_pengasuh: {
+    kritis: {
+      analysis:
+        'Dualisme komando antara sekolah formal dan kepengasuhan pondok membuat jadwal ujian, libur, atau tata tertib santri saling bertabrakan; guru dan musyrif bingung mengikuti aturan mana.',
+      shortcoming:
+        'Sekolah pagi dan kepesantriannya berjalan sendiri-sendiri tanpa kalender terpadu, sering terjadi agenda mendadak yang mengorbankan jam belajar atau kegiatan asrama.',
+      solution:
+        'Hentikan penerbitan agenda sepihak, bentuk tim sinkronisasi mingguan Kepala Sekolah–Pengasuh Pondok–Kepala Asrama, dan terbitkan satu kalender serta buku tata tertib tunggal.',
+      followUp:
+        'Tindak lanjut: Rapat koordinasi lintas unit wajib tiap Senin/Kamis sore selama 1 bulan untuk menyepakati kalender bulanan sebelum dibagikan ke guru, musyrif, dan wali santri.',
+      actionExample:
+        'Contoh dilaksanakan: Kepala Sekolah duduk bersama Pengasuh Pondok dan Kepala Asrama menyusun satu tabel jadwal induk 24 jam (04.00–22.00) sehingga waktu sekolah, tahfidz, dan istirahat santri tidak saling berbenturan.',
+    },
+    waspada: {
+      analysis:
+        'Komunikasi pimpinan sekolah dan pondok umumnya baik, namun masih sesekali terjadi perubahan jadwal mendadak (misal kegiatan pondok saat jam KBM pagi atau ujian sekolah saat persiapan haul/lomba pondok).',
+      shortcoming:
+        'Kalender terpadu sudah dibuat di awal semester, tetapi perubahan kegiatan harian antar-bidang belum selalu dikonfirmasikan H-7.',
+      solution:
+        'Terapkan aturan pengajuan perubahan agenda lintas unit minimal H-7 pada forum koordinasi mingguan pimpinan sekolah-pondok.',
+      followUp:
+        'Tindak lanjut: Kepala TU dan Sekretaris Pondok meninjau kesesuaian kalender pekan depan setiap hari Jumat agar konflik ruang dan waktu dicegah lebih dini.',
+      actionExample:
+        'Contoh dilaksanakan: Menggunakan grup koordinasi khusus pimpinan sekolah dan pengasuh asrama yang mewajibkan izin silang jika ada kegiatan pondok mengambil jam pagi atau kegiatan sekolah mengambil jam sore.',
+    },
+    optimal: {
+      analysis:
+        'Sinkronisasi inti ganda (sekolah pagi + pondok 24 jam) bekerja harmonis: kebijakan pengasuhan dan pendidikan formal saling menguatkan dalam satu visi lembaga.',
+      shortcoming:
+        'Kalender terpadu, aturan disiplin santri, dan alur instruksi antara guru sekolah dan musyrif asrama berjalan seragam tanpa bentrokan.',
+      solution:
+        'Pertahankan rapat evaluasi bulanan terpadu dan dokumentasikan SOP sinergi sekolah–pesantren sebagai standar baku tahunan.',
+      followUp:
+        'Tindak lanjut: Tinjau ulang efektivitas jadwal terpadu setiap akhir semester dengan melibatkan masukan guru, musyrif, dan pengurus OSIS/organisasi santri.',
+      actionExample:
+        'Contoh dilaksanakan: Menerbitkan Buku Saku Kalender & Tata Tertib Terpadu PPM setiap awal tahun ajaran yang ditandatangani bersama Pimpinan Pondok dan Kepala Sekolah.',
+    },
+  },
   vr1_serapan: {
     kritis: {
       analysis:
@@ -382,6 +420,44 @@ export const INDICATOR_STATE_GUIDANCE: Record<
         'Tindak lanjut: Lakukan rekonsiliasi data aset fisik dengan laporan keuangan tahunan setiap akhir tahun anggaran.',
       actionExample:
         'Contoh dilaksanakan: Mengadakan simulasi jalur evakuasi singkat sekali setahun dan mencocokkan daftar barang rusak berat untuk proses penghapusan aset secara resmi.',
+    },
+  },
+  vr1_asrama_dapur: {
+    kritis: {
+      analysis:
+        'Kelebihan kapasitas asrama, kekurangan bilik MCK/air bersih, atau dapur yang kurang higienis memicu penyakit kulit/pencernaan massal di pondok dan langsung menurunkan kehadiran serta daya serap belajar santri.',
+      shortcoming:
+        'Kamar asrama sesak tanpa sirkulasi baik, MCK kotor/antre panjang, atau menu dan kebersihan dapur santri sering dikeluhkan tidak layak/terlambat.',
+      solution:
+        'Tata ulang penempatan santri agar kepadatan kamar terkendali, perbaiki segera instalasi MCK yang rusak, dan audit sanitasi dapur serta jam distribusi makan.',
+      followUp:
+        'Tindak lanjut: Kepala Asrama, Waka Sarpras, dan Tim UKS melakukan inspeksi kamar, MCK, serta dapur setiap 3 hari selama 2 pekan hingga standar kebersihan dan air terpenuhi.',
+      actionExample:
+        'Contoh dilaksanakan: Membuka ruangan cadangan atau mengatur ulang ranjang susun agar kamar tidak pengap, memperbaiki 4 pintu/keran MCK rusak, serta menstandarkan penutup makanan dan jadwal cuci alat makan di dapur.',
+    },
+    waspada: {
+      analysis:
+        'Fasilitas asrama dan dapur sudah memenuhi kebutuhan dasar, namun kepadatan kamar di angkatan tertentu, antrean mandi pagi, atau variasi gizi menu santri perlu penataan lebih teratur.',
+      shortcoming:
+        'Sebagian kamar asrama mulai padat atau jadwal pembersihan berkala MCK/toren air dan variasi menu dapur kadang kurang konsisten.',
+      solution:
+        'Buat daftar cek kebersihan kamar & MCK harian oleh pengurus santri/musyrif serta jadwalkan rotasi menu gizi seimbang 14 hari di dapur.',
+      followUp:
+        'Tindak lanjut: Evaluasi hasil inspeksi asrama dan masukan santri tentang makanan/MCK setiap akhir bulan bersama pengelola dapur.',
+      actionExample:
+        'Contoh dilaksanakan: Menempelkan jadwal menu gizi 2 mingguan di ruang makan santri, mengatur gelombang jadwal mandi pagi per rayon, dan lomba kebersihan kamar tiap Jumat.',
+    },
+    optimal: {
+      analysis:
+        'Asrama yang bersih, lapang, cukup air, serta dukungan dapur gizi yang higienis menjadi sumber daya fisik utama bagi santri dalam menuntaskan aktivitas belajar 24 jam.',
+      shortcoming:
+        'Kapasitas kamar ideal, MCK bersih dengan air lancar, dan sajian dapur pesantren higienis, bergizi, serta tepat waktu.',
+      solution:
+        'Pertahankan pengawasan mutu pangan dan kebersihan lingkungan asrama melalui kerja sama berkala dengan puskesmas/sanitarian.',
+      followUp:
+        'Tindak lanjut: Lakukan pemeriksaan kualitas air bersih dan kelayakan dapur serta peninjauan daya tampung asrama sebelum penerimaan santri baru (PSB).',
+      actionExample:
+        'Contoh dilaksanakan: Mengundang petugas puskesmas setiap semester untuk memeriksa kelayakan air bersih dan sanitasi dapur sekaligus menilai kamar asrama sehat teladan.',
     },
   },
   m1_perangkat: {
@@ -574,6 +650,44 @@ export const INDICATOR_STATE_GUIDANCE: Record<
         'Contoh dilaksanakan: Menyimpan bank soal terkurasi per jenjang lengkap dengan analisis tingkat kesukaran butir soal di portal kurikulum sekolah.',
     },
   },
+  m1_diniyah_tahfidz: {
+    kritis: {
+      analysis:
+        'Kurikulum sekolah formal dan kepesantriannya menumpuk tanpa pemetaan jenjang: santri kelelahan hingga mengantuk di kelas pagi, sementara target hafalan dan diniyah tidak tercapai terukur.',
+      shortcoming:
+        'Tidak ada silabus berjenjang Diniyah/Tahfidz/Bahasa, pencatatan mutabaah santri macet, dan jadwal belajar sore-malam bentrok dengan tugas sekolah.',
+      solution:
+        'Susun pemetaan jam terpadu agar beban belajar seimbang, wajibkan buku mutabaah setoran harian, dan kelompokkan kelas Diniyah/Tahfidz berdasarkan kemampuan nyata santri.',
+      followUp:
+        'Tindak lanjut: Waka Kurikulum bersama Koordinator Diniyah dan Tahfidz menuntaskan silabus berjenjang dan memeriksa kepatuhan pengisian buku mutabaah setiap akhir pekan selama 1 bulan.',
+      actionExample:
+        'Contoh dilaksanakan: Menetapkan blok waktu khusus: pagi fokus sekolah formal tanpa tambahan tugas berat malam, sore-Ba’da Subuh khusus halaqah Tahfidz & Diniyah dengan batas akhir jam belajar pukul 21.30 WIB.',
+    },
+    waspada: {
+      analysis:
+        'Program Diniyah, Tahfidz, dan bahasa sudah berjalan rutin, namun sering kehilangan fokus saat mendekati PTS/PAS sekolah formal atau ketika pembimbing halaqah berhalangan.',
+      shortcoming:
+        'Silabus ada tetapi sebagian pengajar belum konsisten mengisi catatan mutabaah atau menyelaraskan jadwal ujian pondok dengan ujian sekolah.',
+      solution:
+        'Sinkronkan jadwal ujian sekolah dan munaqasyah pondok agar tidak jatuh di pekan yang sama serta sediakan guru/ustaz badal halaqah.',
+      followUp:
+        'Tindak lanjut: Koordinator Tahfidz & Diniyah memeriksa rekap progres mutabaah tiap 2 minggu dan melaporkan santri yang stagnan hafalannya.',
+      actionExample:
+        'Contoh dilaksanakan: Menggeser jadwal munaqasyah Diniyah 2 pekan lebih awal dari PAS sekolah formal sehingga santri bisa fokus penuh pada masing-masing ujian.',
+    },
+    optimal: {
+      analysis:
+        'Integrasi memori kurikulum formal dan kepesantriannya berjalan seimbang: santri menguasai ilmu umum sekaligus tekun ber-tahfidz, mendalami diniyah, dan aktif berbahasa.',
+      shortcoming:
+        'Kurikulum terpadu, silabus Diniyah/Tahfidz, dan mutabaah harian berjalan tertib sesuai jenjang tanpa memicu kejenuhan santri.',
+      solution:
+        'Perkaya bahan ajar Diniyah dan metode tahfidz/bahasa yang interaktif serta sinkronkan penilaiannya ke rapor terpadu lembaga.',
+      followUp:
+        'Tindak lanjut: Evaluasi kesesuaian target hafalan dan beban belajar terpadu setiap akhir tahun ajaran berdasarkan capaian aktual santri.',
+      actionExample:
+        'Contoh dilaksanakan: Mengadakan pekan bahasa dan tasmi’ terbuka per semester yang terhubung langsung dengan rapor prestasi terpadu sekolah dan pondok.',
+    },
+  },
   q1_hadir: {
     kritis: {
       analysis:
@@ -762,6 +876,44 @@ export const INDICATOR_STATE_GUIDANCE: Record<
         'Tindak lanjut: Lakukan survei kepuasan dan kebutuhan pengembangan kompetensi tendik setahun sekali sebagai acuan RKAS.',
       actionExample:
         'Contoh dilaksanakan: Penyerahan penghargaan "Tendik Teladan" saat puncak akhir tahun ajaran di hadapan komite/yayasan dan dukungan sertifikasi keahlian (operator Dapodik/EMIS, pustakawan, atau tata laksana keuangan).',
+    },
+  },
+  q1_musyrif_asrama: {
+    kritis: {
+      analysis:
+        'Kekurangan musyrif atau kekosongan piket malam membuat asrama rawan pelanggaran disiplin, perundungan antar-santri, dan kelelahan kronis pengasuh yang memicu cara teguran keras.',
+      shortcoming:
+        'Satu musyrif mengawasi terlalu banyak santri (>30 orang), jadwal jaga malam sering kosong, dan pengasuh belum mendapat pembekalan psikologi remaja ramah anak.',
+      solution:
+        'Susun jadwal shift piket malam yang wajib terisi penuh, rekrut/tugaskan tambahan musyrif pendamping dari alumni/ustaz muda, dan hentikan pola hukuman fisik.',
+      followUp:
+        'Tindak lanjut: Kepala Asrama memeriksa buku serah terima piket malam setiap pagi selama 30 hari serta menggelar pembekalan pengasuhan humanis bersama guru BK/psikolog.',
+      actionExample:
+        'Contoh dilaksanakan: Membagi 240 santri ke 12 rayon dengan minimal 1 musyrif tetap + 1 asisten pembina per rayon serta menerapkan log jaga malam yang diparaf Kepala Asrama tiap pagi.',
+    },
+    waspada: {
+      analysis:
+        'Pengawasan dasar asrama sudah berjalan, namun beban musyrif yang merangkap banyak tugas administratif atau jadwal cuti/libur yang belum teratur mulai memicu kejenuhan.',
+      shortcoming:
+        'Rasio musyrif masih agak padat di beberapa rayon atau pembinaan keterampilan pengasuhan remaja dan pengelolaan konflik asrama belum rutin dilaksanakan.',
+      solution:
+        'Atur jadwal hari istirahat (off) bergilir bagi musyrif agar bugar kembali serta adakan forum berbagi kasus pengasuhan bulanan bersama guru BK.',
+      followUp:
+        'Tindak lanjut: Evaluasi beban kerja musyrif dan kepatuhan jadwal pengganti saat musyrif izin/libur setiap akhir bulan.',
+      actionExample:
+        'Contoh dilaksanakan: Mengadakan diskusi kasus pengasuhan 1 jam setiap bulan antara musyrif asrama, wali kelas, dan guru BK untuk menyamakan cara menangani santri bermasalah.',
+    },
+    optimal: {
+      analysis:
+        'Ketangguhan dan kehangatan musyrif asrama menjaga stabilitas pengasuhan 24 jam: santri merasa aman, dibimbing seperti keluarga, dan disiplin asrama tumbuh dari kesadaran.',
+      shortcoming:
+        'Rasio musyrif ideal, piket malam tertib tanpa kekosongan, dan musyrif memiliki keterampilan pendampingan psikososial remaja yang baik.',
+      solution:
+        'Pertahankan kesejahteraan, jadwal libur bergilir, dan apresiasi khusus bagi musyrif asrama berdedikasi.',
+      followUp:
+        'Tindak lanjut: Lakukan evaluasi kinerja dan survei kenyamanan santri terhadap pendampingan kamar asrama setiap akhir semester.',
+      actionExample:
+        'Contoh dilaksanakan: Memberikan penghargaan "Musyrif Inspiratif" tiap semester serta mengirim perwakilan musyrif mengikuti pelatihan manajemen pengasuhan asrama modern.',
     },
   },
   j1_hadir_siswa: {
@@ -954,6 +1106,44 @@ export const INDICATOR_STATE_GUIDANCE: Record<
         'Contoh dilaksanakan: Memberdayakan kader kesehatan siswa (PMR/KKR) untuk edukasi perilaku hidup bersih sehat (PHBS) dan memelihara taman serta kantin sehat sekolah.',
     },
   },
+  j1_perizinan_walisantri: {
+    kritis: {
+      analysis:
+        'Lemahnya gerbang perizinan santri menimbulkan risiko keamanan serius (santri keluar tanpa sepengetahuan wali/pengasuh), sementara wali santri jarak jauh cemas karena minim kabar perkembangan anak.',
+      shortcoming:
+        'Santri bisa keluar area pondok atau dijemput tanpa verifikasi penjemput resmi, santri sering terlambat kembali usai libur, dan tidak ada laporan berkala ke wali santri.',
+      solution:
+        'Kunci akses keluar-masuk gerbang dengan buku/kartu izin resmi yang terverifikasi ke orang tua, serta wajibkan pengiriman kabar bulanan kondisi anak ke wali santri.',
+      followUp:
+        'Tindak lanjut: Kepala Keamanan Pondok dan Pengasuhan memeriksa catatan izin pos gerbang setiap pekan serta memastikan 100% wali santri menerima ringkasan kabar akhir bulan ini.',
+      actionExample:
+        'Contoh dilaksanakan: Menerbitkan Kartu Penjemput Resmi Wali Santri (berfoto/berkode), mencatat jam keluar-kembali di pos satpam, dan mewajibkan musyrif mengirim laporan mutabaah + kesehatan via grup/pesan pribadi tiap tanggal 1.',
+    },
+    waspada: {
+      analysis:
+        'Prosedur izin keluar/pulang sudah diterapkan, tetapi kedisiplinan kembali tepat waktu setelah liburan dan keteraturan pelaporan progres hafalan/ibadah ke wali santri masih sering terlambat.',
+      shortcoming:
+        'Sebagian santri masih menunda kembali ke asrama melebihi batas izin atau laporan bulanan ke orang tua baru dikirim jika orang tua bertanya lebih dulu.',
+      solution:
+        'Terapkan pengingat jadwal kembali ke pondok H-1 kepada wali santri dan gunakan template laporan bulanan ringkas agar musyrif cepat mengirimkannya.',
+      followUp:
+        'Tindak lanjut: Rekap persentase santri kembali tepat waktu tiap selesai masa liburan dan cek tingkat keterbacaan/respons laporan oleh wali santri.',
+      actionExample:
+        'Contoh dilaksanakan: Mengirim pengingat otomatis via broadcast resmi pondok H-1 sebelum batas waktu kembali dan memakai format pesan laporan bulanan 4 poin (Hafalan, Shalat, Kesehatan, Catatan Wali).',
+    },
+    optimal: {
+      analysis:
+        'Gerbang perizinan yang tertib dan komunikasi transparan ke wali santri jarak jauh membangun kepercayaan penuh orang tua terhadap keamanan dan pengasuhan pondok.',
+      shortcoming:
+        'Seluruh izin keluar/pulang terverifikasi aman dengan tingkat kedisiplinan kembali tinggi, dan wali santri mendapat informasi perkembangan anak secara rutin.',
+      solution:
+        'Pertahankan koordinasi erat antara pos keamanan, pengasuhan, dan wali kelas dalam memantau mobilitas serta kondisi santri.',
+      followUp:
+        'Tindak lanjut: Evaluasi masukan wali santri mengenai layanan kunjungan, perizinan, dan pelaporan melalui survei layanan tiap akhir semester.',
+      actionExample:
+        'Contoh dilaksanakan: Mengelola portal/rekap digital izin pulang-pergi santri yang otomatis memberi notifikasi kepada orang tua saat santri diizinkan keluar dan saat sudah kembali masuk asrama.',
+    },
+  },
   ic2_ketuntasan: {
     kritis: {
       analysis:
@@ -1142,6 +1332,44 @@ export const INDICATOR_STATE_GUIDANCE: Record<
         'Tindak lanjut: Gunakan hasil Audit Mutu Internal akhir tahun untuk menetapkan standar target mutu baru yang lebih tinggi pada RKJM/RKT tahun berikutnya.',
       actionExample:
         'Contoh dilaksanakan: Menyusun laporan tahunan Audit Mutu Internal lengkap dengan perbandingan skor sebelum dan sesudah tindak lanjut untuk dipaparkan ke komite serta yayasan.',
+    },
+  },
+  ic2_mutu_tahfidz_adab: {
+    kritis: {
+      analysis:
+        'Ketiadaan evaluasi berjenjang pada hafalan, diniyah, dan kemandirian membuat lembaga tidak tahu apakah program pesantren benar-benar membentuk kompetensi santri; target kelulusan pondok menumpuk di tahun terakhir.',
+      shortcoming:
+        'Mayoritas santri jauh di bawah target hafalan/diniyah tanpa klinik murojaah, dan penilaian kemandirian serta akhlak asrama belum terdokumentasi.',
+      solution:
+        'Adakan pemetaan capaian tahfidz/diniyah per santri sekarang juga, bentuk kelompok bimbingan khusus bagi yang tertinggal, dan mulai rapor pengasuhan semesteran.',
+      followUp:
+        'Tindak lanjut: Koordinator Tahfidz & Pengasuhan mengevaluasi progres santri kelompok bimbingan khusus setiap 2 pekan sebelum ujian munaqasyah akhir semester.',
+      actionExample:
+        'Contoh dilaksanakan: Menetapkan sesi murojaah terbimbing 20 menit ba’da Subuh bagi santri yang tertinggal hafalan dan membuat lembar rapor kemandirian asrama (kebersihan diri, amanah tugas, adab).',
+    },
+    waspada: {
+      analysis:
+        'Sebagian besar santri memenuhi standar minimal, namun selisih pencapaian antar-halaqah masih lebar dan penanaman kemandirian belum merata di semua tingkatan.',
+      shortcoming:
+        'Evaluasi semester sudah berjalan tetapi pendampingan intensif bagi santri lambat menghafal atau pembinaan kepemimpinan organisasi santri masih bersifat musiman.',
+      solution:
+        'Terapkan evaluasi tengah semester untuk mendeteksi santri tertinggal lebih dini dan aktifkan mentoring kakak kelas/pengurus organisasi santri.',
+      followUp:
+        'Tindak lanjut: Bandingkan hasil munaqasyah tiap halaqah setiap tengah semester untuk menyamakan metode bimbingan antar-ustaz/musyrif.',
+      actionExample:
+        'Contoh dilaksanakan: Menggelar tasmi’ uji coba tengah semester (setengah target) sehingga santri yang belum lancar langsung didampingi tutor sebaya selama 1 bulan sebelum ujian resmi.',
+    },
+    optimal: {
+      analysis:
+        'Sensor output kepesantriannya IC2 terkalibrasi penuh: lulusan unggul dalam akademik formal sekaligus memiliki capaian tahfidz, pemahaman diniyah, dan kemandirian karakter yang kuat.',
+      shortcoming:
+        'Mayoritas santri tuntas target tahfidz/diniyah berjenjang, mandiri mengelola kebutuhan asrama, dan aktif dalam kepemimpinan positif santri.',
+      solution:
+        'Pertahankan standar munaqasyah objektif dengan penguji silang serta kembangkan jalur prestasi MTQ, musabaqah kitab, atau pengabdian masyarakat santri.',
+      followUp:
+        'Tindak lanjut: Dokumentasikan capaian terpadu (rapor akademik + syahadah tahfidz/diniyah + rekam jejak organisasi santri) sebagai portofolio lulusan lembaga.',
+      actionExample:
+        'Contoh dilaksanakan: Menggelar wisuda/tasmi’ kubro terpadu di hadapan wali santri dan menyematkan laporan perkembangan kemandirian asrama bersama rapor akhir tahun.',
     },
   },
 };

@@ -18,13 +18,13 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
     id: 'U1',
     partName: 'Mikrokontroler Utama (CPU)',
     packageType: 'QFP-64',
-    schoolUnit: 'Kepala Sekolah & Tata Kelola',
+    schoolUnit: 'Kepala Sekolah, Pengasuhan & Tata Kelola',
     ledLabel: 'LED-CLK',
     electricalRole: 'Pengatur Clock & Eksekusi Kebijakan',
     analogySummary:
-      'Bertindak sebagai pusat pemrosesan instruksi yang menyinkronkan ritme kerja seluruh unit sekolah melalui rapat koordinasi, supervisi, dan keputusan strategis.',
+      'Bertindak sebagai pusat pemrosesan instruksi yang menyinkronkan ritme kerja sekolah formal dan kepengasuhan pondok 24 jam melalui rapat koordinasi, supervisi, dan keputusan strategis.',
     failureSymptom:
-      'Jika clock lambat atau macet, program kerja menumpuk, keputusan terlambat, dan unit lain bekerja tanpa arah yang sinkron.',
+      'Jika clock lambat atau macet, agenda sekolah dan pondok saling bertabrakan, keputusan terlambat, dan unit lain bekerja tanpa arah yang sinkron.',
     weight: 20,
     pinout: [
       { pin: 'PIN 01 · CLK', functionLabel: 'Jadwal & Kalender Akademik' },
@@ -32,6 +32,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'PIN 03 · BUS', functionLabel: 'Koordinasi Wakil Kepala Sekolah' },
       { pin: 'PIN 04 · RST', functionLabel: 'Penanganan Krisis & Eskalasi' },
       { pin: 'PIN 05 · REG', functionLabel: 'Sinergi Yayasan & Kepatuhan Akreditasi' },
+      { pin: 'PIN 06 · PND', functionLabel: 'Sinkronisasi Sekolah & Kepengasuhan 24 Jam' },
     ],
     position: { x: 345, y: 185, w: 230, h: 155 },
     indicators: [
@@ -144,19 +145,48 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         actionAdvice:
           'Jadwalkan sinkronisasi triwulanan bersama yayasan/komite dan rapikan arsip bukti 8 standar akreditasi setiap semester.',
       },
+      {
+        id: 'u1_sinkron_pengasuh',
+        code: 'U1-F',
+        componentId: 'U1',
+        name: 'Tata Kelola Kepengasuhan 24 Jam & Sinergi Sekolah–Pondok',
+        description:
+          'Keterpaduan kebijakan, kalender kegiatan, dan alur instruksi antara manajemen sekolah formal (pagi) dengan unit kepengasuhan asrama/pondok (sore–malam).',
+        formula:
+          '(Rapat koordinasi rutin sekolah–pondok terlaksana + kesesuaian kalender kegiatan tanpa bentrok ÷ Total agenda terpadu) × 100%',
+        evidence:
+          'Kalender terpadu sekolah & pesantren, notulen rapat mingguan Kepala Sekolah–Kepala Pondok–Kepala Asrama, buku tata tertib terintegrasi.',
+        pcbMetricAnalogy:
+          'Dual-Core Synchronization — menyatukan dua inti kendali (Sekolah Pagi & Asrama 24 Jam) pada satu jalur sinyal agar santri tidak menerima aturan ganda.',
+        concreteExample:
+          'Contoh: Dari 24 agenda bulanan dan aturan pembinaan santri antara sekolah formal dan kepesantriannya, sebanyak 21 agenda tersinkron tanpa bentrok jadwal maupun aturan → (21 ÷ 24) × 100% ≈ 88%.',
+        rubric: {
+          optimal:
+            '≥ 80% sekolah dan pondok bekerja dalam satu komando kalender terpadu tanpa tumpang tindih kebijakan',
+          waspada:
+            '60–79% koordinasi kadang terlambat sehingga agenda sekolah mendadak bentrok dengan acara pondok',
+          kritis:
+            '< 60% muncul dualisme kebijakan antara sekolah formal dan pengasuhan asrama yang membingungkan santri maupun guru',
+        },
+        value: 86,
+        target: 85,
+        unit: '%',
+        actionAdvice:
+          'Selenggarakan rapat sinkronisasi mingguan Kepala Sekolah bersama Pengasuh/Kepala Asrama dan satukan kalender akademik-kepesantriannya.',
+      },
     ],
   },
   {
     id: 'VR1',
     partName: 'Regulator Daya (Voltage Regulator)',
     packageType: 'TO-220 + Cap',
-    schoolUnit: 'Keuangan, BOS & Sarpras',
+    schoolUnit: 'Keuangan, Sarpras & Asrama',
     ledLabel: 'LED-5V',
     electricalRole: 'Penstabil Tegangan & Suplai Daya',
     analogySummary:
-      'Menyalurkan daya listrik yang stabil ke seluruh komponen agar tidak terjadi drop tegangan (kekurangan dana) atau lonjakan beban operasional.',
+      'Menyalurkan daya listrik yang stabil ke seluruh komponen sekolah dan asrama agar tidak terjadi drop tegangan (kekurangan dana/fasilitas) atau gangguan layanan santri.',
     failureSymptom:
-      'Tegangan tidak stabil memicu brownout: fasilitas kelas rusak dibiarkan, honor/operasional tersendat, dan kegiatan praktik berhenti.',
+      'Tegangan tidak stabil memicu brownout: fasilitas kelas dan kamar asrama rusak, dapur gizi terganggu, honor tersendat, dan praktik belajar berhenti.',
     weight: 18,
     pinout: [
       { pin: 'VIN · BOS', functionLabel: 'Penerimaan Dana BOS & Komite' },
@@ -164,6 +194,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'CAP · RES', functionLabel: 'Dana Pemeliharaan Sarpras' },
       { pin: 'GND · AUD', functionLabel: 'Pelaporan SPJ & Audit Transparan' },
       { pin: 'FUSE · K3', functionLabel: 'Inventaris Aset, K3, Listrik & Air' },
+      { pin: 'LOD · ASR', functionLabel: 'Kelayakan Asrama, MCK & Dapur Gizi' },
     ],
     position: { x: 55, y: 55, w: 205, h: 145 },
     indicators: [
@@ -276,19 +307,48 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         actionAdvice:
           'Lakukan pelabelan inventaris tahunan, cek berkala APAR/instalasi listrik, dan siapkan cadangan tandon air/genset.',
       },
+      {
+        id: 'vr1_asrama_dapur',
+        code: 'VR1-F',
+        componentId: 'VR1',
+        name: 'Kelayakan Asrama Santri, MCK & Dapur Gizi',
+        description:
+          'Kewajaran kepadatan kamar asrama, sirkulasi udara & kebersihan tempat tidur, kecukupan bilik MCK/air, serta higienitas dapur dan kecukupan gizi makan santri.',
+        formula:
+          '(Skor kelayakan kamar & MCK asrama + skor kebersihan dapur & ketepatan gizi makan santri ÷ 2)',
+        evidence:
+          'Data kapasitas kamar asrama vs jumlah santri, checklist kebersihan kamar & MCK mingguan, menu gizi terjadwal, inspeksi higienitas dapur.',
+        pcbMetricAnalogy:
+          'Base Power & Cooling — ketahanan fisik santri selama 24 jam bergantung pada kenyamanan istirahat asrama, kecukupan air MCK, dan asupan gizi dapur.',
+        concreteExample:
+          'Contoh: Dari 20 kamar asrama & blok MCK, 17 blok bersih/tidak overkapasitas (85%), dan standar menu gizi serta higienitas dapur mencapai 81% → rata-rata 83%.',
+        rubric: {
+          optimal:
+            '≥ 80% kamar tidak padat berlebih, MCK bersih/air lancar, dan makanan santri higienis bergizi tepat waktu',
+          waspada:
+            '60–79% beberapa kamar mulai padat atau antrean MCK panjang saat pagi dan variasi menu dapur kurang terjaga',
+          kritis:
+            '< 60% asrama kumuh/overkapasitas, MCK bermasalah, atau keluhan higienitas dan keterlambatan makan santri',
+        },
+        value: 83,
+        target: 85,
+        unit: '%',
+        actionAdvice:
+          'Terapkan inspeksi kebersihan asrama-MCK mingguan, jaga rasio penghuni kamar, dan evaluasi menu serta kebersihan dapur tiap bulan.',
+      },
     ],
   },
   {
     id: 'M1',
     partName: 'Modul Memori (Flash & RAM)',
     packageType: 'SO-DIMM / SPI',
-    schoolUnit: 'Kurikulum, Perpustakaan & Data',
+    schoolUnit: 'Kurikulum Formal, Diniyah & Data',
     ledLabel: 'LED-MEM',
     electricalRole: 'Penyimpanan Instruksi & Integritas Data',
     analogySummary:
-      'Menyimpan seluruh instruksi kurikulum, modul ajar, koleksi perpustakaan, serta basis data akademik siswa (Dapodik & rapor) tanpa korupsi data.',
+      'Menyimpan seluruh instruksi kurikulum formal dan kepesantriannya (Diniyah/Tahfidz), koleksi perpustakaan, serta basis data akademik siswa (Dapodik & EMIS) tanpa korupsi data.',
     failureSymptom:
-      'Data korup atau memori penuh membuat modul ajar tidak seragam, nilai terlambat diinput, dan literasi siswa stagnan.',
+      'Data korup atau memori bertumpuk membuat jadwal sekolah-diniyah bentrok, modul tidak seragam, nilai terlambat diinput, dan hafalan tidak tercatat rapi.',
     weight: 16,
     pinout: [
       { pin: 'ROM · KUR', functionLabel: 'KOSP & Perangkat Ajar' },
@@ -296,6 +356,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'ECC · DAT', functionLabel: 'Validitas Dapodik & E-Rapor' },
       { pin: 'CLK · P5', functionLabel: 'Jadwal Proyek Kokurikuler' },
       { pin: 'ROM · ARC', functionLabel: 'Bank Soal, Kisi-Kisi & Arsip Digital' },
+      { pin: 'DIN · THF', functionLabel: 'Kurikulum Diniyah, Tahfidz & Bahasa' },
     ],
     position: { x: 660, y: 55, w: 205, h: 145 },
     indicators: [
@@ -408,19 +469,48 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         actionAdvice:
           'Wajibkan telaah kisi-kisi soal sebelum ujian dan simpan salinan arsip nilai serta ijazah di penyimpanan terpusat.',
       },
+      {
+        id: 'm1_diniyah_tahfidz',
+        code: 'M1-F',
+        componentId: 'M1',
+        name: 'Sinkronisasi Kurikulum Diniyah, Tahfidz & Bahasa Asing',
+        description:
+          'Keterpaduan silabus dan jadwal pelajaran umum pagi dengan kurikulum Diniyah/Kitab Kuning, halaqah Tahfidz Al-Qur’an, serta pembiasaan Bahasa Arab/Inggris agar seimbang dan tidak memicu kejenuhan santri.',
+        formula:
+          '(Kelas/halaqah memiliki silabus terintegrasi, buku mutabaah & jadwal seimbang ÷ Total rombel/halaqah) × 100%',
+        evidence:
+          'Dokumen kurikulum terpadu sekolah–pesantren, jadwal halaqah tahfidz & kelas diniyah, buku mutabaah setoran hafalan dan bahasa.',
+        pcbMetricAnalogy:
+          'Dual-Bank Memory Mapping — memetakan alamat memori kurikulum umum dan kepesantriannya tanpa tumpang tindih atau kebanjiran beban belajar.',
+        concreteExample:
+          'Contoh: Dari 18 rombel/halaqah Diniyah dan Tahfidz, sebanyak 15 kelompok berjalan tertib sesuai silabus berjenjang dan buku mutabaah terisi konsisten → (15 ÷ 18) × 100% ≈ 83%.',
+        rubric: {
+          optimal:
+            '≥ 80% materi umum, Diniyah, Tahfidz, dan bahasa terintegrasi proporsional dengan progres mutabaah terpantau',
+          waspada:
+            '60–79% silabus Diniyah/Tahfidz berjalan tetapi sering bertabrakan dengan jam persiapan ujian atau tugas sekolah formal',
+          kritis:
+            '< 60% tidak ada silabus Diniyah/Tahfidz berjenjang, buku mutabaah macet, dan santri kelelahan akibat beban jam menumpuk',
+        },
+        value: 83,
+        target: 85,
+        unit: '%',
+        actionAdvice:
+          'Integrasikan kalender ujian sekolah dan munaqasyah pondok sejak awal semester serta pantau buku mutabaah tiap pekan.',
+      },
     ],
   },
   {
     id: 'Q1',
     partName: 'Array Driver / Penguat Daya',
     packageType: 'MOSFET-Array',
-    schoolUnit: 'Tenaga Pendidik & Kependidikan',
+    schoolUnit: 'Guru, Musyrif Asrama & Tendik',
     ledLabel: 'LED-DRV',
     electricalRole: 'Penguat Sinyal Kurikulum ke Kelas',
     analogySummary:
-      'Mengubah instruksi kurikulum berdaya rendah menjadi energi pembelajaran nyata di kelas melalui kompetensi, kehadiran, dan metode mengajar guru, yang ditopang penuh oleh ketangguhan dan apresiasi tenaga kependidikan.',
+      'Mengubah instruksi kurikulum berdaya rendah menjadi energi pembelajaran dan pengasuhan nyata melalui kompetensi guru, ketangguhan musyrif asrama 24 jam, serta apresiasi tenaga kependidikan.',
     failureSymptom:
-      'Overheating atau drop arus pada driver menyebabkan jam kosong, metode mengajar monoton, kelelahan guru, dan melemahnya motivasi staf pendukung.',
+      'Overheating atau drop arus pada driver menyebabkan jam kosong, metode mengajar monoton, kelelahan guru/musyrif, dan melemahnya motivasi staf pendukung.',
     weight: 20,
     pinout: [
       { pin: 'GATE · PED', functionLabel: 'Kompetensi Pedagogik & Metode' },
@@ -428,6 +518,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'SRC · RAS', functionLabel: 'Beban Jam & Rasio Guru-Siswa' },
       { pin: 'THM · KKG', functionLabel: 'Pelatihan & Komunitas Belajar' },
       { pin: 'BIAS · TDK', functionLabel: 'Apresiasi & Kesejahteraan Tendik' },
+      { pin: 'ASY · MSR', functionLabel: 'Rasio, Piket & Pembinaan Musyrif Asrama' },
     ],
     position: { x: 55, y: 360, w: 205, h: 145 },
     indicators: [
@@ -540,19 +631,48 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         actionAdvice:
           'Pastikan hak bulanan tendik cair tepat waktu, beri penghargaan kinerja berkala, dan sertakan tendik dalam pelatihan teknis administrasi/layanan.',
       },
+      {
+        id: 'q1_musyrif_asrama',
+        code: 'Q1-F',
+        componentId: 'Q1',
+        name: 'Rasio, Kesiapan Piket & Pembinaan Musyrif Asrama',
+        description:
+          'Kecukupan jumlah musyrif/wali asuh dibanding jumlah santri, ketertiban jadwal piket pendampingan malam, serta pelatihan psikologi remaja dan pengasuhan humanis.',
+        formula:
+          '(Skor kewajaran rasio musyrif-santri + kepatuhan piket malam + pembinaan pengasuhan ÷ 3)',
+        evidence:
+          'SK penugasan musyrif per kamar/rayon, jadwal piket malam, log serah terima jaga asrama, daftar hadir pelatihan pengasuhan tanpa kekerasan.',
+        pcbMetricAnalogy:
+          '24-Hour Driver Cooling — menjaga penggerak pengasuhan malam tetap terjaga stabil tanpa kelelahan kronis maupun kekosongan pengawasan.',
+        concreteExample:
+          'Contoh: Rasio 1 musyrif mendampingi 18–20 santri di 10 dari 12 rayon (83%), piket malam terisi 85%, dan pelatihan pengasuhan humanis terlaksana untuk 80% musyrif → rata-rata 83 poin.',
+        rubric: {
+          optimal:
+            '≥ 80 poin — rasio musyrif ideal, piket malam penuh tanpa kekosongan, dan musyrif terampil mendampingi secara persuasif',
+          waspada:
+            '60–79 poin — satu musyrif merangkap terlalu banyak santri atau jadwal libur bergilir belum tertata rapi',
+          kritis:
+            '< 60 poin — asrama sering kosong pengawasan di malam hari atau pola teguran masih mengandalkan hukuman keras',
+        },
+        value: 83,
+        target: 85,
+        unit: 'poin',
+        actionAdvice:
+          'Atur rasio maksimal 1 musyrif per 20 santri, terapkan sistem shift piket malam tertulis, dan latih pengasuhan ramah anak secara berkala.',
+      },
     ],
   },
   {
     id: 'J1',
     partName: 'Port I/O & Antarmuka Jaringan',
     packageType: 'RJ45 / Header-20',
-    schoolUnit: 'Kesiswaan, Orang Tua & Mitra',
+    schoolUnit: 'Kesiswaan, Perizinan & Wali Santri',
     ledLabel: 'LED-IO',
     electricalRole: 'Koneksi Eksternal & Layanan Siswa',
     analogySummary:
-      'Menghubungkan sistem internal sekolah dengan dunia luar: kehadiran siswa, keterlibatan orang tua, ekstrakurikuler, iklim aman, dan mitra masyarakat.',
+      'Menghubungkan sistem internal sekolah-pesantren dengan dunia luar: kehadiran siswa, kontrol izin pulang santri, keterlibatan wali santri jarak jauh, ekstrakurikuler, keamanan, dan UKS.',
     failureSymptom:
-      'Konektor longgar mengakibatkan komunikasi orang tua terputus, absensi siswa naik, dan kasus perundungan terlambat ditangani.',
+      'Konektor longgar mengakibatkan komunikasi wali santri terputus, santri keluar pondok tanpa izin aman, absensi naik, dan kasus perundungan terlambat ditangani.',
     weight: 14,
     pinout: [
       { pin: 'TX · ORT', functionLabel: 'Komunikasi Wali Kelas & Orang Tua' },
@@ -560,6 +680,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'SHD · BKP', functionLabel: 'Layanan BK & Pencegahan Kekerasan' },
       { pin: 'EXT · EKS', functionLabel: 'Ekstrakurikuler & Mitra Industri' },
       { pin: 'PWR · UKS', functionLabel: 'Karakter, Pembiasaan Ibadah & UKS' },
+      { pin: 'SEC · IZN', functionLabel: 'Kontrol Izin Pulang & Laporan Wali Santri' },
     ],
     position: { x: 660, y: 360, w: 205, h: 145 },
     indicators: [
@@ -672,19 +793,48 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         actionAdvice:
           'Jadwalkan evaluasi bulanan pembiasaan adab/ibadah bersama wali kelas/musyrif dan lengkapi logistik UKS bekerja sama dengan puskesmas.',
       },
+      {
+        id: 'j1_perizinan_walisantri',
+        code: 'J1-F',
+        componentId: 'J1',
+        name: 'Kontrol Perizinan Santri & Laporan Wali Santri Jarak Jauh',
+        description:
+          'Ketertiban sistem izin keluar/pulang santri (verifikasi penjemput resmi, batas waktu kembali, pencatatan gerbang) serta pengiriman laporan rutin hafalan, ibadah, dan kesehatan ke orang tua.',
+        formula:
+          '(Izin keluar/pulang tertib prosedur & kembali tepat waktu + laporan berkala wali santri ÷ 2)',
+        evidence:
+          'Buku/aplikasi izin pulang & pos keamanan gerbang, kartu penjemput resmi wali santri, rekap broadcast laporan mutabaah & kesehatan bulanan.',
+        pcbMetricAnalogy:
+          'Access Gateway & Telemetry Link — mengontrol keluar-masuk gerbang asrama secara aman sekaligus menjaga koneksi informasi ke wali santri di luar kota.',
+        concreteExample:
+          'Contoh: Dari 120 permohonan izin keluar/pulang bulan ini, 108 tercatat tertib verifikasi penjemput dan kembali tepat waktu (90%), serta 82% wali santri menerima laporan perkembangan bulanan → rata-rata 86%.',
+        rubric: {
+          optimal:
+            '≥ 80% perizinan terverifikasi ketat, santri kembali tepat waktu, dan wali santri menerima kabar rutin bulanan',
+          waspada:
+            '60–79% izin berjalan baik tetapi keterlambatan kembali ke pondok atau jeda kabar ke orang tua masih sering terjadi',
+          kritis:
+            '< 60% santri mudah keluar area tanpa catatan keamanan atau wali santri mengeluh tidak tahu kondisi anak di pondok',
+        },
+        value: 86,
+        target: 85,
+        unit: '%',
+        actionAdvice:
+          'Wajibkan verifikasi penjemput resmi di pos keamanan serta kirim ringkasan perkembangan ibadah, tahfidz, dan kesehatan tiap akhir bulan.',
+      },
     ],
   },
   {
     id: 'IC2',
     partName: 'Komparator & Sensor Umpan Balik',
     packageType: 'OP-AMP / ADC',
-    schoolUnit: 'Evaluasi Mutu & Penjaminan Mutu',
+    schoolUnit: 'Evaluasi Mutu, Tahfidz & Akreditasi',
     ledLabel: 'LED-CAL',
     electricalRole: 'Pembacaan Error & Kalibrasi Sistem',
     analogySummary:
-      'Membandingkan hasil output nyata (nilai asesmen, literasi-numerasi, supervisi) terhadap standar target, lalu mengirim sinyal koreksi ke CPU kepala sekolah.',
+      'Membandingkan hasil output nyata (ketuntasan akademik, Rapor Pendidikan, capaian tahfidz/diniyah, supervisi, dan audit SPMI) terhadap standar target, lalu mengirim sinyal koreksi ke U1.',
     failureSymptom:
-      'Sensor mati membuat sekolah berjalan tanpa cermin evaluasi: penurunan mutu belajar tidak terdeteksi hingga akhir tahun ajaran.',
+      'Sensor mati membuat lembaga berjalan tanpa cermin evaluasi: penurunan mutu belajar maupun target hafalan santri tidak terdeteksi hingga akhir tahun.',
     weight: 12,
     pinout: [
       { pin: 'IN+ · STD', functionLabel: 'Standar Nasional & Rapor Mutu' },
@@ -692,6 +842,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'CMP · SUP', functionLabel: 'Hasil Supervisi Akademik' },
       { pin: 'OUT · FDB', functionLabel: 'Rekomendasi Perbaikan ke U1' },
       { pin: 'SYS · SPMI', functionLabel: 'Audit Mutu Internal & Kepuasan Layanan' },
+      { pin: 'QA · THF', functionLabel: 'Munaqasyah Tahfidz, Diniyah & Kemandirian' },
     ],
     position: { x: 365, y: 405, w: 190, h: 115 },
     indicators: [
@@ -804,6 +955,35 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         actionAdvice:
           'Aktifkan Tim Penjaminan Mutu Sekolah (TPMS) untuk menuntaskan audit 8 standar dan survei layanan setiap akhir semester.',
       },
+      {
+        id: 'ic2_mutu_tahfidz_adab',
+        code: 'IC2-F',
+        componentId: 'IC2',
+        name: 'Evaluasi Capaian Tahfidz, Diniyah & Kemandirian Santri',
+        description:
+          'Persentase santri yang mencapai target hafalan Al-Qur’an (tahfidz), lulus ujian lisan/tulis Diniyah-Kitab, dan menunjukkan kemandirian hidup asrama serta kepemimpinan organisasi santri.',
+        formula:
+          '(Santri mencapai target semester tahfidz, diniyah & rapor kemandirian asrama ÷ Total santri) × 100%',
+        evidence:
+          'Berita acara munaqasyah/tasmi’ tahfidz, rekap nilai ujian syafahi & tahriri Diniyah, rapor pengasuhan & kemandirian santri.',
+        pcbMetricAnalogy:
+          'Pesantren Output Verification — menguji bahwa lulusan pondok tidak hanya tuntas akademik sekolah, tetapi juga matang hafalan, keilmuan diniyah, dan kemandirian karakter.',
+        concreteExample:
+          'Contoh: Dari 300 santri yang mengikuti munaqasyah semester ini, sebanyak 246 santri memenuhi target minimal hafalan/diniyah serta lulus penilaian kemandirian kamar → (246 ÷ 300) × 100% = 82%.',
+        rubric: {
+          optimal:
+            '≥ 80% santri tuntas target tahfidz/diniyah berjenjang dan menunjukkan kemandirian serta akhlak asrama yang baik',
+          waspada:
+            '60–79% capaian hafalan dan diniyah timpang antarkelas atau masih banyak santri membutuhkan bimbingan intensif menjelang ujian',
+          kritis:
+            '< 60% mayoritas santri jauh tertinggal dari target tahfidz/diniyah tanpa pendampingan khusus dan organisasi santri pasif',
+        },
+        value: 82,
+        target: 85,
+        unit: '%',
+        actionAdvice:
+          'Adakan evaluasi capaian hafalan dan diniyah tiap pertengahan semester dengan program bimbingan murojaah khusus bagi santri tertinggal.',
+      },
     ],
   },
 ];
@@ -880,51 +1060,51 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
     name: 'Kondisi Seimbang',
     summary: 'Seluruh komponen bekerja stabil di atas ambang batas 80% dengan sedikit catatan di perpustakaan dan supervisi.',
     values: {
-      u1_rkjm: 86, u1_transparansi: 88, u1_iklim_kerja: 82, u1_respons: 84, u1_kemitraan_yayasan: 85,
-      vr1_serapan: 89, vr1_kelas: 78, vr1_lab_ict: 74, vr1_cadangan: 80, vr1_inventaris_aset: 82,
-      m1_perangkat: 90, m1_proyek: 83, m1_literasi: 72, m1_dapodik: 94, m1_asesmen_formatif: 81,
-      q1_hadir: 92, q1_kompetensi: 76, q1_rasio: 81, q1_inovasi: 79, q1_apresiasi_tendik: 80,
-      j1_hadir_siswa: 91, j1_ortu: 74, j1_ekskul: 82, j1_iklim_aman: 87, j1_kesehatan_karakter: 86,
-      ic2_ketuntasan: 84, ic2_rapor_mutu: 81, ic2_supervisi: 75, ic2_kelulusan: 93, ic2_audit_mutu: 78,
+      u1_rkjm: 86, u1_transparansi: 88, u1_iklim_kerja: 82, u1_respons: 84, u1_kemitraan_yayasan: 85, u1_sinkron_pengasuh: 86,
+      vr1_serapan: 89, vr1_kelas: 78, vr1_lab_ict: 74, vr1_cadangan: 80, vr1_inventaris_aset: 82, vr1_asrama_dapur: 83,
+      m1_perangkat: 90, m1_proyek: 83, m1_literasi: 72, m1_dapodik: 94, m1_asesmen_formatif: 81, m1_diniyah_tahfidz: 83,
+      q1_hadir: 92, q1_kompetensi: 76, q1_rasio: 81, q1_inovasi: 79, q1_apresiasi_tendik: 80, q1_musyrif_asrama: 83,
+      j1_hadir_siswa: 91, j1_ortu: 74, j1_ekskul: 82, j1_iklim_aman: 87, j1_kesehatan_karakter: 86, j1_perizinan_walisantri: 86,
+      ic2_ketuntasan: 84, ic2_rapor_mutu: 81, ic2_supervisi: 75, ic2_kelulusan: 93, ic2_audit_mutu: 78, ic2_mutu_tahfidz_adab: 82,
     },
   },
   {
     id: 'budget_brownout',
     name: 'Drop Tegangan Sarpras',
-    summary: 'Simulasi keterlambatan pencairan dana dan kerusakan fasilitas lab yang menurunkan kinerja pembelajaran guru.',
+    summary: 'Simulasi keterlambatan pencairan dana, kerusakan fasilitas lab, serta gangguan asrama/dapur yang menurunkan kinerja pembelajaran.',
     values: {
-      u1_rkjm: 76, u1_transparansi: 80, u1_iklim_kerja: 70, u1_respons: 72, u1_kemitraan_yayasan: 74,
-      vr1_serapan: 52, vr1_kelas: 48, vr1_lab_ict: 42, vr1_cadangan: 45, vr1_inventaris_aset: 50,
-      m1_perangkat: 84, m1_proyek: 74, m1_literasi: 62, m1_dapodik: 90, m1_asesmen_formatif: 72,
-      q1_hadir: 86, q1_kompetensi: 68, q1_rasio: 74, q1_inovasi: 58, q1_apresiasi_tendik: 55,
-      j1_hadir_siswa: 84, j1_ortu: 69, j1_ekskul: 70, j1_iklim_aman: 82, j1_kesehatan_karakter: 76,
-      ic2_ketuntasan: 71, ic2_rapor_mutu: 70, ic2_supervisi: 66, ic2_kelulusan: 86, ic2_audit_mutu: 64,
+      u1_rkjm: 76, u1_transparansi: 80, u1_iklim_kerja: 70, u1_respons: 72, u1_kemitraan_yayasan: 74, u1_sinkron_pengasuh: 72,
+      vr1_serapan: 52, vr1_kelas: 48, vr1_lab_ict: 42, vr1_cadangan: 45, vr1_inventaris_aset: 50, vr1_asrama_dapur: 54,
+      m1_perangkat: 84, m1_proyek: 74, m1_literasi: 62, m1_dapodik: 90, m1_asesmen_formatif: 72, m1_diniyah_tahfidz: 75,
+      q1_hadir: 86, q1_kompetensi: 68, q1_rasio: 74, q1_inovasi: 58, q1_apresiasi_tendik: 55, q1_musyrif_asrama: 64,
+      j1_hadir_siswa: 84, j1_ortu: 69, j1_ekskul: 70, j1_iklim_aman: 82, j1_kesehatan_karakter: 76, j1_perizinan_walisantri: 78,
+      ic2_ketuntasan: 71, ic2_rapor_mutu: 70, ic2_supervisi: 66, ic2_kelulusan: 86, ic2_audit_mutu: 64, ic2_mutu_tahfidz_adab: 70,
     },
   },
   {
     id: 'teacher_overload',
-    name: 'Overheat Tenaga Pendidik',
-    summary: 'Simulasi tingginya beban administrasi, rendahnya kehadiran pelatihan, dan supervisi yang tidak ditindaklanjuti.',
+    name: 'Overheat Guru & Musyrif',
+    summary: 'Simulasi tingginya beban administrasi, kelelahan guru/musyrif asrama, jadwal diniyah bertabrakan, dan supervisi yang tidak ditindaklanjuti.',
     values: {
-      u1_rkjm: 82, u1_transparansi: 78, u1_iklim_kerja: 61, u1_respons: 68, u1_kemitraan_yayasan: 75,
-      vr1_serapan: 85, vr1_kelas: 82, vr1_lab_ict: 79, vr1_cadangan: 80, vr1_inventaris_aset: 79,
-      m1_perangkat: 76, m1_proyek: 65, m1_literasi: 68, m1_dapodik: 88, m1_asesmen_formatif: 56,
-      q1_hadir: 66, q1_kompetensi: 50, q1_rasio: 54, q1_inovasi: 52, q1_apresiasi_tendik: 58,
-      j1_hadir_siswa: 80, j1_ortu: 70, j1_ekskul: 74, j1_iklim_aman: 78, j1_kesehatan_karakter: 74,
-      ic2_ketuntasan: 66, ic2_rapor_mutu: 68, ic2_supervisi: 48, ic2_kelulusan: 82, ic2_audit_mutu: 54,
+      u1_rkjm: 82, u1_transparansi: 78, u1_iklim_kerja: 61, u1_respons: 68, u1_kemitraan_yayasan: 75, u1_sinkron_pengasuh: 58,
+      vr1_serapan: 85, vr1_kelas: 82, vr1_lab_ict: 79, vr1_cadangan: 80, vr1_inventaris_aset: 79, vr1_asrama_dapur: 74,
+      m1_perangkat: 76, m1_proyek: 65, m1_literasi: 68, m1_dapodik: 88, m1_asesmen_formatif: 56, m1_diniyah_tahfidz: 59,
+      q1_hadir: 66, q1_kompetensi: 50, q1_rasio: 54, q1_inovasi: 52, q1_apresiasi_tendik: 58, q1_musyrif_asrama: 52,
+      j1_hadir_siswa: 80, j1_ortu: 70, j1_ekskul: 74, j1_iklim_aman: 78, j1_kesehatan_karakter: 74, j1_perizinan_walisantri: 66,
+      ic2_ketuntasan: 66, ic2_rapor_mutu: 68, ic2_supervisi: 48, ic2_kelulusan: 82, ic2_audit_mutu: 54, ic2_mutu_tahfidz_adab: 58,
     },
   },
   {
     id: 'optimal_pcb',
     name: 'Kalibrasi Penuh (Ideal)',
-    summary: 'Kondisi papan sirkuit sekolah berkinerja tinggi dengan seluruh jalur sinyal optimal dan umpan balik aktif.',
+    summary: 'Kondisi papan sirkuit sekolah-pesantren berkinerja tinggi dengan seluruh jalur pembelajaran, asrama, dan pengasuhan optimal.',
     values: {
-      u1_rkjm: 94, u1_transparansi: 95, u1_iklim_kerja: 91, u1_respons: 92, u1_kemitraan_yayasan: 93,
-      vr1_serapan: 95, vr1_kelas: 90, vr1_lab_ict: 89, vr1_cadangan: 92, vr1_inventaris_aset: 91,
-      m1_perangkat: 96, m1_proyek: 91, m1_literasi: 88, m1_dapodik: 98, m1_asesmen_formatif: 90,
-      q1_hadir: 96, q1_kompetensi: 90, q1_rasio: 89, q1_inovasi: 91, q1_apresiasi_tendik: 92,
-      j1_hadir_siswa: 95, j1_ortu: 88, j1_ekskul: 90, j1_iklim_aman: 94, j1_kesehatan_karakter: 94,
-      ic2_ketuntasan: 91, ic2_rapor_mutu: 90, ic2_supervisi: 89, ic2_kelulusan: 97, ic2_audit_mutu: 90,
+      u1_rkjm: 94, u1_transparansi: 95, u1_iklim_kerja: 91, u1_respons: 92, u1_kemitraan_yayasan: 93, u1_sinkron_pengasuh: 94,
+      vr1_serapan: 95, vr1_kelas: 90, vr1_lab_ict: 89, vr1_cadangan: 92, vr1_inventaris_aset: 91, vr1_asrama_dapur: 92,
+      m1_perangkat: 96, m1_proyek: 91, m1_literasi: 88, m1_dapodik: 98, m1_asesmen_formatif: 90, m1_diniyah_tahfidz: 92,
+      q1_hadir: 96, q1_kompetensi: 90, q1_rasio: 89, q1_inovasi: 91, q1_apresiasi_tendik: 92, q1_musyrif_asrama: 91,
+      j1_hadir_siswa: 95, j1_ortu: 88, j1_ekskul: 90, j1_iklim_aman: 94, j1_kesehatan_karakter: 94, j1_perizinan_walisantri: 93,
+      ic2_ketuntasan: 91, ic2_rapor_mutu: 90, ic2_supervisi: 89, ic2_kelulusan: 97, ic2_audit_mutu: 90, ic2_mutu_tahfidz_adab: 92,
     },
   },
 ];
