@@ -98,8 +98,10 @@ export interface IndicatorSolution {
 }
 
 export interface StateGuidance {
+  analysis: string;
   shortcoming: string;
   solution: string;
+  followUp: string;
   actionExample: string;
 }
 
@@ -121,7 +123,9 @@ export interface DiagnosticFinding {
   weakestScore: number;
   weakestTarget: number;
   weakestStatus: HealthStatus;
+  analysis: string;
   shortcoming: string;
+  followUp: string;
   actionExample: string;
   priorityAction: string;
   quickFix: string;

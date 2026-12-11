@@ -41,6 +41,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     circuitImpact:
       'Mempercepat respons gangguan (interrupt latency) sebelum masalah kecil menjalar ke komponen lain.',
   },
+  u1_kemitraan_yayasan: {
+    quickFix:
+      'Susun ringkasan agenda strategis sekolah untuk dibahas dalam pertemuan koordinasi bersama pengurus yayasan/pengasuh dan komite pekan ini.',
+    systemicFix:
+      'Tetapkan jadwal koordinasi triwulanan yayasan-komite dan kelola bundel bukti fisik 8 Standar Akreditasi secara rutin tiap akhir semester.',
+    picUnit: 'Kepala Sekolah, Pengurus Yayasan & Komite',
+    circuitImpact:
+      'Menyelaraskan protokol sinyal tata kelola U1 dengan kebijakan yayasan dan standar akreditasi nasional.',
+  },
   vr1_serapan: {
     quickFix:
       'Lakukan audit kas dan berkas SPJ yang tertunda pekan ini serta percepat pencairan kebutuhan kegiatan belajar yang sudah disetujui RKAS.',
@@ -77,6 +86,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     circuitImpact:
       'Berfungsi sebagai kapasitor penyangga (decoupling capacitor) saat terjadi kerusakan sarana mendadak.',
   },
+  vr1_inventaris_aset: {
+    quickFix:
+      'Periksa fungsi APAR, kotak P3K, panel listrik rawan, serta pompa/tandon air bersih dan lengkapi label inventaris pada barang baru pekan ini.',
+    systemicFix:
+      'Lakukan pemutakhiran Buku Induk Inventaris (KIB/KIR) tiap semester serta jadwalkan servis berkala instalasi listrik, air, dan alat keselamatan K3.',
+    picUnit: 'Waka Sarpras, Petugas Aset & Tim K3',
+    circuitImpact:
+      'Berfungsi sebagai sekring pengaman dan grounding komponen VR1 agar operasional kelas dan asrama bebas gangguan fisik.',
+  },
   m1_perangkat: {
     quickFix:
       'Kumpulkan guru per rumpun mata pelajaran (MGMP internal) selama 2 jam untuk melengkapi modul ajar yang belum lengkap dengan template seragam.',
@@ -112,6 +130,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     picUnit: 'Operator Sekolah & Wali Kelas',
     circuitImpact:
       'Menjaga integritas data administrasi (ECC) agar pelaporan mutu dan bantuan pemerintah bebas galat.',
+  },
+  m1_asesmen_formatif: {
+    quickFix:
+      'Terapkan format kisi-kisi standar untuk ulangan terdekat dan kumpulkan salinan nilai seluruh kelas ke folder arsip digital sekolah.',
+    systemicFix:
+      'Bentuk tim telaah soal per rumpun mapel untuk meningkatkan porsi soal literasi/numerasi bernalar serta amankan cadangan arsip nilai & ijazah di cloud.',
+    picUnit: 'Waka Kurikulum, Guru Mapel & Operator Arsip',
+    circuitImpact:
+      'Memastikan checksum penilaian dan cadangan memori non-volatil di M1 akurat serta aman jangka panjang.',
   },
   q1_hadir: {
     quickFix:
@@ -194,6 +221,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     circuitImpact:
       'Memberikan proteksi lonjakan (surge protection) agar iklim belajar siswa aman dan kondusif.',
   },
+  j1_kesehatan_karakter: {
+    quickFix:
+      'Lengkapi obat dasar P3K di ruang UKS yang kosong dan aktifkan jadwal pendampingan pembiasaan adab/ibadah harian oleh wali kelas atau musyrif.',
+    systemicFix:
+      'Jalankan kemitraan skrining kesehatan berkala bersama puskesmas setempat serta evaluasi rutin buku pantau ibadah dan akhlak siswa tiap bulan.',
+    picUnit: 'Waka Kesiswaan/Kesantrian, Pembina UKS & Wali Kelas',
+    circuitImpact:
+      'Menstabilkan ketahanan fisik dan karakter siswa di port J1 agar siap menerima proses pembelajaran.',
+  },
   ic2_ketuntasan: {
     quickFix:
       'Petakan siswa yang belum tuntas KKTP pada kompetensi dasar lalu gelar klinik remedial kelompok kecil sebelum masuk materi baru.',
@@ -230,6 +266,15 @@ export const INDICATOR_SOLUTIONS: Record<string, IndicatorSolution> = {
     circuitImpact:
       'Memastikan uji kelayakan output akhir (final QA) lulusan siap ke jenjang berikutnya.',
   },
+  ic2_audit_mutu: {
+    quickFix:
+      'Sebarkan survei kepuasan layanan singkat kepada orang tua dan siswa lalu rangkum 3 keluhan teratas untuk langsung ditangani tim manajemen.',
+    systemicFix:
+      'Jalankan siklus Audit Mutu Internal (SPMI/EDS) 8 standar tiap akhir semester yang hasilnya otomatis menjadi dasar penyusunan RKAS tahun berikutnya.',
+    picUnit: 'Tim Penjaminan Mutu Sekolah (TPMS) & Kepala Sekolah',
+    circuitImpact:
+      'Menyempurnakan diagnostik kalibrasi menyeluruh di IC2 sehingga perbaikan ke U1 tepat sasaran.',
+  },
 };
 
 export const COMPONENT_CALIBRATION_PLAYBOOK: Record<ComponentId, ComponentPlaybook> = {
@@ -238,7 +283,7 @@ export const COMPONENT_CALIBRATION_PLAYBOOK: Record<ComponentId, ComponentPlaybo
     steps: [
       'Sinkronkan jadwal program RKT bulanan bersama seluruh wakil kepala dalam rapat singkat 20 menit.',
       'Publikasikan SOP layanan inti dan pembagian tugas agar setiap unit memiliki kejelasan instruksi.',
-      'Tetapkan batas respons maksimal 48 jam untuk kendala mendesak di lapangan.',
+      'Tetapkan batas respons maksimal 48 jam untuk kendala mendesak dan jadwalkan koordinasi triwulanan yayasan-komite.',
     ],
   },
   VR1: {
@@ -246,7 +291,7 @@ export const COMPONENT_CALIBRATION_PLAYBOOK: Record<ComponentId, ComponentPlaybo
     steps: [
       'Percepat serapan anggaran pos prioritas belajar dan tertibkan verifikasi SPJ bulanan.',
       'Perbaiki kerusakan ringan ruang kelas, sanitasi, dan perangkat lab/Wi-Fi sebelum membesar.',
-      'Kunci pos cadangan pemeliharaan darurat agar perbaikan kecil tidak menunggu semester depan.',
+      'Kunci pos cadangan pemeliharaan darurat dan pastikan inventaris aset, APAR, listrik, serta air bersih aman.',
     ],
   },
   M1: {
@@ -254,7 +299,7 @@ export const COMPONENT_CALIBRATION_PLAYBOOK: Record<ComponentId, ComponentPlaybo
     steps: [
       'Gunakan repositori modul ajar bersama antar-guru satu rumpun agar kelengkapan perangkat cepat merata.',
       'Jadwalkan 15 menit literasi terstruktur untuk mengaktifkan kembali pemanfaatan perpustakaan.',
-      'Lakukan verifikasi silang Dapodik dan e-Rapor antara operator dan wali kelas sebelum tenggat.',
+      'Verifikasi silang Dapodik/e-Rapor serta amankan kisi-kisi bank soal dan arsip nilai digital secara terpusat.',
     ],
   },
   Q1: {
@@ -270,8 +315,8 @@ export const COMPONENT_CALIBRATION_PLAYBOOK: Record<ComponentId, ComponentPlaybo
     title: 'Solusi Penguatan Koneksi Siswa, Orang Tua & Mitra (J1)',
     steps: [
       'Terapkan pemantauan presensi harian dengan notifikasi cepat wali kelas ke orang tua.',
-      'Sediakan pertemuan orang tua yang ringkas dan fleksibel (luring atau daring) untuk konsultasi belajar.',
-      'Pastikan kanal aduan siswa dan layanan BK aktif dipantau tim TPPK setiap minggu.',
+      'Sediakan pertemuan orang tua yang ringkas dan fleksibel serta pastikan kanal aduan TPPK aktif tiap minggu.',
+      'Kawal pembiasaan adab/ibadah harian siswa dan lengkapi kesiapan ruang serta stok P3K di UKS.',
     ],
   },
   IC2: {
@@ -279,7 +324,7 @@ export const COMPONENT_CALIBRATION_PLAYBOOK: Record<ComponentId, ComponentPlaybo
     steps: [
       'Gelar program remedial terarah bagi siswa yang belum tuntas KKTP pada materi prasyarat.',
       'Tindak lanjuti hasil supervisi kelas dengan sesi coaching dan observasi ulang dalam 3 pekan.',
-      'Gunakan skor Rapor Pendidikan sebagai dasar penyusunan prioritas program di komponen U1 & VR1.',
+      'Laksanakan Audit Mutu Internal (SPMI) & survei layanan semesteran sebagai umpan balik resmi ke U1 & RKAS.',
     ],
   },
 };

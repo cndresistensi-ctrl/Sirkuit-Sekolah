@@ -41,9 +41,11 @@ export function ComponentInspector({
   const [expandedId, setExpandedId] = useState<string | null>(
     component.indicators[0]?.id ?? null
   );
+  const [matrixOpenId, setMatrixOpenId] = useState<string | null>(null);
 
   useEffect(() => {
     setExpandedId(component.indicators[0]?.id ?? null);
+    setMatrixOpenId(null);
   }, [component.id]);
 
   const playbook = COMPONENT_CALIBRATION_PLAYBOOK[component.id];
@@ -193,7 +195,7 @@ export function ComponentInspector({
                       aria-expanded={isExpanded}
                       className="inline-flex items-center gap-1 font-medium text-emerald-800 hover:underline whitespace-nowrap shrink-0"
                     >
-                      <span>{isExpanded ? 'Tutup rumus' : 'Rumus & bukti'}</span>
+                      <span>{isExpanded ? 'Tutup detail' : 'Rumus & analisa'}</span>
                       {isExpanded ? (
                         <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
                       ) : (
@@ -203,7 +205,7 @@ export function ComponentInspector({
                   </div>
                 </div>
 
-                {/* Live State Output: Kekurangan, Solusi, dan Contoh Dilaksanakan */}
+                {/* Live State Output: Analisa, Kekurangan, Solusi, Tindak Lanjut & Tindakan Nyata */}
                 {stateGuidance && (
                   <div
                     className={`p-3 border rounded-lg space-y-1.5 text-xs leading-relaxed ${getZoneSurfaceClass(
@@ -222,13 +224,25 @@ export function ComponentInspector({
                     </div>
 
                     <div className="text-slate-800">
-                      <span className="font-semibold">Kekurangan: </span>
+                      <span className="font-semibold">Analisa Kondisi: </span>
+                      <span>{stateGuidance.analysis}</span>
+                    </div>
+
+                    <div className="text-slate-800">
+                      <span className="font-semibold">
+                        {indStatus === 'optimal' ? 'Catatan Kondisi: ' : 'Kekurangan: '}
+                      </span>
                       <span>{stateGuidance.shortcoming}</span>
                     </div>
 
                     <div className="text-slate-800">
                       <span className="font-semibold">Solusi: </span>
                       <span>{stateGuidance.solution}</span>
+                    </div>
+
+                    <div className="text-slate-800">
+                      <span className="font-semibold">Rencana Tindak Lanjut: </span>
+                      <span>{stateGuidance.followUp}</span>
                     </div>
 
                     <div className="text-slate-700 pt-0.5">
@@ -241,7 +255,7 @@ export function ComponentInspector({
                 )}
 
                 {isExpanded && (
-                  <div className="pt-1 space-y-2 text-xs text-slate-600 leading-relaxed">
+                  <div className="pt-1 space-y-2.5 text-xs text-slate-600 leading-relaxed">
                     <p>{ind.description}</p>
 
                     <div>
@@ -271,6 +285,65 @@ export function ComponentInspector({
                         <span>{sol.picUnit}</span>
                         <span aria-hidden="true"> · </span>
                         <span>{sol.systemicFix}</span>
+                      </div>
+                    )}
+
+                    {/* 3-State Comparative Matrix Toggle */}
+                    {INDICATOR_STATE_GUIDANCE[ind.id] && (
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setMatrixOpenId(matrixOpenId === ind.id ? null : ind.id)
+                          }
+                          className="text-xs font-semibold text-emerald-800 hover:underline"
+                        >
+                          {matrixOpenId === ind.id
+                            ? 'Sembunyikan perbandingan 3 kondisi'
+                            : 'Bandingkan analisa Kritis, Waspada & Optimal'}
+                        </button>
+
+                        {matrixOpenId === ind.id && (
+                          <div className="mt-2 space-y-2">
+                            {(['kritis', 'waspada', 'optimal'] as const).map((zone) => {
+                              const z = INDICATOR_STATE_GUIDANCE[ind.id][zone];
+                              return (
+                                <div
+                                  key={zone}
+                                  className={`p-2.5 border rounded-lg space-y-1 ${getZoneSurfaceClass(
+                                    zone
+                                  )}`}
+                                >
+                                  <div className="font-semibold text-slate-900">
+                                    {zone === 'kritis'
+                                      ? 'Kondisi Kritis (< 60%)'
+                                      : zone === 'waspada'
+                                      ? 'Kondisi Waspada (60–79%)'
+                                      : 'Kondisi Optimal (≥ 80%)'}
+                                  </div>
+                                  <div className="text-slate-700">
+                                    <span className="font-semibold text-slate-900">
+                                      Analisa:{' '}
+                                    </span>
+                                    {z.analysis}
+                                  </div>
+                                  <div className="text-slate-700">
+                                    <span className="font-semibold text-slate-900">
+                                      Solusi:{' '}
+                                    </span>
+                                    {z.solution}
+                                  </div>
+                                  <div className="text-slate-700">
+                                    <span className="font-semibold text-slate-900">
+                                      Tindak Lanjut:{' '}
+                                    </span>
+                                    {z.followUp}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

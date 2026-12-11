@@ -34,6 +34,7 @@ export function IndicatorsTableView({
   const [expandedRowIds, setExpandedRowIds] = useState<Record<string, boolean>>({
     u1_rkjm: true,
   });
+  const [matrixRowIds, setMatrixRowIds] = useState<Record<string, boolean>>({});
 
   const allRows = useMemo(() => {
     return components.flatMap((comp) =>
@@ -457,7 +458,9 @@ export function IndicatorsTableView({
 
                       {isExpanded && (() => {
                         const sol = INDICATOR_SOLUTIONS[indicator.id];
-                        const guidance = INDICATOR_STATE_GUIDANCE[indicator.id]?.[status];
+                        const allGuidance = INDICATOR_STATE_GUIDANCE[indicator.id];
+                        const guidance = allGuidance?.[status];
+                        const showMatrix = Boolean(matrixRowIds[indicator.id]);
                         const stateBoxClass =
                           status === 'kritis'
                             ? 'bg-red-50/75 border-red-200'
@@ -471,26 +474,126 @@ export function IndicatorsTableView({
                               <div className="space-y-3 text-xs">
                                 {guidance && (
                                   <div
-                                    className={`p-3.5 border rounded-lg grid grid-cols-1 lg:grid-cols-3 gap-4 leading-relaxed ${stateBoxClass}`}
+                                    className={`p-3.5 border rounded-lg space-y-3 leading-relaxed ${stateBoxClass}`}
                                   >
-                                    <div>
-                                      <div className="font-semibold text-slate-900 mb-1">
-                                        Kekurangan ({status === 'kritis' ? 'Kritis' : status === 'waspada' ? 'Waspada' : 'Optimal'})
+                                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-900/10">
+                                      <div className="flex items-center gap-2">
+                                        <StatusIndicator status={status} />
+                                        <span className="font-semibold text-slate-900">
+                                          Analisa Kondisi Saat Ini
+                                        </span>
                                       </div>
-                                      <p className="text-slate-700">{guidance.shortcoming}</p>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setMatrixRowIds((prev) => ({
+                                            ...prev,
+                                            [indicator.id]: !prev[indicator.id],
+                                          }))
+                                        }
+                                        className="font-semibold text-emerald-900 hover:underline"
+                                      >
+                                        {showMatrix
+                                          ? 'Tutup Matriks 3 Kondisi'
+                                          : 'Bandingkan Analisa Kritis · Waspada · Optimal'}
+                                      </button>
                                     </div>
-                                    <div>
-                                      <div className="font-semibold text-slate-900 mb-1">
-                                        Solusi Sesuai Kondisi
+
+                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                      <div className="space-y-1.5">
+                                        <div>
+                                          <span className="font-semibold text-slate-900">
+                                            Analisa & Dampak:{' '}
+                                          </span>
+                                          <span className="text-slate-700">{guidance.analysis}</span>
+                                        </div>
+                                        <div>
+                                          <span className="font-semibold text-slate-900">
+                                            {status === 'optimal'
+                                              ? 'Catatan Kondisi: '
+                                              : 'Kekurangan Terdeteksi: '}
+                                          </span>
+                                          <span className="text-slate-700">
+                                            {guidance.shortcoming}
+                                          </span>
+                                        </div>
                                       </div>
-                                      <p className="text-slate-700">{guidance.solution}</p>
-                                    </div>
-                                    <div>
-                                      <div className="font-semibold text-slate-900 mb-1">
-                                        Contoh Tindakan yang Harus Dilaksanakan
+
+                                      <div className="space-y-1.5">
+                                        <div>
+                                          <span className="font-semibold text-slate-900">
+                                            Solusi:{' '}
+                                          </span>
+                                          <span className="text-slate-700">{guidance.solution}</span>
+                                        </div>
+                                        <div>
+                                          <span className="font-semibold text-slate-900">
+                                            Tindak Lanjut:{' '}
+                                          </span>
+                                          <span className="text-slate-700">{guidance.followUp}</span>
+                                        </div>
+                                        <div>
+                                          <span className="font-semibold text-slate-900">
+                                            Tindakan Nyata:{' '}
+                                          </span>
+                                          <span className="text-slate-700">
+                                            {guidance.actionExample}
+                                          </span>
+                                        </div>
                                       </div>
-                                      <p className="text-slate-700">{guidance.actionExample}</p>
                                     </div>
+                                  </div>
+                                )}
+
+                                {showMatrix && allGuidance && (
+                                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                                    {(['kritis', 'waspada', 'optimal'] as const).map((zone) => {
+                                      const z = allGuidance[zone];
+                                      const boxCls =
+                                        zone === 'kritis'
+                                          ? 'bg-red-50/70 border-red-200'
+                                          : zone === 'waspada'
+                                          ? 'bg-amber-50/70 border-amber-200'
+                                          : 'bg-emerald-50/60 border-emerald-200';
+                                      return (
+                                        <div
+                                          key={zone}
+                                          className={`p-3 border rounded-lg space-y-1.5 leading-relaxed ${boxCls}`}
+                                        >
+                                          <div className="font-semibold text-slate-900 border-b border-slate-900/10 pb-1">
+                                            {zone === 'kritis'
+                                              ? 'Kondisi Kritis (< 60%)'
+                                              : zone === 'waspada'
+                                              ? 'Kondisi Waspada (60–79%)'
+                                              : 'Kondisi Optimal (≥ 80%)'}
+                                          </div>
+                                          <p className="text-slate-700">
+                                            <span className="font-semibold text-slate-900">
+                                              Analisa:{' '}
+                                            </span>
+                                            {z.analysis}
+                                          </p>
+                                          <p className="text-slate-700">
+                                            <span className="font-semibold text-slate-900">
+                                              Solusi:{' '}
+                                            </span>
+                                            {z.solution}
+                                          </p>
+                                          <p className="text-slate-700">
+                                            <span className="font-semibold text-slate-900">
+                                              Tindak Lanjut:{' '}
+                                            </span>
+                                            {z.followUp}
+                                          </p>
+                                          <p className="text-slate-700">
+                                            <span className="font-semibold text-slate-900">
+                                              Contoh:{' '}
+                                            </span>
+                                            {z.actionExample}
+                                          </p>
+                                        </div>
+                                      );
+                                    })}
                                   </div>
                                 )}
 

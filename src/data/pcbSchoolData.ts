@@ -31,6 +31,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'PIN 02 · CTRL', functionLabel: 'SK Pembagian Tugas & Kebijakan' },
       { pin: 'PIN 03 · BUS', functionLabel: 'Koordinasi Wakil Kepala Sekolah' },
       { pin: 'PIN 04 · RST', functionLabel: 'Penanganan Krisis & Eskalasi' },
+      { pin: 'PIN 05 · REG', functionLabel: 'Sinergi Yayasan & Kepatuhan Akreditasi' },
     ],
     position: { x: 345, y: 185, w: 230, h: 155 },
     indicators: [
@@ -114,6 +115,35 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         unit: 'poin',
         actionAdvice: 'Tetapkan batas waktu penyelesaian (SLA) maksimal 48 jam untuk kendala sarana atau kesiswaan.',
       },
+      {
+        id: 'u1_kemitraan_yayasan',
+        code: 'U1-E',
+        componentId: 'U1',
+        name: 'Sinergi Yayasan, Komite & Kepatuhan Akreditasi',
+        description:
+          'Keselarasan program lembaga dengan arahan yayasan/pengasuh, peran aktif komite sekolah, serta kesiapan dokumen 8 Standar Akreditasi (BAN-PDM) dan regulasi.',
+        formula:
+          '(Standar akreditasi & berita acara koordinasi yayasan-komite terpenuhi ÷ Total komponen tata kelola) × 100%',
+        evidence:
+          'Notulen rapat berkala yayasan/komite, bundel bukti fisik 8 SNP akreditasi, dokumen izin operasional & SK kepengurusan sah.',
+        pcbMetricAnalogy:
+          'Bus Protocol & Compliance — menjaga sinyal kendali internal selaras dengan standar regulasi eksternal dan arah strategis yayasan.',
+        concreteExample:
+          'Contoh: Dari 20 item kelengkapan dokumen akreditasi dan jadwal koordinasi triwulanan yayasan-komite, sebanyak 17 item lengkap terarsip rapi dan sinkron → (17 ÷ 20) × 100% = 85%.',
+        rubric: {
+          optimal:
+            '≥ 80% koordinasi yayasan-komite harmonis dan arsip akreditasi siap diaudit kapan saja',
+          waspada:
+            '60–79% koordinasi berjalan insidental dan dokumen akreditasi baru dikebut saat visitasi',
+          kritis:
+            '< 60% terjadi miskomunikasi kebijakan dengan yayasan/komite atau dokumen legal/akreditasi kedaluwarsa',
+        },
+        value: 85,
+        target: 85,
+        unit: '%',
+        actionAdvice:
+          'Jadwalkan sinkronisasi triwulanan bersama yayasan/komite dan rapikan arsip bukti 8 standar akreditasi setiap semester.',
+      },
     ],
   },
   {
@@ -133,6 +163,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'VOUT · 5V', functionLabel: 'Belanja Operasional & Honor' },
       { pin: 'CAP · RES', functionLabel: 'Dana Pemeliharaan Sarpras' },
       { pin: 'GND · AUD', functionLabel: 'Pelaporan SPJ & Audit Transparan' },
+      { pin: 'FUSE · K3', functionLabel: 'Inventaris Aset, K3, Listrik & Air' },
     ],
     position: { x: 55, y: 55, w: 205, h: 145 },
     indicators: [
@@ -216,6 +247,35 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         unit: '%',
         actionAdvice: 'Sisihkan pos pemeliharaan rutin minimal 10% dari pagu operasional non-rutin.',
       },
+      {
+        id: 'vr1_inventaris_aset',
+        code: 'VR1-E',
+        componentId: 'VR1',
+        name: 'Ketertiban Inventaris Aset, K3 & Utilitas (Listrik/Air)',
+        description:
+          'Keteraturan pencatatan barang inventaris (KIB/KIR), kesiapan peralatan keselamatan kerja (APAR, P3K, jalur evakuasi), serta keandalan listrik dan air bersih.',
+        formula:
+          '(Unit inventaris terlabeli + perlengkapan K3 aktif + utilitas listrik/air stabil ÷ Total titik cek) × 100%',
+        evidence:
+          'Buku Induk Inventaris/KIB & KIR tiap ruang, kartu cek masa berlaku APAR, denah evakuasi, dan log pemeliharaan genset/pompa air.',
+        pcbMetricAnalogy:
+          'Thermal Fuse & Grounding — pengaman fisik terhadap gangguan kelistrikan, krisis air, dan risiko kecelakaan lingkungan belajar.',
+        concreteExample:
+          'Contoh: Dari 50 titik pengecekan aset, label barang, APAR/P3K, panel listrik aman, dan pasokan air bersih kelas/asrama, sebanyak 41 titik memenuhi standar → (41 ÷ 50) × 100% = 82%.',
+        rubric: {
+          optimal:
+            '≥ 80% aset tercatat rapi, APAR/P3K siap pakai, dan listrik/air bersih stabil sepanjang hari',
+          waspada:
+            '60–79% sebagian aset belum berlabel kode atau air/listrik sesekali terganggu tanpa cadangan cepat',
+          kritis:
+            '< 60% data inventaris kacau, tidak ada alat keselamatan K3 layak, atau sering krisis air/listrik',
+        },
+        value: 82,
+        target: 85,
+        unit: '%',
+        actionAdvice:
+          'Lakukan pelabelan inventaris tahunan, cek berkala APAR/instalasi listrik, dan siapkan cadangan tandon air/genset.',
+      },
     ],
   },
   {
@@ -235,6 +295,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'RAM · LMS', functionLabel: 'Akses Perpustakaan & Materi Harian' },
       { pin: 'ECC · DAT', functionLabel: 'Validitas Dapodik & E-Rapor' },
       { pin: 'CLK · P5', functionLabel: 'Jadwal Proyek Kokurikuler' },
+      { pin: 'ROM · ARC', functionLabel: 'Bank Soal, Kisi-Kisi & Arsip Digital' },
     ],
     position: { x: 660, y: 55, w: 205, h: 145 },
     indicators: [
@@ -317,6 +378,35 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         target: 90,
         unit: '%',
         actionAdvice: 'Terapkan verifikasi silang antara wali kelas dan operator sebelum batas waktu sinkronisasi.',
+      },
+      {
+        id: 'm1_asesmen_formatif',
+        code: 'M1-E',
+        componentId: 'M1',
+        name: 'Kualitas Bank Soal, Asesmen Formatif & Arsip Digital',
+        description:
+          'Ketersediaan kisi-kisi, butir soal bernalar (literasi-numerasi/HOTS), penerapan asesmen formatif di tengah belajar, dan pengarsipan nilai serta ijazah digital.',
+        formula:
+          '(Mapel memiliki kisi-kisi, rubrik asesmen formatif & arsip nilai digital tertib ÷ Total mapel) × 100%',
+        evidence:
+          'Kisi-kisi & kartu soal PAS/PAT, telaah soal oleh tim kurikulum, sampel asesmen formatif kelas, dan cadangan arsip nilai/ijazah di cloud.',
+        pcbMetricAnalogy:
+          'Checksum & Non-Volatile Backup — memvalidasi keakuratan pengukuran belajar dan menjamin arsip penting tersimpan aman permanen.',
+        concreteExample:
+          'Contoh: Dari 16 mata pelajaran inti, sebanyak 13 mapel sudah memiliki kisi-kisi soal penalaran, rubrik asesmen formatif, dan cadangan arsip nilai digital → (13 ÷ 16) × 100% ≈ 81%.',
+        rubric: {
+          optimal:
+            '≥ 80% asesmen menguji pemahaman mendalam dan seluruh arsip akademik terdokumentasi aman',
+          waspada:
+            '60–79% soal masih didominasi hafalan atau arsip nilai hanya tersimpan di laptop masing-masing guru',
+          kritis:
+            '< 60% ulangan tanpa kisi-kisi/telaah soal dan arsip nilai serta dokumen kelulusan berisiko hilang',
+        },
+        value: 81,
+        target: 85,
+        unit: '%',
+        actionAdvice:
+          'Wajibkan telaah kisi-kisi soal sebelum ujian dan simpan salinan arsip nilai serta ijazah di penyimpanan terpusat.',
       },
     ],
   },
@@ -469,6 +559,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'RX · SIS', functionLabel: 'Kehadiran & Aspirasi Siswa' },
       { pin: 'SHD · BKP', functionLabel: 'Layanan BK & Pencegahan Kekerasan' },
       { pin: 'EXT · EKS', functionLabel: 'Ekstrakurikuler & Mitra Industri' },
+      { pin: 'PWR · UKS', functionLabel: 'Karakter, Pembiasaan Ibadah & UKS' },
     ],
     position: { x: 660, y: 360, w: 205, h: 145 },
     indicators: [
@@ -552,6 +643,35 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         unit: 'poin',
         actionAdvice: 'Pastikan kanal lapor anonim siswa aktif dipantau tim BK setiap pekan.',
       },
+      {
+        id: 'j1_kesehatan_karakter',
+        code: 'J1-E',
+        componentId: 'J1',
+        name: 'Pembinaan Karakter, Adab Ibadah & Layanan UKS',
+        description:
+          'Konsistensi pembiasaan adab/akhlak, ketertiban ibadah harian siswa/santri, serta kesiapan ruang UKS, stok P3K, dan edukasi kesehatan.',
+        formula:
+          '(Skor keterlaksanaan pembiasaan adab/ibadah + skor kesiapan ruang & layanan UKS ÷ 2)',
+        evidence:
+          'Jurnal pantau ibadah & akhlak harian, jadwal piket pembina/UKS, buku catatan kunjungan kesehatan, kerja sama puskesmas terdekat.',
+        pcbMetricAnalogy:
+          'Power Conditioning & Watchdog — menjaga stabilitas ketahanan fisik dan karakter moral siswa agar siap menerima beban belajar.',
+        concreteExample:
+          'Contoh: Program shalat berjamaah, tadarus/apel adab pagi, dan etika pergaulan mencapai 88 poin, sedangkan kesiapan ruang UKS, obat dasar, dan skrining puskesmas mencapai 84 poin → rata-rata 86 poin.',
+        rubric: {
+          optimal:
+            '≥ 80 poin — pembiasaan adab/ibadah berjalan tertib tanpa paksaan kasar dan layanan UKS sigap melayani',
+          waspada:
+            '60–79 poin — kegiatan karakter/ibadah kurang konsisten di luar pengawasan atau obat dasar UKS sering kosong',
+          kritis:
+            '< 60 poin — pelanggaran adab/kedisiplinan meningkat dan penanganan siswa sakit di UKS lambat/tidak layak',
+        },
+        value: 86,
+        target: 85,
+        unit: 'poin',
+        actionAdvice:
+          'Jadwalkan evaluasi bulanan pembiasaan adab/ibadah bersama wali kelas/musyrif dan lengkapi logistik UKS bekerja sama dengan puskesmas.',
+      },
     ],
   },
   {
@@ -571,6 +691,7 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
       { pin: 'IN- · HAS', functionLabel: 'Capaian Asesmen & Ketuntasan' },
       { pin: 'CMP · SUP', functionLabel: 'Hasil Supervisi Akademik' },
       { pin: 'OUT · FDB', functionLabel: 'Rekomendasi Perbaikan ke U1' },
+      { pin: 'SYS · SPMI', functionLabel: 'Audit Mutu Internal & Kepuasan Layanan' },
     ],
     position: { x: 365, y: 405, w: 190, h: 115 },
     indicators: [
@@ -654,6 +775,35 @@ export const INITIAL_PCB_COMPONENTS: PcbComponent[] = [
         unit: '%',
         actionAdvice: 'Perkuat bimbingan karier dan pemetaan minat studi lanjut sejak awal kelas akhir.',
       },
+      {
+        id: 'ic2_audit_mutu',
+        code: 'IC2-E',
+        componentId: 'IC2',
+        name: 'Audit Mutu Internal (SPMI) & Survei Layanan',
+        description:
+          'Keterlaksanaan Evaluasi Diri Sekolah (EDS)/SPMI mengacu 8 Standar Nasional Pendidikan serta tindak lanjut survei kepuasan siswa dan orang tua tiap semester.',
+        formula:
+          '(Tahapan siklus SPMI & survei kepuasan yang ditindaklanjuti ÷ Total target siklus mutu tahunan) × 100%',
+        evidence:
+          'Dokumen laporan EDS/Audit Mutu Internal (AMI), hasil angket kepuasan layanan orang tua & siswa, matriks Rencana Tindak Lanjut (RTL).',
+        pcbMetricAnalogy:
+          'Auto-Calibration Self-Test — pengujian diagnostik menyeluruh sebelum hasil evaluasi dikirim kembali untuk menyempurnakan sistem.',
+        concreteExample:
+          'Contoh: Dari 8 standar mutu pada Audit Mutu Internal semester ini beserta 2 survei kepuasan layanan orang tua-siswa, sebanyak 78% poin temuan sudah selesai ditindaklanjuti → skor 78%.',
+        rubric: {
+          optimal:
+            '≥ 80% audit mutu internal berjalan rutin tiap semester dan keluhan survei langsung menjadi bahan RKAS',
+          waspada:
+            '60–79% pengisian EDS/survei sudah dilakukan tetapi analisis tindak lanjutnya belum tuntas',
+          kritis:
+            '< 60% tidak ada audit mutu internal berkala sehingga kelemahan layanan berulang setiap tahun',
+        },
+        value: 78,
+        target: 85,
+        unit: '%',
+        actionAdvice:
+          'Aktifkan Tim Penjaminan Mutu Sekolah (TPMS) untuk menuntaskan audit 8 standar dan survei layanan setiap akhir semester.',
+      },
     ],
   },
 ];
@@ -730,12 +880,12 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
     name: 'Kondisi Seimbang',
     summary: 'Seluruh komponen bekerja stabil di atas ambang batas 80% dengan sedikit catatan di perpustakaan dan supervisi.',
     values: {
-      u1_rkjm: 86, u1_transparansi: 88, u1_iklim_kerja: 82, u1_respons: 84,
-      vr1_serapan: 89, vr1_kelas: 78, vr1_lab_ict: 74, vr1_cadangan: 80,
-      m1_perangkat: 90, m1_proyek: 83, m1_literasi: 72, m1_dapodik: 94,
+      u1_rkjm: 86, u1_transparansi: 88, u1_iklim_kerja: 82, u1_respons: 84, u1_kemitraan_yayasan: 85,
+      vr1_serapan: 89, vr1_kelas: 78, vr1_lab_ict: 74, vr1_cadangan: 80, vr1_inventaris_aset: 82,
+      m1_perangkat: 90, m1_proyek: 83, m1_literasi: 72, m1_dapodik: 94, m1_asesmen_formatif: 81,
       q1_hadir: 92, q1_kompetensi: 76, q1_rasio: 81, q1_inovasi: 79, q1_apresiasi_tendik: 80,
-      j1_hadir_siswa: 91, j1_ortu: 74, j1_ekskul: 82, j1_iklim_aman: 87,
-      ic2_ketuntasan: 84, ic2_rapor_mutu: 81, ic2_supervisi: 75, ic2_kelulusan: 93,
+      j1_hadir_siswa: 91, j1_ortu: 74, j1_ekskul: 82, j1_iklim_aman: 87, j1_kesehatan_karakter: 86,
+      ic2_ketuntasan: 84, ic2_rapor_mutu: 81, ic2_supervisi: 75, ic2_kelulusan: 93, ic2_audit_mutu: 78,
     },
   },
   {
@@ -743,12 +893,12 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
     name: 'Drop Tegangan Sarpras',
     summary: 'Simulasi keterlambatan pencairan dana dan kerusakan fasilitas lab yang menurunkan kinerja pembelajaran guru.',
     values: {
-      u1_rkjm: 76, u1_transparansi: 80, u1_iklim_kerja: 70, u1_respons: 72,
-      vr1_serapan: 52, vr1_kelas: 48, vr1_lab_ict: 42, vr1_cadangan: 45,
-      m1_perangkat: 84, m1_proyek: 74, m1_literasi: 62, m1_dapodik: 90,
+      u1_rkjm: 76, u1_transparansi: 80, u1_iklim_kerja: 70, u1_respons: 72, u1_kemitraan_yayasan: 74,
+      vr1_serapan: 52, vr1_kelas: 48, vr1_lab_ict: 42, vr1_cadangan: 45, vr1_inventaris_aset: 50,
+      m1_perangkat: 84, m1_proyek: 74, m1_literasi: 62, m1_dapodik: 90, m1_asesmen_formatif: 72,
       q1_hadir: 86, q1_kompetensi: 68, q1_rasio: 74, q1_inovasi: 58, q1_apresiasi_tendik: 55,
-      j1_hadir_siswa: 84, j1_ortu: 69, j1_ekskul: 70, j1_iklim_aman: 82,
-      ic2_ketuntasan: 71, ic2_rapor_mutu: 70, ic2_supervisi: 66, ic2_kelulusan: 86,
+      j1_hadir_siswa: 84, j1_ortu: 69, j1_ekskul: 70, j1_iklim_aman: 82, j1_kesehatan_karakter: 76,
+      ic2_ketuntasan: 71, ic2_rapor_mutu: 70, ic2_supervisi: 66, ic2_kelulusan: 86, ic2_audit_mutu: 64,
     },
   },
   {
@@ -756,12 +906,12 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
     name: 'Overheat Tenaga Pendidik',
     summary: 'Simulasi tingginya beban administrasi, rendahnya kehadiran pelatihan, dan supervisi yang tidak ditindaklanjuti.',
     values: {
-      u1_rkjm: 82, u1_transparansi: 78, u1_iklim_kerja: 61, u1_respons: 68,
-      vr1_serapan: 85, vr1_kelas: 82, vr1_lab_ict: 79, vr1_cadangan: 80,
-      m1_perangkat: 76, m1_proyek: 65, m1_literasi: 68, m1_dapodik: 88,
+      u1_rkjm: 82, u1_transparansi: 78, u1_iklim_kerja: 61, u1_respons: 68, u1_kemitraan_yayasan: 75,
+      vr1_serapan: 85, vr1_kelas: 82, vr1_lab_ict: 79, vr1_cadangan: 80, vr1_inventaris_aset: 79,
+      m1_perangkat: 76, m1_proyek: 65, m1_literasi: 68, m1_dapodik: 88, m1_asesmen_formatif: 56,
       q1_hadir: 66, q1_kompetensi: 50, q1_rasio: 54, q1_inovasi: 52, q1_apresiasi_tendik: 58,
-      j1_hadir_siswa: 80, j1_ortu: 70, j1_ekskul: 74, j1_iklim_aman: 78,
-      ic2_ketuntasan: 66, ic2_rapor_mutu: 68, ic2_supervisi: 48, ic2_kelulusan: 82,
+      j1_hadir_siswa: 80, j1_ortu: 70, j1_ekskul: 74, j1_iklim_aman: 78, j1_kesehatan_karakter: 74,
+      ic2_ketuntasan: 66, ic2_rapor_mutu: 68, ic2_supervisi: 48, ic2_kelulusan: 82, ic2_audit_mutu: 54,
     },
   },
   {
@@ -769,12 +919,12 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
     name: 'Kalibrasi Penuh (Ideal)',
     summary: 'Kondisi papan sirkuit sekolah berkinerja tinggi dengan seluruh jalur sinyal optimal dan umpan balik aktif.',
     values: {
-      u1_rkjm: 94, u1_transparansi: 95, u1_iklim_kerja: 91, u1_respons: 92,
-      vr1_serapan: 95, vr1_kelas: 90, vr1_lab_ict: 89, vr1_cadangan: 92,
-      m1_perangkat: 96, m1_proyek: 91, m1_literasi: 88, m1_dapodik: 98,
+      u1_rkjm: 94, u1_transparansi: 95, u1_iklim_kerja: 91, u1_respons: 92, u1_kemitraan_yayasan: 93,
+      vr1_serapan: 95, vr1_kelas: 90, vr1_lab_ict: 89, vr1_cadangan: 92, vr1_inventaris_aset: 91,
+      m1_perangkat: 96, m1_proyek: 91, m1_literasi: 88, m1_dapodik: 98, m1_asesmen_formatif: 90,
       q1_hadir: 96, q1_kompetensi: 90, q1_rasio: 89, q1_inovasi: 91, q1_apresiasi_tendik: 92,
-      j1_hadir_siswa: 95, j1_ortu: 88, j1_ekskul: 90, j1_iklim_aman: 94,
-      ic2_ketuntasan: 91, ic2_rapor_mutu: 90, ic2_supervisi: 89, ic2_kelulusan: 97,
+      j1_hadir_siswa: 95, j1_ortu: 88, j1_ekskul: 90, j1_iklim_aman: 94, j1_kesehatan_karakter: 94,
+      ic2_ketuntasan: 91, ic2_rapor_mutu: 90, ic2_supervisi: 89, ic2_kelulusan: 97, ic2_audit_mutu: 90,
     },
   },
 ];

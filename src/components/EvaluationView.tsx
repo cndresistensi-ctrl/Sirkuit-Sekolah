@@ -6,7 +6,7 @@ import {
   PcbComponent,
   SchoolProfile,
 } from '../types/schoolPcb';
-import { exportIndicatorsToCsv } from '../utils/evaluationEngine';
+import { exportIndicatorsToCsv, getHealthStatus } from '../utils/evaluationEngine';
 import { StatusIndicator } from './StatusIndicator';
 
 interface EvaluationViewProps {
@@ -50,6 +50,18 @@ export function EvaluationView({
   const handlePrint = () => {
     window.print();
   };
+
+  let optimalCount = 0;
+  let waspadaCount = 0;
+  let kritisCount = 0;
+  for (const comp of components) {
+    for (const ind of comp.indicators) {
+      const st = getHealthStatus(ind.value);
+      if (st === 'optimal') optimalCount += 1;
+      else if (st === 'waspada') waspadaCount += 1;
+      else kritisCount += 1;
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -162,6 +174,93 @@ export function EvaluationView({
                 ? 'Seluruh jalur sinyal dalam kondisi optimal'
                 : 'Memiliki indikator di bawah target'}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Overall Kritis / Waspada / Optimal Circuit Analysis & Follow-Up Plan */}
+      <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="font-display text-base font-semibold text-slate-900">
+              Analisa Kondisi Sirkuit (Kritis · Waspada · Optimal) & Tindak Lanjut Sistem
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Sebaran status {evaluation.totalIndicatorsCount} parameter dan prioritas pengendalian mutu lembaga.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div
+            className={`p-4 border rounded-lg space-y-1.5 ${
+              kritisCount > 0
+                ? 'bg-red-50/80 border-red-200'
+                : 'bg-slate-50 border-slate-200'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <StatusIndicator status="kritis" />
+              <span className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                {kritisCount} parameter
+              </span>
+            </div>
+            <p className="text-slate-700 pt-1">
+              <strong className="text-slate-900">Analisa:</strong>{' '}
+              {kritisCount > 0
+                ? 'Terdapat hambatan kritis (< 60%) yang langsung memutus kelancaran operasional dan berisiko menurunkan mutu akreditasi.'
+                : 'Tidak ada parameter di zona kritis; tidak ada jalur kerja yang mengalami kemacetan berat.'}
+            </p>
+            <p className="text-slate-700">
+              <strong className="text-slate-900">Solusi & Tindak Lanjut:</strong>{' '}
+              {kritisCount > 0
+                ? 'Prioritaskan penanganan darurat 7–14 hari pada unit terdampak dan pantau progresnya dalam rapat mingguan pimpinan.'
+                : 'Pertahankan deteksi dini melalui buku log kendala harian agar tidak muncul penurunan mendadak.'}
+            </p>
+          </div>
+
+          <div
+            className={`p-4 border rounded-lg space-y-1.5 ${
+              waspadaCount > 0
+                ? 'bg-amber-50/80 border-amber-200'
+                : 'bg-slate-50 border-slate-200'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <StatusIndicator status="waspada" />
+              <span className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                {waspadaCount} parameter
+              </span>
+            </div>
+            <p className="text-slate-700 pt-1">
+              <strong className="text-slate-900">Analisa:</strong>{' '}
+              {waspadaCount > 0
+                ? 'Unit masih beroperasi namun mulai muncul kejenuhan atau keterlambatan ringan (60–79%) yang berpotensi membesar bila diabaikan.'
+                : 'Tidak ada parameter di zona waspada saat ini.'}
+            </p>
+            <p className="text-slate-700">
+              <strong className="text-slate-900">Solusi & Tindak Lanjut:</strong>{' '}
+              {waspadaCount > 0
+                ? 'Jadwalkan penyetelan bertahap 2–4 pekan oleh penanggung jawab unit dan evaluasi ulang pada rapat tengah bulan.'
+                : 'Lanjutkan pengawasan dua mingguan guna menjaga kestabilan beban kerja tiap unit.'}
+            </p>
+          </div>
+
+          <div className="p-4 bg-emerald-50/65 border border-emerald-200 rounded-lg space-y-1.5">
+            <div className="flex items-center justify-between">
+              <StatusIndicator status="optimal" />
+              <span className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                {optimalCount} parameter
+              </span>
+            </div>
+            <p className="text-slate-700 pt-1">
+              <strong className="text-slate-900">Analisa:</strong>{' '}
+              Parameter di zona ≥ 80% menunjukkan prosedur kerja, dukungan sarpras, dan pembelajaran berjalan stabil sesuai standar mutu.
+            </p>
+            <p className="text-slate-700">
+              <strong className="text-slate-900">Solusi & Tindak Lanjut:</strong>{' '}
+              Dokumentasikan bukti fisik 8 SNP secara tertib, berikan apresiasi tim, dan jadikan capaian terbaik sebagai standar RKAS tahun depan.
+            </p>
           </div>
         </div>
       </section>
@@ -305,6 +404,12 @@ export function EvaluationView({
                   )}
 
                   <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                    {finding.analysis && (
+                      <div>
+                        <span className="font-semibold text-slate-900">Analisa kondisi: </span>
+                        <span>{finding.analysis}</span>
+                      </div>
+                    )}
                     {finding.shortcoming && (
                       <div>
                         <span className="font-semibold text-slate-900">Kekurangan terdeteksi: </span>
@@ -315,6 +420,12 @@ export function EvaluationView({
                       <span className="font-semibold text-slate-900">Solusi cepat (1–2 pekan): </span>
                       <span>{finding.priorityAction}</span>
                     </div>
+                    {finding.followUp && (
+                      <div>
+                        <span className="font-semibold text-slate-900">Tindak lanjut terjadwal: </span>
+                        <span>{finding.followUp}</span>
+                      </div>
+                    )}
                     {finding.actionExample && (
                       <div>
                         <span className="font-semibold text-slate-900">Tindakan nyata: </span>
