@@ -117,7 +117,7 @@ export function IndicatorsTableView({
               type="text"
               value={profile.schoolName}
               onChange={(e) => onUpdateProfile({ ...profile, schoolName: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-toska-600"
             />
           </div>
 
@@ -130,7 +130,7 @@ export function IndicatorsTableView({
               type="text"
               value={profile.principalName}
               onChange={(e) => onUpdateProfile({ ...profile, principalName: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-toska-600"
             />
           </div>
 
@@ -143,7 +143,7 @@ export function IndicatorsTableView({
               type="text"
               value={profile.academicYear}
               onChange={(e) => onUpdateProfile({ ...profile, academicYear: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-toska-600"
             />
           </div>
 
@@ -160,7 +160,7 @@ export function IndicatorsTableView({
                   level: e.target.value as SchoolProfile['level'],
                 })
               }
-              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-toska-600"
             >
               <option value="SD / MI">SD / MI</option>
               <option value="SMP / MTs">SMP / MTs</option>
@@ -196,7 +196,7 @@ export function IndicatorsTableView({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari indikator, bukti, contoh..."
                 aria-label="Cari indikator sekolah"
-                className="pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg w-60 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg w-60 focus:outline-none focus:ring-2 focus:ring-toska-600"
               />
             </div>
 
@@ -244,7 +244,7 @@ export function IndicatorsTableView({
             onClick={() => setComponentFilter('ALL')}
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
               componentFilter === 'ALL'
-                ? 'bg-slate-900 text-white'
+                ? 'bg-toska-700 text-white'
                 : 'text-slate-600 hover:bg-slate-200/70'
             }`}
           >
@@ -257,7 +257,7 @@ export function IndicatorsTableView({
               onClick={() => setComponentFilter(comp.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 componentFilter === comp.id
-                  ? 'bg-slate-900 text-white'
+                  ? 'bg-toska-700 text-white'
                   : 'text-slate-600 hover:bg-slate-200/70'
               }`}
             >
@@ -312,7 +312,7 @@ export function IndicatorsTableView({
                             onClick={() => onSelectComponentOnBoard(component.id)}
                             className="text-left group focus:outline-none"
                           >
-                            <div className="font-mono text-xs font-semibold text-emerald-800 group-hover:underline">
+                            <div className="font-mono text-xs font-semibold text-toska-700 group-hover:underline">
                               {component.id} · {component.partName.split('(')[0].trim()}
                             </div>
                             <div className="text-xs text-slate-500 mt-0.5">
@@ -335,7 +335,7 @@ export function IndicatorsTableView({
                             type="button"
                             onClick={() => toggleRow(indicator.id)}
                             aria-expanded={isExpanded}
-                            className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-emerald-800 hover:underline"
+                            className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-toska-700 hover:underline"
                           >
                             <span>
                               {isExpanded ? 'Sembunyikan detail & solusi' : 'Lihat rumus, contoh & solusi'}
@@ -358,7 +358,7 @@ export function IndicatorsTableView({
                             onChange={(e) =>
                               onUpdateIndicator(indicator.id, Number(e.target.value))
                             }
-                            className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-700"
+                            className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-toska-600"
                           />
                           <div className="flex items-center justify-between gap-1 text-[11px]">
                             <button
@@ -414,7 +414,7 @@ export function IndicatorsTableView({
                                 );
                                 onUpdateIndicator(indicator.id, val);
                               }}
-                              className="w-16 px-2 py-1 text-right font-mono text-sm font-medium border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                              className="w-16 px-2 py-1 text-right font-mono text-sm font-medium border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-toska-600"
                             />
                             <span className="font-mono text-xs text-slate-500 w-5 text-left">
                               {indicator.unit === '%' ? '%' : 'pt'}
@@ -437,7 +437,7 @@ export function IndicatorsTableView({
                                 );
                                 onUpdateTarget(indicator.id, val);
                               }}
-                              className="w-16 px-2 py-1 text-right font-mono text-sm text-slate-600 border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                              className="w-16 px-2 py-1 text-right font-mono text-sm text-slate-600 border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-toska-600"
                             />
                             <span className="font-mono text-xs text-slate-400 w-5 text-left">
                               {indicator.unit === '%' ? '%' : 'pt'}
@@ -491,7 +491,7 @@ export function IndicatorsTableView({
                                             [indicator.id]: !prev[indicator.id],
                                           }))
                                         }
-                                        className="font-semibold text-emerald-900 hover:underline"
+                                        className="font-semibold text-toska-800 hover:underline"
                                       >
                                         {showMatrix
                                           ? 'Tutup Matriks 3 Kondisi'

@@ -80,7 +80,7 @@ export function SaveEvaluationModal({
               value={periodLabel}
               onChange={(e) => setPeriodLabel(e.target.value)}
               placeholder="Contoh: Evaluasi Triwulan 1"
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-toska-600"
             />
           </div>
 
@@ -94,7 +94,7 @@ export function SaveEvaluationModal({
               required
               value={evaluatorName}
               onChange={(e) => setEvaluatorName(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-toska-600"
             />
           </div>
 
@@ -108,7 +108,7 @@ export function SaveEvaluationModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Tuliskan prioritas perbaikan atau catatan rapat..."
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-toska-600"
             />
           </div>
 
@@ -122,7 +122,7 @@ export function SaveEvaluationModal({
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-medium text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors"
+              className="px-4 py-2 text-xs font-medium text-white bg-toska-700 hover:bg-toska-800 rounded-lg transition-colors"
             >
               Simpan Catatan
             </button>

@@ -56,7 +56,7 @@ export function ComponentInspector({
       <div className="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-slate-500 font-mono">
-            <span>{component.id}</span>
+            <span className="font-semibold text-toska-700">{component.id}</span>
             <span aria-hidden="true">·</span>
             <span>{component.partName}</span>
             <span aria-hidden="true">·</span>
@@ -117,7 +117,7 @@ export function ComponentInspector({
                     htmlFor={`slider-${ind.id}`}
                     className="text-sm font-medium text-slate-800"
                   >
-                    <span className="font-mono text-xs text-emerald-800 mr-1.5">
+                    <span className="font-mono text-xs text-toska-700 font-semibold mr-1.5">
                       {ind.code}
                     </span>
                     {ind.name}
@@ -143,7 +143,7 @@ export function ComponentInspector({
                   max={100}
                   value={ind.value}
                   onChange={(e) => onUpdateIndicator(ind.id, Number(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-700"
+                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-toska-600"
                 />
 
                 {/* Quick Zone Buttons + Target + Detail Toggle */}
@@ -193,7 +193,7 @@ export function ComponentInspector({
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : ind.id)}
                       aria-expanded={isExpanded}
-                      className="inline-flex items-center gap-1 font-medium text-emerald-800 hover:underline whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 font-medium text-toska-700 hover:underline whitespace-nowrap shrink-0"
                     >
                       <span>{isExpanded ? 'Tutup detail' : 'Rumus & analisa'}</span>
                       {isExpanded ? (
@@ -296,7 +296,7 @@ export function ComponentInspector({
                           onClick={() =>
                             setMatrixOpenId(matrixOpenId === ind.id ? null : ind.id)
                           }
-                          className="text-xs font-semibold text-emerald-800 hover:underline"
+                          className="text-xs font-semibold text-toska-700 hover:underline"
                         >
                           {matrixOpenId === ind.id
                             ? 'Sembunyikan perbandingan 3 kondisi'
@@ -368,7 +368,7 @@ export function ComponentInspector({
         <ol className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
           {playbook.steps.map((step, idx) => (
             <li key={idx} className="flex gap-2">
-              <span className="font-mono font-semibold text-emerald-800 shrink-0">
+              <span className="font-mono font-semibold text-toska-700 shrink-0">
                 0{idx + 1}.
               </span>
               <span>{step}</span>
@@ -383,7 +383,7 @@ export function ComponentInspector({
             onClick={() => onApplyComponentSolution(component.id)}
             className={`w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg transition-colors ${
               hasBelowTarget
-                ? 'bg-emerald-800 hover:bg-emerald-900 text-white'
+                ? 'bg-toska-700 hover:bg-toska-800 text-white'
                 : 'bg-slate-200 text-slate-500 cursor-not-allowed'
             }`}
           >

@@ -26,7 +26,7 @@ export function AnalogyGuideView({ components, onInspectOnBoard }: AnalogyGuideV
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8 pt-6 border-t border-slate-200">
           {ANALOGY_CONCEPTS.map((concept, idx) => (
             <div key={concept.id} className="space-y-2">
-              <div className="font-mono text-xs text-emerald-800 font-medium">
+              <div className="font-mono text-xs text-toska-700 font-medium">
                 0{idx + 1}. {concept.unitMeasure}
               </div>
               <h3 className="font-display text-base font-semibold text-slate-900">
@@ -77,7 +77,7 @@ export function AnalogyGuideView({ components, onInspectOnBoard }: AnalogyGuideV
                       onClick={() => onInspectOnBoard(comp.id)}
                       className="text-left hover:underline"
                     >
-                      <div className="font-mono text-xs font-semibold text-emerald-800">
+                      <div className="font-mono text-xs font-semibold text-toska-700">
                         {comp.id} · {comp.packageType}
                       </div>
                       <div className="text-xs text-slate-500 mt-0.5">{comp.partName}</div>

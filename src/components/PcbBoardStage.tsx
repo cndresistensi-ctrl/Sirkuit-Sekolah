@@ -91,7 +91,7 @@ export function PcbBoardStage({
                   title={scenario.summary}
                   className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'bg-white text-slate-900 shadow-xs'
+                      ? 'bg-toska-700 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -111,7 +111,7 @@ export function PcbBoardStage({
         </div>
       </div>
 
-      <div className="p-4 bg-slate-950">
+      <div className="p-4 bg-[#03201B]">
         <div className="w-full overflow-x-auto">
           <svg
             viewBox="0 0 920 560"
@@ -124,14 +124,14 @@ export function PcbBoardStage({
                 <path
                   d="M 24 0 L 0 0 0 24"
                   fill="none"
-                  stroke="#123529"
+                  stroke="#0C4F43"
                   strokeWidth="0.75"
                 />
               </pattern>
             </defs>
 
-            {/* Solder Mask Base */}
-            <rect x="0" y="0" width="920" height="560" rx="10" fill="#091E17" />
+            {/* Solder Mask Base (Hijau Toska) */}
+            <rect x="0" y="0" width="920" height="560" rx="10" fill="#05332B" />
             <rect x="0" y="0" width="920" height="560" rx="10" fill="url(#pcbGrid)" />
 
             {/* Copper Edge Frame */}
@@ -164,7 +164,8 @@ export function PcbBoardStage({
             <text
               x="56"
               y="36"
-              fill="#64748B"
+              fill="#6EE7C8"
+              fillOpacity="0.82"
               fontSize="11"
               fontFamily="IBM Plex Mono, monospace"
               letterSpacing="0.06em"
@@ -217,8 +218,8 @@ export function PcbBoardStage({
                     width="112"
                     height="20"
                     rx="4"
-                    fill="#071611"
-                    stroke={isConnectedToSelected ? strokeColor : '#1E3A2F'}
+                    fill="#04241E"
+                    stroke={isConnectedToSelected ? strokeColor : '#126152'}
                     strokeWidth="1"
                   />
                   <text
@@ -308,8 +309,8 @@ export function PcbBoardStage({
                     width={w}
                     height={h}
                     rx="7"
-                    fill="#111827"
-                    stroke={isSelected ? strokeColor : '#334155'}
+                    fill="#0F172A"
+                    stroke={isSelected ? strokeColor : '#175E51'}
                     strokeWidth={isSelected ? 2.2 : 1.4}
                   />
 

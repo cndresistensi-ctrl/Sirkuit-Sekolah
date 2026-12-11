@@ -21,12 +21,12 @@ export function Header({ activeTab, onTabChange, onOpenSaveModal }: HeaderProps)
   const [logoError, setLogoError] = useState(false);
 
   return (
-    <header className="no-print border-b border-slate-200 bg-white">
+    <header className="no-print border-t-4 border-t-toska-600 border-b border-slate-200 bg-white">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
         <button
           type="button"
           onClick={() => onTabChange('pcb')}
-          className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded"
+          className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-toska-600 rounded"
         >
           {!logoError && (
             <img
@@ -48,9 +48,9 @@ export function Header({ activeTab, onTabChange, onOpenSaveModal }: HeaderProps)
                 key={item.id}
                 type="button"
                 onClick={() => onTabChange(item.id)}
-                className={`py-5 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
+                className={`py-5 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-toska-600 ${
                   isActive
-                    ? 'border-emerald-700 text-slate-900'
+                    ? 'border-toska-600 text-toska-900'
                     : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
                 }`}
               >
@@ -64,7 +64,7 @@ export function Header({ activeTab, onTabChange, onOpenSaveModal }: HeaderProps)
           <button
             type="button"
             onClick={onOpenSaveModal}
-            className="px-4 py-2 text-sm font-medium text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+            className="px-4 py-2 text-sm font-medium text-white bg-toska-700 hover:bg-toska-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-toska-600 focus-visible:ring-offset-2"
           >
             Simpan Evaluasi
           </button>

@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@theme {
+  --color-toska-50: #ecfdf7;
+  --color-toska-100: #d1faeb;
+  --color-toska-200: #a4f4da;
+  --color-toska-300: #5ce8c0;
+  --color-toska-500: #10b998;
+  --color-toska-600: #08997f;
+  --color-toska-700: #067360;
+  --color-toska-800: #075c4d;
+  --color-toska-900: #08483d;
+  --color-toska-950: #042c26;
+}
+
 @layer base {
   :root {
     --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
