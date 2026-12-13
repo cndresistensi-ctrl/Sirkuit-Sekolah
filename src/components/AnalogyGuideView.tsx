@@ -57,7 +57,40 @@ export function AnalogyGuideView({ components, onInspectOnBoard }: AnalogyGuideV
           </p>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile / Gadget Component Cards */}
+        <div className="md:hidden divide-y divide-slate-200">
+          {components.map((comp) => (
+            <div key={`mob-${comp.id}`} className="p-4 space-y-2 text-xs">
+              <div className="flex items-start justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => onInspectOnBoard(comp.id)}
+                  className="text-left hover:underline"
+                >
+                  <div className="font-mono font-semibold text-toska-700">
+                    {comp.id} · {comp.packageType}
+                  </div>
+                  <div className="text-sm font-semibold text-slate-900 mt-0.5">
+                    {comp.schoolUnit}
+                  </div>
+                  <div className="text-slate-500">{comp.partName}</div>
+                </button>
+                <span className="font-mono font-semibold text-slate-900 bg-slate-100 px-2 py-1 rounded shrink-0 tabular-nums">
+                  Bobot {comp.weight}%
+                </span>
+              </div>
+              <p className="text-slate-600 leading-relaxed">
+                <strong className="text-slate-800">Peran:</strong> {comp.analogySummary}
+              </p>
+              <p className="text-slate-600 leading-relaxed">
+                <strong className="text-slate-800">Dampak:</strong> {comp.failureSymptom}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* PC / Desktop Component Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-slate-50">

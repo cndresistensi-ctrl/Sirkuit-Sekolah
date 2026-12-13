@@ -70,22 +70,22 @@ export function ComponentInspector({
       </div>
 
       {/* Live Component Voltage & Score */}
-      <div className="px-5 py-4 bg-slate-50 border-b border-slate-200 grid grid-cols-3 gap-4">
+      <div className="px-4 sm:px-5 py-4 bg-slate-50 border-b border-slate-200 grid grid-cols-3 gap-3 sm:gap-4">
         <div>
           <div className="text-xs text-slate-500">Skor Komponen</div>
-          <div className="font-mono text-xl font-semibold text-slate-900 tabular-nums mt-0.5">
+          <div className="font-mono text-lg sm:text-xl font-semibold text-slate-900 tabular-nums mt-0.5">
             {evaluation.score}%
           </div>
         </div>
         <div>
           <div className="text-xs text-slate-500">Tegangan Analog</div>
-          <div className="font-mono text-xl font-semibold text-slate-900 tabular-nums mt-0.5">
+          <div className="font-mono text-lg sm:text-xl font-semibold text-slate-900 tabular-nums mt-0.5">
             {evaluation.voltageEquivalent}
           </div>
         </div>
         <div>
           <div className="text-xs text-slate-500">Indikator LED</div>
-          <div className="font-mono text-sm font-medium text-slate-700 mt-1.5">
+          <div className="font-mono text-xs sm:text-sm font-medium text-slate-700 mt-1.5">
             {component.ledLabel}
           </div>
         </div>
@@ -143,7 +143,7 @@ export function ComponentInspector({
                   max={100}
                   value={ind.value}
                   onChange={(e) => onUpdateIndicator(ind.id, Number(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-toska-600"
+                  className="w-full h-2.5 sm:h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-toska-600"
                 />
 
                 {/* Quick Zone Buttons + Target + Detail Toggle */}
@@ -152,7 +152,7 @@ export function ComponentInspector({
                     <button
                       type="button"
                       onClick={() => onUpdateIndicator(ind.id, 45)}
-                      className={`px-2 py-0.5 rounded text-xs font-medium transition-colors ${
+                      className={`px-2.5 sm:px-2 py-1 sm:py-0.5 rounded text-xs font-medium transition-colors ${
                         indStatus === 'kritis'
                           ? 'bg-white text-red-700 shadow-xs'
                           : 'text-slate-600 hover:text-red-700'
@@ -163,7 +163,7 @@ export function ComponentInspector({
                     <button
                       type="button"
                       onClick={() => onUpdateIndicator(ind.id, 70)}
-                      className={`px-2 py-0.5 rounded text-xs font-medium transition-colors ${
+                      className={`px-2.5 sm:px-2 py-1 sm:py-0.5 rounded text-xs font-medium transition-colors ${
                         indStatus === 'waspada'
                           ? 'bg-white text-amber-700 shadow-xs'
                           : 'text-slate-600 hover:text-amber-700'
@@ -174,7 +174,7 @@ export function ComponentInspector({
                     <button
                       type="button"
                       onClick={() => onUpdateIndicator(ind.id, Math.max(88, ind.target))}
-                      className={`px-2 py-0.5 rounded text-xs font-medium transition-colors ${
+                      className={`px-2.5 sm:px-2 py-1 sm:py-0.5 rounded text-xs font-medium transition-colors ${
                         indStatus === 'optimal'
                           ? 'bg-white text-emerald-700 shadow-xs'
                           : 'text-slate-600 hover:text-emerald-700'

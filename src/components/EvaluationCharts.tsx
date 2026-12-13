@@ -458,7 +458,9 @@ export function EvaluationTrendChart({
       <div className="w-full overflow-x-auto">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="w-full h-auto min-w-[520px] select-none"
+          className={`w-full h-auto select-none ${
+            allCoords.length > 3 ? 'min-w-[520px]' : ''
+          }`}
           role="img"
           aria-label="Grafik garis perkembangan indeks kesehatan sirkuit sekolah antar periode"
         >

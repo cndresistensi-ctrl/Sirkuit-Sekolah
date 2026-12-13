@@ -312,7 +312,7 @@ export default function App() {
         onOpenSaveModal={() => setIsSaveModalOpen(true)}
       />
 
-      <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
+      <main className="flex-1 max-w-[1400px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6">
         {savedNotice && (
           <div
             role="status"
@@ -361,11 +361,11 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-6 sm:gap-8 shrink-0">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-4 sm:gap-7 shrink-0">
                 <div>
                   <div className="text-xs text-slate-500">Kesehatan Sirkuit</div>
-                  <div className="flex items-center gap-2.5 mt-0.5">
-                    <span className="font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <span className="font-mono text-xl sm:text-2xl font-semibold text-slate-900 tabular-nums">
                       {evaluation.overallScore}%
                     </span>
                     <StatusIndicator status={evaluation.overallStatus} />
@@ -376,7 +376,7 @@ export default function App() {
 
                 <div>
                   <div className="text-xs text-slate-500">Peringkat Mutu</div>
-                  <div className="font-display text-2xl font-bold text-slate-900 mt-0.5">
+                  <div className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
                     {evaluation.grade}
                   </div>
                 </div>
@@ -385,7 +385,7 @@ export default function App() {
 
                 <div>
                   <div className="text-xs text-slate-500">Indikator Tercapai</div>
-                  <div className="font-mono text-2xl font-semibold text-slate-900 tabular-nums mt-0.5">
+                  <div className="font-mono text-xl sm:text-2xl font-semibold text-slate-900 tabular-nums mt-0.5">
                     {evaluation.passedIndicatorsCount}/{evaluation.totalIndicatorsCount}
                   </div>
                 </div>
@@ -394,7 +394,7 @@ export default function App() {
 
                 <div>
                   <div className="text-xs text-slate-500">Profil Lulusan</div>
-                  <div className="font-mono text-2xl font-semibold text-toska-800 tabular-nums mt-0.5">
+                  <div className="font-mono text-xl sm:text-2xl font-semibold text-toska-800 tabular-nums mt-0.5">
                     {metPillarsCount}/{pillarEvaluations.length}
                   </div>
                 </div>
@@ -402,7 +402,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('evaluation')}
-                  className="px-3.5 py-2 text-xs font-semibold text-toska-900 bg-toska-50 border border-toska-200 hover:bg-toska-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="col-span-2 sm:col-span-1 w-full sm:w-auto px-3.5 py-2 text-xs font-semibold text-toska-900 bg-toska-50 border border-toska-200 hover:bg-toska-100 rounded-lg transition-colors whitespace-nowrap shrink-0 text-center"
                 >
                   Buka Evaluasi Lengkap
                 </button>
@@ -424,8 +424,8 @@ export default function App() {
                   onResetDefault={handleResetDefault}
                 />
 
-                {/* Quick Component Switcher Strip */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                {/* Quick Component Switcher Strip (Tablet & PC; mobile uses interactive cards above) */}
+                <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-6 gap-2.5">
                   {evaluation.componentEvaluations.map((compEval) => {
                     const isSelected = compEval.id === selectedId;
                     return (

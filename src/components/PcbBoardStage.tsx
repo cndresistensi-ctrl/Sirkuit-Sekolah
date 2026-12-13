@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import {
   ComponentEvaluation,
@@ -65,22 +66,23 @@ export function PcbBoardStage({
   onApplyScenario,
   onResetDefault,
 }: PcbBoardStageProps) {
+  const [mobileViewMode, setMobileViewMode] = useState<'cards' | 'diagram'>('cards');
   const evalById = new Map(componentEvaluations.map((e) => [e.id, e]));
 
   return (
     <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-      <div className="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 sm:px-5 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
           <h2 className="font-display text-base font-semibold text-slate-900">
             Skema Papan Sirkuit Sekolah
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Klik komponen IC atau port pada papan untuk inspeksi indikator dan kalibrasi.
+            Pilih komponen IC pada papan untuk inspeksi indikator dan kalibrasi.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto max-w-full">
             {scenarios.map((scenario) => {
               const isActive = activeScenarioId === scenario.id;
               return (
@@ -111,7 +113,132 @@ export function PcbBoardStage({
         </div>
       </div>
 
-      <div className="p-4 bg-[#03201B]">
+      {/* Mobile View Mode Switcher */}
+      <div className="md:hidden px-4 py-2.5 bg-[#03201B] border-b border-[#126152] flex items-center justify-between gap-2 text-xs">
+        <span className="font-mono text-[11px] text-teal-200/90">
+          Tampilan Gawai
+        </span>
+        <div className="flex items-center gap-1 p-0.5 bg-[#05332B] border border-[#126152] rounded-md">
+          <button
+            type="button"
+            onClick={() => setMobileViewMode('cards')}
+            className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors ${
+              mobileViewMode === 'cards'
+                ? 'bg-toska-600 text-white'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            Kartu Cepat
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileViewMode('diagram')}
+            className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors ${
+              mobileViewMode === 'diagram'
+                ? 'bg-toska-600 text-white'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            Skema PCB
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Interactive Component Grid (Default on Gadget) */}
+      {mobileViewMode === 'cards' && (
+        <div className="md:hidden p-3.5 bg-[#05332B] space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {components.map((comp) => {
+              const evalData = evalById.get(comp.id);
+              const score = evalData?.score ?? 0;
+              const status = evalData?.status ?? 'waspada';
+              const voltage = evalData?.voltageEquivalent ?? '0.00 V';
+              const isSelected = comp.id === selectedId;
+              const strokeColor = getStatusStroke(status);
+              const badgeBg = getStatusBg(status);
+              const textLight = getStatusTextLight(status);
+              const outgoingTraces = traceHealthList.filter(
+                (t) => t.trace.from === comp.id
+              );
+
+              return (
+                <button
+                  key={comp.id}
+                  type="button"
+                  onClick={() => onSelectComponent(comp.id)}
+                  className={`text-left p-3.5 rounded-lg border transition-all ${
+                    isSelected
+                      ? 'bg-slate-900 border-toska-300 ring-1 ring-toska-300'
+                      : 'bg-[#0F172A]/95 border-[#175E51] hover:border-toska-500'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold text-amber-400">
+                      {comp.id} · {comp.packageType}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="font-mono text-[10px] text-slate-400">
+                        {comp.ledLabel}
+                      </span>
+                      <span
+                        className="w-2.5 h-2.5 rounded-full inline-block"
+                        style={{ backgroundColor: strokeColor }}
+                      />
+                    </span>
+                  </div>
+
+                  <div className="text-sm font-semibold text-white mt-1.5 leading-snug">
+                    {comp.schoolUnit}
+                  </div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">
+                    {comp.partName}
+                  </div>
+
+                  <div className="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+                    <span className="font-mono text-sm font-semibold text-white tabular-nums">
+                      {score}% · {voltage}
+                    </span>
+                    <span
+                      className="px-2 py-0.5 rounded font-mono text-[10px] font-semibold"
+                      style={{ backgroundColor: badgeBg, color: textLight }}
+                    >
+                      {getStatusLabel(status).toUpperCase()}
+                    </span>
+                  </div>
+
+                  {outgoingTraces.length > 0 && (
+                    <div className="mt-2 space-y-1">
+                      {outgoingTraces.map(({ trace, status: trStatus }) => (
+                        <div
+                          key={trace.id}
+                          className="text-[11px] text-slate-300 flex items-center justify-between gap-2"
+                        >
+                          <span className="truncate">
+                            → {trace.to} ({trace.label})
+                          </span>
+                          <span
+                            className="font-mono text-[10px] shrink-0"
+                            style={{ color: getStatusTextLight(trStatus) }}
+                          >
+                            {getStatusLabel(trStatus)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Desktop / Full Schematic SVG Stage */}
+      <div
+        className={`p-4 bg-[#03201B] ${
+          mobileViewMode === 'cards' ? 'hidden md:block' : 'block'
+        }`}
+      >
         <div className="w-full overflow-x-auto">
           <svg
             viewBox="0 0 920 560"

@@ -375,8 +375,8 @@ export function IndicatorsTableView({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="relative">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+            <div className="relative w-full sm:w-64">
               <Search
                 className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
@@ -387,7 +387,7 @@ export function IndicatorsTableView({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari indikator, bukti, contoh..."
                 aria-label="Cari indikator sekolah"
-                className="pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg w-60 focus:outline-none focus:ring-2 focus:ring-toska-600"
+                className="pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-toska-600"
               />
             </div>
 
@@ -478,8 +478,284 @@ export function IndicatorsTableView({
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <>
+            {/* Mobile / Gadget Indicator Cards */}
+            <div className="lg:hidden divide-y divide-slate-200">
+              {filteredRows.map(({ component, indicator, status, gap }) => {
+                const isExpanded = Boolean(expandedRowIds[indicator.id]);
+                const sol = INDICATOR_SOLUTIONS[indicator.id];
+                const allGuidance = INDICATOR_STATE_GUIDANCE[indicator.id];
+                const guidance = allGuidance?.[status];
+                const showMatrix = Boolean(matrixRowIds[indicator.id]);
+                const stateBoxClass =
+                  status === 'kritis'
+                    ? 'bg-red-50/75 border-red-200'
+                    : status === 'waspada'
+                    ? 'bg-amber-50/75 border-amber-200'
+                    : 'bg-emerald-50/60 border-emerald-200';
+
+                return (
+                  <div key={`mob-${indicator.id}`} className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => onSelectComponentOnBoard(component.id)}
+                          className="font-mono text-xs font-semibold text-toska-700 hover:underline"
+                        >
+                          {indicator.code} · {component.id} ({component.schoolUnit})
+                        </button>
+                        <h3 className="text-sm font-semibold text-slate-900 mt-0.5 leading-snug">
+                          {indicator.name}
+                        </h3>
+                      </div>
+                      <StatusIndicator status={status} className="shrink-0 mt-0.5" />
+                    </div>
+
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {indicator.description}
+                    </p>
+
+                    <div className="space-y-2 pt-1">
+                      <input
+                        type="range"
+                        min={0}
+                        max={100}
+                        value={indicator.value}
+                        aria-label={`Geser nilai ${indicator.name}`}
+                        onChange={(e) =>
+                          onUpdateIndicator(indicator.id, Number(e.target.value))
+                        }
+                        className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-toska-600"
+                      />
+
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-1 p-0.5 bg-slate-100 rounded-md text-xs">
+                          <button
+                            type="button"
+                            onClick={() => onUpdateIndicator(indicator.id, 45)}
+                            className={`px-2 py-1 rounded font-medium ${
+                              status === 'kritis'
+                                ? 'bg-white text-red-700 shadow-xs'
+                                : 'text-slate-600'
+                            }`}
+                          >
+                            Kritis
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onUpdateIndicator(indicator.id, 70)}
+                            className={`px-2 py-1 rounded font-medium ${
+                              status === 'waspada'
+                                ? 'bg-white text-amber-700 shadow-xs'
+                                : 'text-slate-600'
+                            }`}
+                          >
+                            Waspada
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onUpdateIndicator(
+                                indicator.id,
+                                Math.max(88, indicator.target)
+                              )
+                            }
+                            className={`px-2 py-1 rounded font-medium ${
+                              status === 'optimal'
+                                ? 'bg-white text-emerald-700 shadow-xs'
+                                : 'text-slate-600'
+                            }`}
+                          >
+                            Optimal
+                          </button>
+                        </div>
+
+                        <div className="flex items-center gap-2 text-xs">
+                          <label className="inline-flex items-center gap-1 text-slate-600">
+                            <span>Aktual</span>
+                            <input
+                              type="number"
+                              min={0}
+                              max={100}
+                              value={indicator.value}
+                              onChange={(e) => {
+                                const val = Math.max(
+                                  0,
+                                  Math.min(100, Number(e.target.value) || 0)
+                                );
+                                onUpdateIndicator(indicator.id, val);
+                              }}
+                              className="w-14 px-1.5 py-1 text-right font-mono font-semibold border border-slate-200 rounded focus:outline-none focus:ring-2 focus:ring-toska-600"
+                            />
+                          </label>
+                          <label className="inline-flex items-center gap-1 text-slate-600">
+                            <span>Target</span>
+                            <input
+                              type="number"
+                              min={0}
+                              max={100}
+                              value={indicator.target}
+                              onChange={(e) => {
+                                const val = Math.max(
+                                  0,
+                                  Math.min(100, Number(e.target.value) || 0)
+                                );
+                                onUpdateTarget(indicator.id, val);
+                              }}
+                              className="w-14 px-1.5 py-1 text-right font-mono border border-slate-200 rounded focus:outline-none focus:ring-2 focus:ring-toska-600"
+                            />
+                          </label>
+                          <span
+                            className={`font-mono font-semibold tabular-nums ${
+                              gap >= 0 ? 'text-emerald-700' : 'text-red-700'
+                            }`}
+                          >
+                            {gap >= 0 ? `+${gap}` : gap}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleRow(indicator.id)}
+                      aria-expanded={isExpanded}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-toska-700 hover:underline"
+                    >
+                      <span>
+                        {isExpanded
+                          ? 'Sembunyikan detail & solusi'
+                          : 'Lihat rumus, contoh & solusi'}
+                      </span>
+                      {isExpanded ? (
+                        <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                      ) : (
+                        <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                    </button>
+
+                    {isExpanded && (
+                      <div className="space-y-3 text-xs pt-1">
+                        {guidance && (
+                          <div
+                            className={`p-3 border rounded-lg space-y-2 leading-relaxed ${stateBoxClass}`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-900/10">
+                              <span className="font-semibold text-slate-900">
+                                Analisa Kondisi Saat Ini
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setMatrixRowIds((prev) => ({
+                                    ...prev,
+                                    [indicator.id]: !prev[indicator.id],
+                                  }))
+                                }
+                                className="font-semibold text-toska-800 hover:underline"
+                              >
+                                {showMatrix ? 'Tutup 3 Kondisi' : 'Bandingkan 3 Kondisi'}
+                              </button>
+                            </div>
+                            <p className="text-slate-700">
+                              <strong className="text-slate-900">Analisa:</strong>{' '}
+                              {guidance.analysis}
+                            </p>
+                            <p className="text-slate-700">
+                              <strong className="text-slate-900">
+                                {status === 'optimal' ? 'Catatan: ' : 'Kekurangan: '}
+                              </strong>
+                              {guidance.shortcoming}
+                            </p>
+                            <p className="text-slate-700">
+                              <strong className="text-slate-900">Solusi:</strong>{' '}
+                              {guidance.solution}
+                            </p>
+                            <p className="text-slate-700">
+                              <strong className="text-slate-900">Tindak Lanjut:</strong>{' '}
+                              {guidance.followUp}
+                            </p>
+                            <p className="text-slate-700">
+                              <strong className="text-slate-900">Tindakan Nyata:</strong>{' '}
+                              {guidance.actionExample}
+                            </p>
+                          </div>
+                        )}
+
+                        {showMatrix && allGuidance && (
+                          <div className="space-y-2">
+                            {(['kritis', 'waspada', 'optimal'] as const).map((zone) => {
+                              const z = allGuidance[zone];
+                              const boxCls =
+                                zone === 'kritis'
+                                  ? 'bg-red-50/70 border-red-200'
+                                  : zone === 'waspada'
+                                  ? 'bg-amber-50/70 border-amber-200'
+                                  : 'bg-emerald-50/60 border-emerald-200';
+                              return (
+                                <div
+                                  key={zone}
+                                  className={`p-2.5 border rounded-lg space-y-1 leading-relaxed ${boxCls}`}
+                                >
+                                  <div className="font-semibold text-slate-900">
+                                    {zone === 'kritis'
+                                      ? 'Kondisi Kritis (< 60%)'
+                                      : zone === 'waspada'
+                                      ? 'Kondisi Waspada (60–79%)'
+                                      : 'Kondisi Optimal (≥ 80%)'}
+                                  </div>
+                                  <p className="text-slate-700">
+                                    <strong>Analisa:</strong> {z.analysis}
+                                  </p>
+                                  <p className="text-slate-700">
+                                    <strong>Solusi:</strong> {z.solution}
+                                  </p>
+                                  <p className="text-slate-700">
+                                    <strong>Tindak Lanjut:</strong> {z.followUp}
+                                  </p>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5">
+                          <div>
+                            <strong className="text-slate-800">Rumus: </strong>
+                            <span className="font-mono text-slate-700">
+                              {indicator.formula}
+                            </span>
+                          </div>
+                          <div>
+                            <strong className="text-slate-800">Bukti fisik: </strong>
+                            <span className="text-slate-600">{indicator.evidence}</span>
+                          </div>
+                          <div>
+                            <strong className="text-slate-800">Contoh angka: </strong>
+                            <span className="text-slate-600">
+                              {indicator.concreteExample}
+                            </span>
+                          </div>
+                          {sol && (
+                            <div>
+                              <strong className="text-slate-800">Pelaksana: </strong>
+                              <span className="text-slate-600">
+                                {sol.picUnit} · {sol.systemicFix}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* PC / Desktop Matrix Table */}
+            <div className="hidden lg:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-white">
                   <th className="py-3 px-5">Komponen PCB</th>
@@ -877,6 +1153,7 @@ export function IndicatorsTableView({
               </tbody>
             </table>
           </div>
+          </>
         )}
       </section>
     </div>

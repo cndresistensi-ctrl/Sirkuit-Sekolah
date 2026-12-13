@@ -98,11 +98,11 @@ export function EvaluationView({
             </div>
           </div>
 
-          <div className="no-print flex flex-wrap items-center gap-2.5">
+          <div className="no-print flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={handleDownloadCsv}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Unduh CSV</span>
@@ -110,7 +110,7 @@ export function EvaluationView({
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Cetak Laporan</span>
@@ -118,7 +118,7 @@ export function EvaluationView({
             <button
               type="button"
               onClick={onOpenSaveModal}
-              className="px-4 py-2 text-xs font-medium text-white bg-toska-700 hover:bg-toska-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto px-4 py-2 text-xs font-medium text-white bg-toska-700 hover:bg-toska-800 rounded-lg transition-colors whitespace-nowrap shrink-0 text-center"
             >
               Simpan ke Riwayat
             </button>
@@ -262,7 +262,7 @@ export function EvaluationView({
                 </div>
 
                 {/* Alur Hulu -> Proses -> Hilir */}
-                <div className="grid grid-cols-3 gap-2 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                   <div
                     className={`p-2.5 border rounded-lg ${stageTone(
                       pe.huluScore,
@@ -677,62 +677,110 @@ export function EvaluationView({
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-slate-50">
-                  <th className="py-3 px-6">Periode & Tanggal</th>
-                  <th className="py-3 px-4">Sekolah & Evaluator</th>
-                  <th className="py-3 px-4 text-right">Skor</th>
-                  <th className="py-3 px-4">Peringkat</th>
-                  <th className="py-3 px-4">Catatan Evaluasi</th>
-                  <th className="no-print py-3 px-6 text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
-                {history.map((snap) => (
-                  <tr key={snap.id} className="hover:bg-slate-50/70">
-                    <td className="py-3 px-6 align-top">
-                      <div className="font-medium text-slate-900">{snap.periodLabel}</div>
-                      <div className="font-mono text-xs text-slate-500 mt-0.5">
+          <>
+            {/* Mobile / Gadget History Cards */}
+            <div className="md:hidden divide-y divide-slate-200">
+              {history.map((snap) => (
+                <div key={`mob-${snap.id}`} className="p-4 space-y-2 text-xs">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="text-sm font-semibold text-slate-900">
+                        {snap.periodLabel}
+                      </div>
+                      <div className="font-mono text-slate-500 mt-0.5">
                         {new Date(snap.createdAt).toLocaleDateString('id-ID', {
                           day: '2-digit',
                           month: 'short',
                           year: 'numeric',
-                        })}
+                        })}{' '}
+                        · {snap.evaluatorName}
                       </div>
-                    </td>
-                    <td className="py-3 px-4 align-top">
-                      <div className="text-slate-900">{snap.schoolName}</div>
-                      <div className="text-xs text-slate-500 mt-0.5">
-                        Oleh: {snap.evaluatorName} · {snap.academicYear}
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                        {snap.overallScore} / 100
                       </div>
-                    </td>
-                    <td className="py-3 px-4 align-top text-right font-mono font-semibold text-slate-900 tabular-nums">
-                      {snap.overallScore} / 100
-                    </td>
-                    <td className="py-3 px-4 align-top font-display font-semibold text-slate-900">
-                      Mutu {snap.grade}
-                    </td>
-                    <td className="py-3 px-4 align-top text-xs text-slate-600 max-w-xs">
-                      {snap.notes || 'Tidak ada catatan tambahan.'}
-                    </td>
-                    <td className="no-print py-3 px-6 align-top text-right">
-                      <button
-                        type="button"
-                        onClick={() => onDeleteSnapshot(snap.id)}
-                        aria-label={`Hapus catatan ${snap.periodLabel}`}
-                        className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-red-700 transition-colors"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Hapus</span>
-                      </button>
-                    </td>
+                      <div className="font-display font-semibold text-toska-800">
+                        Mutu {snap.grade}
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    {snap.notes || 'Tidak ada catatan tambahan.'}
+                  </p>
+                  <div className="no-print flex items-center justify-between pt-1">
+                    <span className="text-slate-400">{snap.schoolName}</span>
+                    <button
+                      type="button"
+                      onClick={() => onDeleteSnapshot(snap.id)}
+                      className="inline-flex items-center gap-1 text-slate-500 hover:text-red-700"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Hapus</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* PC / Desktop History Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-slate-50">
+                    <th className="py-3 px-6">Periode & Tanggal</th>
+                    <th className="py-3 px-4">Sekolah & Evaluator</th>
+                    <th className="py-3 px-4 text-right">Skor</th>
+                    <th className="py-3 px-4">Peringkat</th>
+                    <th className="py-3 px-4">Catatan Evaluasi</th>
+                    <th className="no-print py-3 px-6 text-right">Aksi</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-sm">
+                  {history.map((snap) => (
+                    <tr key={snap.id} className="hover:bg-slate-50/70">
+                      <td className="py-3 px-6 align-top">
+                        <div className="font-medium text-slate-900">{snap.periodLabel}</div>
+                        <div className="font-mono text-xs text-slate-500 mt-0.5">
+                          {new Date(snap.createdAt).toLocaleDateString('id-ID', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                          })}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 align-top">
+                        <div className="text-slate-900">{snap.schoolName}</div>
+                        <div className="text-xs text-slate-500 mt-0.5">
+                          Oleh: {snap.evaluatorName} · {snap.academicYear}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 align-top text-right font-mono font-semibold text-slate-900 tabular-nums">
+                        {snap.overallScore} / 100
+                      </td>
+                      <td className="py-3 px-4 align-top font-display font-semibold text-slate-900">
+                        Mutu {snap.grade}
+                      </td>
+                      <td className="py-3 px-4 align-top text-xs text-slate-600 max-w-xs">
+                        {snap.notes || 'Tidak ada catatan tambahan.'}
+                      </td>
+                      <td className="no-print py-3 px-6 align-top text-right">
+                        <button
+                          type="button"
+                          onClick={() => onDeleteSnapshot(snap.id)}
+                          aria-label={`Hapus catatan ${snap.periodLabel}`}
+                          className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-red-700 transition-colors"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Hapus</span>
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </section>
 
