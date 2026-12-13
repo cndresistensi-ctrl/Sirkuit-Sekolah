@@ -211,7 +211,7 @@ export function EvaluationView({
           </div>
           <div className="lg:col-span-7 space-y-1 lg:border-l lg:border-slate-200 lg:pl-4">
             <div className="font-semibold text-toska-800 uppercase tracking-wide text-[11px]">
-              Misi Utama (Hulu → Proses → Hilir)
+              Misi Lembaga (5 Pilar Penggerak)
             </div>
             <ol className="space-y-1 text-slate-700">
               {profile.missions.map((misi, idx) => (

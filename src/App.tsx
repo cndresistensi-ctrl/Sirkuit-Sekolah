@@ -67,20 +67,37 @@ function loadInitialProfile(): SchoolProfile {
         ? DEFAULT_SCHOOL_PROFILE.level
         : parsed.level ?? DEFAULT_SCHOOL_PROFILE.level;
 
+    const isOldTemplateVision =
+      typeof parsed.vision === 'string' &&
+      parsed.vision.includes('sesuaikan dengan SK Visi lembaga');
+    const isOldTemplateMissions =
+      Array.isArray(parsed.missions) &&
+      parsed.missions.length > 0 &&
+      parsed.missions[0].startsWith('Hulu (Tata Kelola & Daya):');
+    const isOldTemplatePillars =
+      Array.isArray(parsed.graduateProfilePillars) &&
+      parsed.graduateProfilePillars.length > 0 &&
+      parsed.graduateProfilePillars[0]?.id === 'gp_adab_ibadah';
+
     return {
       ...DEFAULT_SCHOOL_PROFILE,
       ...parsed,
       schoolName: normalizedName,
       level: normalizedLevel,
       vision:
-        typeof parsed.vision === 'string' && parsed.vision.trim().length > 0
+        !isOldTemplateVision &&
+        typeof parsed.vision === 'string' &&
+        parsed.vision.trim().length > 0
           ? parsed.vision
           : DEFAULT_SCHOOL_PROFILE.vision,
       missions:
-        Array.isArray(parsed.missions) && parsed.missions.length > 0
+        !isOldTemplateMissions &&
+        Array.isArray(parsed.missions) &&
+        parsed.missions.length > 0
           ? parsed.missions
           : DEFAULT_SCHOOL_PROFILE.missions,
       graduateProfilePillars:
+        !isOldTemplatePillars &&
         Array.isArray(parsed.graduateProfilePillars) &&
         parsed.graduateProfilePillars.length > 0
           ? parsed.graduateProfilePillars
